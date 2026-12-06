@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# Make My Marriage
 
-## Getting Started
+Make My Marriage (MMM) is a private wedding planning and guest experience application. This repository contains a single Next.js App Router application. The root URL currently shows a development scaffold status.
 
-First, run the development server:
+## Local development
 
-```bash
+Use Node.js 24 LTS. The exact CI version is in [.node-version](.node-version). On Windows PowerShell, use `npm.cmd` and `npx.cmd` if script execution is restricted.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The build and smoke tests run without credentials. When working on database-backed features, copy [.env.example](.env.example) to `.env.local` and set `MONGODB_URI` and `MONGODB_DB` for your Atlas development database. The connection helper opens a connection on first use. The other variables are reserved for later features.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Checks
 
-## Learn More
+```sh
+npm run lint
+npm run typecheck
+npm run format:check
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
 
-To learn more about Next.js, take a look at the following resources:
+`npm run format` applies Prettier. Vitest tests the database helper with a mocked client. Playwright starts the production build on port 3100 and tests the browser scaffold. GitHub Actions runs all checks on pull requests and pushes to `main`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project layout
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/app` holds pages, layouts and future API route handlers. The auth, organizer and guest groups document where their routes belong.
+- `src/features` is for feature-specific UI, validation, services and data access. Add modules as their release needs them.
+- `src/components/ui` holds shadcn/ui primitives. The theme in `src/app/globals.css` maps the Contemporary Rosé palette, semantic states and typography to Tailwind utilities. Fonts are served by the application.
+- `src/lib/database/connect.ts` is the shared server-only Mongoose connection helper.
+- `tests/unit` and `tests/e2e` hold the Vitest and Playwright smoke tests.
 
-## Deploy on Vercel
+See [AGENTS.md](AGENTS.md) for the approved product, architecture, implementation and design references.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To add a shadcn/ui primitive when a feature needs it, run `npx shadcn@4.24.1 add <component>` and review the generated styles against the MMM theme.
