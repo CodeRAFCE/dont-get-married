@@ -1,0 +1,52 @@
+/* Building blocks shared by the product preview cards. */
+
+.card {
+  min-width: 0;
+  padding: clamp(0.85rem, 2vw, 1.4rem);
+  border-color: var(--hairline);
+  box-shadow: var(--panel-shadow);
+}
+
+.panelHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.panelHeading strong {
+  font-size: 1rem;
+}
+
+.panelHeading > span {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.pill {
+  border-radius: 0.35rem;
+  padding: 0.2rem 0.35rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+/* Previews settle into place as they scroll into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .settle {
+      animation: settlePreview linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+@keyframes settlePreview {
+  from {
+    translate: 0 9px;
+  }
+  to {
+    translate: 0 0;
+  }
+}

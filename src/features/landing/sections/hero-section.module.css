@@ -1,0 +1,32 @@
+.hero {
+  padding-block: clamp(4rem, 8vw, 6.5rem) clamp(3.75rem, 6vw, 5.75rem);
+  text-align: center;
+}
+
+.title {
+  max-width: 17ch;
+  margin: 1.5rem auto 0;
+  font-size: clamp(2.65rem, 6.3vw, 5.625rem);
+}
+
+.intro {
+  max-width: 36rem;
+  margin: 1.45rem auto 0;
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  line-height: 1.65;
+}
+
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.note svg {
+  flex: none;
+  color: var(--primary);
+}

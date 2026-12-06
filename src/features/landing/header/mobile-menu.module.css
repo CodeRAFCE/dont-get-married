@@ -1,0 +1,79 @@
+.menu {
+  display: none;
+}
+
+.menu li a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.85rem;
+  border-radius: var(--radius);
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+.menu li a:focus-visible {
+  background: var(--section-warm);
+  color: var(--primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu li a:hover {
+    color: var(--primary);
+    background: var(--section-warm);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu {
+    transition:
+      opacity 160ms ease,
+      translate 160ms ease,
+      visibility 160ms;
+  }
+
+  .menu[inert] {
+    translate: 0 -5px;
+  }
+
+  .menu li a {
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+}
+
+/* Keep in sync with DESKTOP_NAV_QUERY in constants.ts. */
+@media (max-width: 960px) {
+  .menu {
+    position: absolute;
+    inset: calc(100% + 0.5rem) 0 auto;
+    display: block;
+    max-height: calc(100dvh - 6rem);
+    overflow: auto;
+    padding: 0.5rem;
+    border: 1px solid var(--hairline);
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: var(--panel-shadow);
+  }
+
+  .menu[inert] {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .menu li a {
+    justify-content: space-between;
+    min-height: 3rem;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--hairline);
+  }
+}

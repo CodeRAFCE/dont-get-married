@@ -1,0 +1,89 @@
+.showcase {
+  margin: clamp(3rem, 6vw, 5rem) 0 0;
+}
+
+.showcase figcaption {
+  margin-top: 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* Dashboard on the left with the phone overlapping its bottom-right corner. */
+.devices {
+  position: relative;
+  padding: 0 clamp(9.5rem, 17vw, 15rem) 2.5rem 0;
+  text-align: left;
+}
+
+.devices > .dashboard {
+  border-color: var(--hairline);
+}
+
+.devices > .dashboard,
+.devices > .phone {
+  box-shadow: 0 32px 55px -36px rgb(76 43 55 / 44%);
+}
+
+.devices > .phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: clamp(13rem, 20.8vw, 18rem);
+}
+
+.divider {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .devices > .phone {
+    transition: translate 300ms ease-out;
+  }
+
+  .devices:hover > .phone {
+    translate: 0 -4px;
+  }
+}
+
+/* Small screens stack the two previews inside one framed card. */
+@media (max-width: 720px) {
+  .devices {
+    display: grid;
+    max-width: 33rem;
+    margin-inline: auto;
+    padding: 0.6rem;
+    border: 1px solid var(--hairline);
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: var(--panel-shadow);
+  }
+
+  .devices > .dashboard,
+  .devices > .phone {
+    box-shadow: none;
+  }
+
+  .devices > .phone {
+    position: static;
+    width: 100%;
+    border-radius: 0.75rem;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--primary);
+    padding-block: 0.35rem;
+  }
+
+  .divider::before,
+  .divider::after {
+    width: 2rem;
+    height: 1px;
+    background: var(--neutral);
+    content: "";
+  }
+}
