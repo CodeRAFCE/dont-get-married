@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make My Marriage — Organiser dashboard (desktop)</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FCFAF8;color:#302D2E;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#794457}a:hover{color:#5E3343}
+:focus-visible{outline:2px solid #794457;outline-offset:2px}
+button{font-family:inherit}
+.ic{width:18px;height:18px;flex:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.app{display:grid;grid-template-columns:auto minmax(0,1fr);min-height:100vh;background:#FCFAF8}
+/* sidebar */
+.side{position:sticky;top:0;height:100vh;width:256px;display:flex;flex-direction:column;background:#fff;border-right:1px solid #EAE3DC;transition:width .2s ease;z-index:30}
+.side-head{display:flex;align-items:center;gap:12px;padding:20px 18px 16px;min-height:76px}
+.side-logo{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#F5EAED;flex:none}
+.ws{min-width:0}
+.ws-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:600;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-sub{font-size:12.5px;color:#6B6265;margin-top:2px;white-space:nowrap}
+.icon-btn.side-close{display:none;margin-left:auto}
+.nav{flex:1;overflow-y:auto;padding:4px 12px 12px}
+.nav-g{padding-top:14px}
+.nav-l{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B6265;padding:0 12px 6px}
+.nav-i{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 12px;border-radius:9px;border:0;background:transparent;color:#4A4447;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;text-align:left;transition:background-color .15s ease,color .15s ease}
+.nav-i:hover{background:#F6F2EE;color:#302D2E}
+.nav-i.on{background:#F5EAED;color:#794457;font-weight:700}
+.nav-i .ic{width:18px;height:18px}
+.nav-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-foot{padding:12px;border-top:1px solid #EFE8E2;display:grid;gap:4px}
+.me{display:flex;align-items:center;gap:10px;padding:8px 6px 4px 8px}
+.me-t{min-width:0;flex:1}
+.me-n{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-r{font-size:12px;color:#6B6265}
+.side.collapsed{width:76px}
+.side.collapsed .ws,.side.collapsed .nav-t,.side.collapsed .me-t,.side.collapsed .me .icon-btn{display:none}
+.side.collapsed .nav-l{font-size:0;padding:0;margin:4px 14px 8px;height:1px;background:#EFE8E2}
+.side.collapsed .nav-i{justify-content:center;padding:0}
+.side.collapsed .side-head{justify-content:center;padding-left:0;padding-right:0}
+.side.collapsed .me{justify-content:center;padding:8px 0 4px}
+.backdrop{display:none}
+/* avatars */
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:none}
+.a1{background:#EBD8DB;color:#794457}.a2{background:#DED5CD;color:#302D2E}.a3{background:#794457;color:#fff}.a4{background:#302D2E;color:#fff}.a5{background:#F2EDE8;color:#4A4447;border:1px solid #DED5CD}
+/* header */
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:25;height:64px;display:flex;align-items:center;gap:12px;padding:0 28px;background:rgba(252,250,248,.94);border-bottom:1px solid #EAE3DC;backdrop-filter:blur(6px)}
+.icon-btn.menu-toggle{display:none}
+.top-title{flex:1;min-width:0}
+.top-title h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{position:relative;width:40px;height:40px;border-radius:10px;border:1px solid #DED5CD;background:#fff;color:#4A4447;display:grid;place-items:center;cursor:pointer;flex:none;transition:background-color .15s ease,border-color .15s ease}
+.icon-btn:hover{background:#F6F2EE;border-color:#C9BEB6}
+.icon-btn.sm{width:34px;height:34px;border-radius:9px}
+.icon-btn.sm .ic{width:16px;height:16px}
+.badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#794457;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #FCFAF8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid transparent;font:600 14px/1 Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.btn .ic{width:16px;height:16px}
+.btn-primary{background:#794457;color:#fff}
+.btn-primary:hover{background:#673848;color:#fff}
+.btn-primary:active{background:#5E3343}
+.btn-primary:disabled{cursor:progress;opacity:.85}
+.btn-outline{background:#fff;color:#302D2E;border-color:#8C7F84}
+.btn-outline:hover{border-color:#302D2E;color:#302D2E}
+.btn-sm{min-height:34px;padding:0 12px;font-size:13px;border-radius:9px}
+.av-btn{border:0;background:transparent;padding:0;border-radius:50%;cursor:pointer}
+.av-btn .av{width:38px;height:38px;font-size:12.5px}
+.pop-wrap{position:relative}
+.pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:300px;max-width:calc(100vw - 24px);background:#fff;border:1px solid #E6DED6;border-radius:12px;box-shadow:0 24px 48px -24px rgba(48,45,46,.4);padding:6px;animation:pop .16s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pop-h{padding:10px 12px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B6265;display:flex;justify-content:space-between;align-items:center}
+.mi{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 12px;border:0;background:transparent;border-radius:8px;font-size:14px;font-weight:500;color:#302D2E;cursor:pointer;text-align:left;text-decoration:none}
+.mi:hover,.mi:focus-visible{background:#F6F2EE}
+.mi .ic{width:17px;height:17px;color:#6B6265}
+.mi-sep{height:1px;background:#EFE8E2;margin:6px 4px}
+.who-box{display:flex;gap:12px;align-items:center;padding:10px 12px}
+.who-box b{display:block;font-size:14px}
+.who-box .em{display:block;font-size:12.5px;color:#6B6265}
+.role{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;color:#794457;background:#F5EAED;border-radius:6px;padding:2px 7px;margin-top:3px}
+.notif{list-style:none;margin:0;padding:0}
+.notif li{display:flex;gap:10px;padding:10px 12px;border-radius:8px}
+.notif .dot{width:8px;height:8px;border-radius:50%;background:#794457;margin-top:6px;flex:none}
+.notif .dot.read{background:#DED5CD}
+.notif b{display:block;font-size:13.5px;font-weight:600;line-height:1.4}
+.notif .ns{font-size:12.5px;color:#6B6265}
+.text-btn{border:0;background:none;padding:4px 6px;border-radius:6px;font:600 12.5px Manrope,system-ui,sans-serif;color:#794457;cursor:pointer;text-transform:none;letter-spacing:0}
+.text-btn:hover{text-decoration:underline}
+.pop-empty{padding:16px 12px;font-size:13.5px;color:#6B6265}
+/* content */
+.content{padding:24px 28px 48px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.card{position:relative;background:#fff;border:1px solid #EAE3DC;border-radius:12px;padding:20px;min-width:0;display:flex;flex-direction:column;animation:rise .4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;min-height:34px}
+.card-t{margin:0;font-size:15px;font-weight:700;letter-spacing:-.005em}
+.card-a{display:flex;align-items:center;gap:6px}
+.link{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 4px;border-radius:6px;font-size:13.5px;font-weight:600;color:#794457;text-decoration:none;white-space:nowrap}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+.link .ic{width:15px;height:15px}
+.muted{color:#6B6265}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.chip-next{background:#F5EAED;color:#794457}
+.chip-today{background:#E6F0EA;color:#2F6B4F}
+.chip-tag{background:#F2EDE8;color:#4A4447}
+.chip-ev{display:inline-flex;align-items:center;font-size:12px;font-weight:600;color:#4A4447;background:#F2EDE8;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.bar{height:6px;border-radius:6px;background:#F0EAE4;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:6px;background:#794457}
+.bar.over span{background:#B42318}
+.empty{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:8px 0}
+.empty-ic{width:40px;height:40px;border-radius:10px;background:#F2EDE8;color:#794457;display:grid;place-items:center;margin-bottom:6px}
+.empty-ic .ic{width:19px;height:19px}
+.empty b{font-size:15px}
+.empty p{margin:0 0 8px;font-size:13.5px;line-height:1.55;color:#6B6265;max-width:46ch}
+/* skeleton */
+.skel{display:grid;gap:12px;flex:1;align-content:start}
+.sk{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#F2EDE8 25%,#F8F5F2 50%,#F2EDE8 75%);background-size:200% 100%;animation:shimmer 1.4s ease-in-out infinite}
+.sk.t{height:14px;width:40%}.sk.w80{width:80%}.sk.w60{width:60%}.sk.w40{width:40%}.sk.big{height:120px;border-radius:10px}.sk.mid{height:64px;border-radius:10px}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+/* error inside a card */
+.c-err{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+.c-err .e-ic{width:40px;height:40px;border-radius:10px;background:#FEF3F2;color:#B42318;display:grid;place-items:center;margin-bottom:6px}
+.c-err b{font-size:15px}
+.c-err p{margin:0 0 8px;font-size:13.5px;color:#6B6265;line-height:1.5}
+.spin{width:16px;height:16px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* wedding header */
+.dash{display:flex;flex-direction:column;gap:20px}
+.wh{display:flex;align-items:center;gap:24px;padding:20px 24px;background:#fff;border:1px solid #EAE3DC;border-radius:12px;animation:rise .4s ease both}
+.wh-main{flex:1;min-width:0}
+.wh-k{font-size:12.5px;font-weight:600;color:#6B6265}
+.wh-n{margin:2px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(28px,2.3vw,36px);font-weight:500;line-height:1.08;letter-spacing:-.01em}
+.wh-n em{font-style:italic;color:#794457}
+.wh-d{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:13.5px;color:#4A4447}
+.wh-i{display:inline-flex;align-items:center;gap:6px}
+.wh-i .ic{width:15px;height:15px;color:#6B6265}
+.cd{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-left:24px;border-left:1px solid #EFE8E2;text-align:right}
+.cd-r{display:flex;align-items:baseline;gap:8px}
+.cd-n{font-size:40px;font-weight:600;line-height:1;letter-spacing:-.02em;color:#794457;font-variant-numeric:tabular-nums}
+.cd-u{font-size:14px;font-weight:600}
+.cd-w{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:30px;font-weight:500;line-height:1;color:#794457}
+.cd-s{font-size:12.5px;color:#6B6265}
+/* primary metrics: four independent cards */
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mc{background:#fff;border:1px solid #EAE3DC;border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:14px;min-width:0;animation:rise .4s ease both}
+.mc-k{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:#4A4447}
+.mc-ic{width:30px;height:30px;border-radius:8px;background:#F5EAED;color:#794457;display:grid;place-items:center;flex:none}
+.mc-ic .ic{width:16px;height:16px}
+.mc-b{display:flex;flex-direction:column;gap:8px}
+.mc-v{font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mc-v small{font-size:16px;font-weight:600;color:#6B6265;letter-spacing:0}
+.mc-v.quiet{font-size:18px;color:#4A4447;letter-spacing:0;white-space:normal}
+.mc-s{font-size:13px;line-height:1.45;color:#6B6265}
+.mc-s.bad{display:flex;align-items:center;gap:5px;color:#B42318;font-weight:600}
+.mc-s.bad .ic{width:14px;height:14px}
+.mc .bar{height:4px}
+.mc-a{align-self:flex-start;font-size:13px;font-weight:600;color:#794457;text-decoration:none;border-radius:4px}
+.mc-a:hover{text-decoration:underline;text-underline-offset:3px}
+.mc-err{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;color:#B42318;font-weight:600}
+.mc-err .ic{width:15px;height:15px}
+.mc-err-r{display:flex;align-items:center;gap:6px}
+.txt-btn{border:0;background:none;padding:0;font:600 13px Manrope,system-ui,sans-serif;color:#794457;cursor:pointer;border-radius:4px;min-height:24px}
+.txt-btn:hover{text-decoration:underline;text-underline-offset:3px}
+/* the two action panels */
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
+.duo.single{grid-template-columns:minmax(0,1fr)}
+.panel{background:#fff;border:1px solid #EAE3DC;border-radius:12px;padding:22px 24px;min-width:0;animation:rise .4s ease both}
+.ph{display:flex;align-items:center;gap:12px;margin-bottom:14px;min-height:36px}
+.ph h2{margin:0;font-size:16px;font-weight:700;letter-spacing:-.005em}
+.ph .acts{margin-left:auto;display:flex;align-items:center;gap:6px}
+.od-line{display:flex;align-items:center;gap:8px;padding:10px 12px;margin-bottom:6px;border-radius:10px;background:#FEF3F2;color:#B42318;font-size:13.5px;font-weight:600}
+.od-line .ic{width:16px;height:16px}
+.tasks{list-style:none;margin:0;padding:0}
+.task{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #F4EEE9}
+.task:first-child{border-top:0}
+.chk{width:24px;height:24px;border-radius:7px;border:1.5px solid #8C7F84;background:#fff;display:grid;place-items:center;color:#fff;cursor:pointer;flex:none;padding:0;transition:background-color .15s ease,border-color .15s ease}
+.chk:hover{border-color:#794457}
+.chk.on{background:#794457;border-color:#794457}
+.chk .ic{width:14px;height:14px}
+.t-main{flex:1;min-width:0}
+.t-title{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task.done .t-title{color:#6B6265;text-decoration:line-through}
+.t-meta{display:flex;align-items:center;gap:8px;margin-top:3px;font-size:13px;color:#6B6265;flex-wrap:wrap}
+.t-ev{font-weight:600;color:#4A4447}
+.t-dot{width:3px;height:3px;border-radius:50%;background:#B5A9AE;display:block}
+.due-od{display:inline-flex;align-items:center;gap:4px;color:#B42318;font-weight:700}
+.due-od .ic{width:13px;height:13px}
+.who{width:28px;height:28px;border-radius:50%;background:#F2EDE8;color:#4A4447;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}
+.timeline{list-style:none;margin:0;padding:0}
+.tl-i{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid #F4EEE9}
+.tl-i:first-child{border-top:0;padding-top:2px}
+.tl-date{text-align:center;border:1px solid #EAE3DC;border-radius:10px;padding:6px 0;line-height:1;align-self:start;background:#FCFAF8}
+.tl-date b{display:block;font-size:19px;font-weight:700}
+.tl-date > span{display:block;font-size:11px;font-weight:600;color:#6B6265;margin-top:3px}
+.tl-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tl-name{font-size:14.5px;font-weight:700;margin-right:2px}
+.tl-meta{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;color:#4A4447}
+.tl-meta .ic{width:13px;height:13px;color:#6B6265}
+.tl-meta.none{color:#6B6265;font-style:italic}
+.more{display:inline-flex;margin-top:6px;font-size:13px;font-weight:600;color:#794457;text-decoration:none;border-radius:4px}
+.more:hover{text-decoration:underline;text-underline-offset:3px}
+/* compact module summaries */
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mod{background:#fff;border:1px solid #EAE3DC;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;animation:rise .4s ease both}
+.mod-r{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mod-v{font-size:22px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.mod-s{font-size:13px;line-height:1.45;color:#6B6265}
+.mod-acts{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:2px}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:700}
+.status i{width:9px;height:9px;border-radius:50%;display:block}
+.st-pub{color:#2F6B4F}.st-pub i{background:#3F8A63}
+.st-draft{color:#8A5A12}.st-draft i{background:#D39B2A}
+.tmini{display:flex;gap:6px}
+.tm{width:26px;height:26px;border-radius:6px;flex:none}
+/* activity */
+.act{list-style:none;margin:0;padding:0}
+.act li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #F4EEE9}
+.act li:first-child{border-top:0;padding-top:0}
+.act .av{width:28px;height:28px;font-size:10.5px}
+.act p{margin:0;font-size:13.5px;line-height:1.45;color:#4A4447}
+.act p b{color:#302D2E;font-weight:600}
+.act time{font-size:12.5px;color:#6B6265;white-space:nowrap}
+/* new wedding */
+.setup{background:#fff;border:1px solid #EAE3DC;border-radius:12px;padding:20px 22px;animation:rise .4s ease both}
+.setup-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.setup-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.setup-i{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 12px;border:1px solid #EAE3DC;border-radius:10px;background:#FCFAF8;cursor:pointer;text-align:left;font:600 14px Manrope,system-ui,sans-serif;color:#302D2E}
+.setup-i:hover{border-color:#C9BEB6;background:#fff}
+.setup-i .n{width:28px;height:28px;border-radius:50%;background:#F5EAED;color:#794457;display:grid;place-items:center;font-size:12.5px;font-weight:700;flex:none}
+.setup-i small{display:block;font-size:12.5px;font-weight:500;color:#6B6265;margin-top:2px}
+.panel .empty{padding:6px 0 4px}
+/* page states */
+.page-err{display:flex;justify-content:center;padding:64px 0}
+.pe{max-width:440px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pe .e-ic{width:52px;height:52px;border-radius:14px;background:#FEF3F2;color:#B42318;display:grid;place-items:center;margin-bottom:8px}
+.pe h2{margin:0;font-size:20px}
+.pe p{margin:0 0 12px;font-size:14.5px;color:#6B6265;line-height:1.55}
+.pe code{font-family:inherit;font-size:12.5px;color:#6B6265;margin-bottom:8px}
+.banner{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:12px;border:1px solid #F0D3A1;background:#FFF7E8;color:#8A5A12;margin-bottom:20px}
+.banner .ic{margin-top:2px}
+.banner b{display:block;font-size:14px}
+.banner .bt{font-size:13.5px;color:#4A4447;line-height:1.5}
+.banner .btn{margin-left:auto;background:#fff;border-color:currentColor;color:inherit}
+.revoked{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#F2EDE8}
+.rv{max-width:460px;background:#fff;border:1px solid #E6DED6;border-radius:12px;padding:40px;box-shadow:0 30px 60px -36px rgba(73,44,55,.3)}
+.rv h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:36px;line-height:1.05;margin:20px 0 10px}
+.rv p{margin:0 0 24px;font-size:15px;line-height:1.6;color:#6B6265}
+.rv-actions{display:flex;gap:10px;flex-wrap:wrap}
+/* modal + toast */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(48,45,46,.35);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{width:100%;max-width:420px;background:#fff;border-radius:12px;border:1px solid #E6DED6;box-shadow:0 30px 60px -20px rgba(48,45,46,.45);padding:24px;animation:pop .18s ease both}
+.modal h2{margin:0;font-size:18px}
+.modal p{margin:6px 0 16px;font-size:14px;color:#6B6265;line-height:1.5}
+.ev-pick{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:6px}
+.ev-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;padding:0 14px;border:1px solid #DED5CD;border-radius:10px;background:#fff;font:600 14px Manrope,system-ui,sans-serif;color:#302D2E;cursor:pointer;text-align:left}
+.ev-opt:hover{border-color:#8C7F84}
+.ev-opt.on{border-color:#794457;box-shadow:0 0 0 1px #794457;background:#FCF7F8}
+.ev-opt small{font-weight:500;color:#6B6265}
+.modal-a{display:flex;justify-content:flex-end;gap:8px}
+.toast{position:fixed;right:20px;bottom:20px;z-index:80;display:flex;align-items:center;gap:10px;max-width:360px;padding:12px 16px;border-radius:12px;background:#302D2E;color:#fff;font-size:14px;font-weight:500;box-shadow:0 20px 40px -16px rgba(0,0,0,.45);animation:pop .2s ease both}
+.toast .ic{width:16px;height:16px;color:#EBD8DB}
+/* dev panel (design review only) */
+.dev{position:fixed;left:16px;bottom:16px;z-index:100;width:360px;max-width:calc(100vw - 32px);background:#1F1D1E;color:#EFE8E2;border:1px dashed rgba(235,216,219,.45);border-radius:12px;box-shadow:0 24px 48px -20px rgba(0,0,0,.5);font:500 13px/1.4 Manrope,system-ui,sans-serif}
+.dev-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 14px}
+.dev-tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#F5EAED}
+.dev-tag i,.dev-chip i{display:block;width:8px;height:8px;border-radius:2px;background:#E8A33D}
+.dev-x{min-width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#EFE8E2;display:grid;place-items:center;cursor:pointer}
+.dev-body{max-height:min(66vh,620px);overflow:auto;padding:4px 14px 14px;border-top:1px solid rgba(255,255,255,.1)}
+.dev-h{margin:14px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C9BEB6}
+.dev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.dev-btn{min-height:32px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#EFE8E2;font:600 12.5px/1.25 Manrope,system-ui,sans-serif;text-align:left;cursor:pointer}
+.dev-btn:hover{background:rgba(255,255,255,.1)}
+.dev-btn.on{background:#F5EAED;border-color:#F5EAED;color:#302D2E}
+.dev-row{display:grid;gap:4px;margin-top:8px}
+.dev-row label{font-size:12px;color:#C9BEB6}
+.dev select{width:100%;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#2B2829;color:#EFE8E2;font:500 13px Manrope,system-ui,sans-serif;padding:0 8px}
+.dev-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:#C9BEB6}
+.dev-chip{position:fixed;left:16px;bottom:16px;z-index:100;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px dashed rgba(235,216,219,.5);background:#1F1D1E;color:#F5EAED;font:700 12px/1 Manrope,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 24px -12px rgba(0,0,0,.5)}
+/* content-width driven layout (the sidebar can collapse, so use the workspace width) */
+.content{container-type:inline-size}
+@media (min-width:1700px){
+.content{padding:28px 36px 56px}
+}
+@media (max-width:1365px){
+.content{padding:20px 24px 40px}
+}
+@container (max-width:1040px){
+.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mods{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:860px){
+.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:560px){
+.dash{gap:12px}
+.wh{flex-direction:column;align-items:stretch;gap:14px;padding:18px}
+.cd{align-items:flex-start;text-align:left;padding:14px 0 0;border-left:0;border-top:1px solid #EFE8E2}
+.cd-n{font-size:34px}
+.metrics,.mods{gap:12px}
+.mc{padding:16px;gap:12px}
+.mc-k{font-size:13px;gap:8px}
+.mc-ic{width:26px;height:26px}
+.mc-v{font-size:22px}
+.mc-v small{font-size:14px}
+.panel{padding:18px 16px}
+.ph{flex-wrap:wrap;row-gap:6px}
+.ph h2{flex:1 1 100%}
+.ph .acts{margin-left:0}
+.mod{padding:16px}
+.mod-v{font-size:20px}
+.act li{grid-template-columns:28px minmax(0,1fr)}
+.act time{grid-column:2;margin-top:-6px}
+}
+@container (max-width:340px){
+.metrics,.mods{grid-template-columns:minmax(0,1fr)}
+}
+/* tablet: drawer navigation */
+@media (max-width:1023px){
+.app{grid-template-columns:minmax(0,1fr)}
+.side,.side.collapsed{position:fixed;left:0;top:0;bottom:0;width:288px;max-width:86vw;transform:translateX(-102%);transition:transform .25s ease;box-shadow:0 0 0 rgba(0,0,0,0)}
+.side.open{transform:none;box-shadow:24px 0 48px -24px rgba(0,0,0,.35)}
+.side.collapsed .ws,.side.collapsed .nav-t,.side.collapsed .me-t,.side.collapsed .me .icon-btn{display:revert}
+.side.collapsed .nav-l{font-size:11.5px;padding:0 12px 6px;margin:0;height:auto;background:none}
+.side.collapsed .nav-i{justify-content:flex-start;padding:0 12px}
+.side.collapsed .side-head{justify-content:flex-start;padding:20px 18px 16px}
+.icon-btn.side-close{display:grid}
+.nav-i.collapse-btn{display:none}
+.backdrop{display:block;position:fixed;inset:0;z-index:28;background:rgba(48,45,46,.35)}
+.icon-btn.menu-toggle{display:grid}
+.top{padding:0 20px}
+.content{padding:20px}
+}
+/* mobile */
+@media (max-width:640px){
+.top{padding:0 12px;gap:8px}
+.top-title h1{font-size:17px}
+.btn-new span{display:none}
+.btn-new{padding:0;width:40px}
+.content{padding:16px 12px 88px}
+.toast{left:12px;right:12px;bottom:76px;max-width:none}
+.dev{left:8px;right:8px;bottom:8px;width:auto;max-width:none}
+.dev-chip{left:12px;bottom:12px}
+.pop{position:fixed;left:12px;right:12px;top:64px;width:auto;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none !important;transition:none !important}
+.sk{background:#F2EDE8}
+}
+</style>
+</helmet>
+<div class="app" onKeyDown="{{onKey}}">
+<sc-if value="{{revoked}}" hint-placeholder-val="{{ false }}">
+<main class="revoked" style="grid-column: 1 / -1">
+<div class="rv" role="alert">
+<svg width="44" height="44" viewBox="0 0 48 48" fill="none" role="img" aria-label="Make My Marriage"><g stroke="#794457" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36V22a9 9 0 0 1 18 0v14"></path><path d="M15 36V22a9 9 0 0 1 18 0v14"></path><path d="M24 36V22a9 9 0 0 1 18 0v14"></path></g></svg>
+<h1>You no longer have access to this wedding.</h1>
+<p>Your organiser access may have been removed by a wedding admin. If you think this is a mistake, ask one of the wedding's admins to invite you again.</p>
+<div class="rv-actions"><button class="btn btn-primary" type="button" onClick="{{signOut}}">Sign out</button><a class="btn btn-outline" href="Main.dc.html">Back to home</a></div>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{notRevoked}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{drawer}}" hint-placeholder-val="{{ false }}"><div class="backdrop" aria-hidden="true" onClick="{{closeDrawer}}"></div></sc-if>
+<aside class="{{sideCls}}" id="app-nav" aria-label="Wedding workspace">
+<div class="side-head">
+<span class="side-logo"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="#794457" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36V22a9 9 0 0 1 18 0v14"></path><path d="M15 36V22a9 9 0 0 1 18 0v14"></path><path d="M24 36V22a9 9 0 0 1 18 0v14"></path></g></svg></span>
+<div class="ws"><div class="ws-name">Ananya &amp; Kabir</div><div class="ws-sub">14 Feb 2027 · Udaipur</div></div>
+<button class="icon-btn sm side-close" type="button" aria-label="Close navigation" onClick="{{closeDrawer}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+<nav class="nav" aria-label="Main">
+<div class="nav-g"><div class="nav-l">Overview</div>
+<a class="nav-i on" href="#dashboard" aria-current="page" title="Dashboard"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg><span class="nav-t">Dashboard</span></a>
+</div>
+<div class="nav-g"><div class="nav-l">Wedding planning</div>
+<a class="nav-i" href="#events" title="Events"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><span class="nav-t">Events</span></a>
+<sc-if value="{{m2}}" hint-placeholder-val="{{ true }}">
+<a class="nav-i" href="#tasks" title="Tasks"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg><span class="nav-t">Tasks</span></a>
+<a class="nav-i" href="#expenses" title="Expenses &amp; Budget"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg><span class="nav-t">Expenses &amp; Budget</span></a>
+<a class="nav-i" href="#vendors" title="Vendors"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span class="nav-t">Vendors</span></a>
+</sc-if>
+</div>
+<sc-if value="{{m3}}" hint-placeholder-val="{{ true }}">
+<div class="nav-g"><div class="nav-l">Guest management</div>
+<a class="nav-i" href="#guests" title="Guests"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span class="nav-t">Guests</span></a>
+<a class="nav-i" href="#invitations" title="Invitations"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span class="nav-t">Invitations</span></a>
+<a class="nav-i" href="#rsvp" title="RSVP"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg><span class="nav-t">RSVP</span></a>
+</div>
+<div class="nav-g"><div class="nav-l">Wedding experience</div>
+<a class="nav-i" href="#website" title="Wedding Website"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><span class="nav-t">Wedding Website</span></a>
+<sc-if value="{{m5}}" hint-placeholder-val="{{ true }}"><a class="nav-i" href="#gallery" title="Photo Gallery"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"></path></svg><span class="nav-t">Photo Gallery</span></a></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{adminGroup}}" hint-placeholder-val="{{ true }}">
+<div class="nav-g"><div class="nav-l">Administration</div>
+<sc-if value="{{m2}}" hint-placeholder-val="{{ true }}"><a class="nav-i" href="#activity" title="Activity Logs"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg><span class="nav-t">Activity Logs</span></a></sc-if>
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{ true }}">
+<a class="nav-i" href="#organizers" title="Organizers"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg><span class="nav-t">Organizers</span></a>
+<a class="nav-i" href="#settings" title="Wedding Settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="nav-t">Wedding Settings</span></a>
+</sc-if>
+</div>
+</sc-if>
+</nav>
+<div class="side-foot">
+<button class="nav-i collapse-btn" type="button" onClick="{{toggleCollapse}}" aria-label="{{collapseLabel}}" aria-controls="app-nav" aria-expanded="{{sideExpanded}}" title="{{collapseLabel}}"><sc-if value="{{sideExpandedBool}}" hint-placeholder-val="{{ true }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18"></path><path d="m16 15-3-3 3-3"></path></svg></sc-if><sc-if value="{{collapsedBool}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18"></path><path d="m14 9 3 3-3 3"></path></svg></sc-if><span class="nav-t">{{collapseText}}</span></button>
+<div class="me"><span class="{{meAvCls}}">{{meInitials}}</span><div class="me-t"><div class="me-n">{{meName}}</div><div class="me-r">{{meRole}}</div></div><button class="icon-btn sm" type="button" aria-label="Sign out" title="Sign out" onClick="{{signOut}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path></svg></button></div>
+</div>
+</aside>
+
+<div class="main">
+<header class="top">
+<button class="icon-btn menu-toggle" type="button" aria-label="Open navigation" aria-controls="app-nav" aria-expanded="{{drawerExpanded}}" onClick="{{openDrawer}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+<div class="top-title"><h1>Dashboard</h1></div>
+<div class="top-actions">
+<div class="pop-wrap">
+<button class="btn btn-primary btn-new" type="button" aria-haspopup="menu" aria-expanded="{{quickOpen}}" aria-label="Quick actions" onClick="{{toggleQuick}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg><span>New</span></button>
+<sc-if value="{{menuQuick}}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="menu" aria-label="Quick actions">
+<button class="mi" role="menuitem" type="button" onClick="{{qa.event}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Add event</button>
+<sc-if value="{{m2}}" hint-placeholder-val="{{ true }}">
+<button class="mi" role="menuitem" type="button" onClick="{{qa.task}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg>Add task…</button>
+<button class="mi" role="menuitem" type="button" onClick="{{qa.expense}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a6 6 0 0 0 0-10"></path></svg>Add expense</button>
+</sc-if>
+<sc-if value="{{m3}}" hint-placeholder-val="{{ true }}">
+<button class="mi" role="menuitem" type="button" onClick="{{qa.guest}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg>Add guest</button>
+<button class="mi" role="menuitem" type="button" onClick="{{qa.invites}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Manage invitations</button>
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{ true }}"><button class="mi" role="menuitem" type="button" onClick="{{qa.website}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>Wedding website settings</button></sc-if>
+</sc-if>
+<sc-if value="{{m5}}" hint-placeholder-val="{{ true }}"><button class="mi" role="menuitem" type="button" onClick="{{qa.photos}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m17 8-5-5-5 5"></path><path d="M12 3v12"></path></svg>Upload photos</button></sc-if>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{m3}}" hint-placeholder-val="{{ true }}">
+<div class="pop-wrap">
+<button class="icon-btn" type="button" aria-haspopup="dialog" aria-expanded="{{notifOpen}}" aria-label="{{bellLabel}}" onClick="{{toggleNotif}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"></path><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"></path></svg><sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><span class="badge" aria-hidden="true">{{unread}}</span></sc-if></button>
+<sc-if value="{{menuNotif}}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="dialog" aria-label="Notifications">
+<div class="pop-h"><span>Notifications</span><sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><button class="text-btn" type="button" onClick="{{markRead}}">Mark all as read</button></sc-if></div>
+<sc-if value="{{hasNotifs}}" hint-placeholder-val="{{ true }}">
+<ul class="notif"><sc-for list="{{notifs}}" as="n" hint-placeholder-count="3"><li><span class="{{n.dot}}" aria-hidden="true"></span><div><b>{{n.t}}</b><span class="ns">{{n.s}}</span></div></li></sc-for></ul>
+</sc-if>
+<sc-if value="{{noNotifs}}" hint-placeholder-val="{{ false }}"><div class="pop-empty">You're all caught up.</div></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<div class="pop-wrap">
+<button class="av-btn" type="button" aria-haspopup="menu" aria-expanded="{{profileOpen}}" aria-label="Account menu" onClick="{{toggleProfile}}"><span class="{{meAvCls}}">{{meInitials}}</span></button>
+<sc-if value="{{menuProfile}}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="menu" aria-label="Account" style="width: 260px">
+<div class="who-box"><span class="{{meAvCls}}">{{meInitials}}</span><div><b>{{meName}}</b><span class="em">{{meEmail}}</span><div><span class="role">{{meRole}}</span></div></div></div>
+<div class="mi-sep"></div>
+<button class="mi" role="menuitem" type="button" onClick="{{qa.profile}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Your profile</button>
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{ true }}"><button class="mi" role="menuitem" type="button" onClick="{{qa.settings}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>Wedding settings</button></sc-if>
+<div class="mi-sep"></div>
+<button class="mi" role="menuitem" type="button" onClick="{{signOut}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path></svg>Sign out</button>
+</div>
+</sc-if>
+</div>
+</div>
+</header>
+
+<main class="content" id="main" aria-busy="{{pageBusy}}">
+<sc-if value="{{network}}" hint-placeholder-val="{{ false }}">
+<div class="banner" role="status"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"></path><path d="M8.5 16.43a5 5 0 0 1 7 0"></path><path d="M5 12.86a10 10 0 0 1 5.17-2.69"></path><path d="M19 12.86a10 10 0 0 0-2-1.43"></path><path d="M2 8.82a15 15 0 0 1 4.18-2.65"></path><path d="M22 8.82a15 15 0 0 0-11.29-3.76"></path><path d="m2 2 20 20"></path></svg><div><b>You're offline</b><span class="bt">Showing what was last loaded at 1:12 AM. Changes won't save until you're back online.</span></div><button class="btn btn-sm" type="button" onClick="{{retryNetwork}}" disabled="{{reconnecting}}"><sc-if value="{{reconnecting}}" hint-placeholder-val="{{ false }}"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.25" stroke-width="2.5" fill="none"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"></path></svg></sc-if>{{reconnectLabel}}</button></div>
+</sc-if>
+
+<sc-if value="{{pageError}}" hint-placeholder-val="{{ false }}">
+<div class="page-err"><div class="pe" role="alert">
+<span class="e-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg></span>
+<h2>We couldn't load your dashboard</h2>
+<p>Something went wrong on our side. Your wedding details are safe. Please try again.</p>
+<code>Error 500</code>
+<button class="btn btn-primary" type="button" onClick="{{retryPage}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M8 16H3v5"></path></svg>Try again</button>
+</div></div>
+</sc-if>
+
+<sc-if value="{{showGrid}}" hint-placeholder-val="{{ true }}">
+<div class="dash">
+
+<section class="wh" aria-labelledby="w-names">
+<sc-if value="{{pageLoading}}" hint-placeholder-val="{{ false }}"><div class="skel" style="flex: 1" aria-hidden="true"><span class="sk t"></span><span class="sk w40" style="height: 28px"></span><span class="sk w60"></span></div><div class="skel" style="flex: none; width: 150px" aria-hidden="true"><span class="sk" style="height: 34px"></span></div></sc-if>
+<sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
+<div class="wh-main"><div class="wh-k">Your wedding</div><h2 class="wh-n" id="w-names">Ananya <em>&amp;</em> Kabir</h2>
+<div class="wh-d"><span class="wh-i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Sunday, 14 February 2027</span><span class="wh-i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Udaipur</span></div></div>
+<div class="cd">
+<sc-if value="{{cdBefore}}" hint-placeholder-val="{{ true }}"><div class="cd-r"><span class="cd-n">{{daysLeft}}</span><span class="cd-u">days to go</span></div></sc-if>
+<sc-if value="{{cdToday}}" hint-placeholder-val="{{ false }}"><span class="cd-w">Today's the day</span></sc-if>
+<sc-if value="{{cdPassed}}" hint-placeholder-val="{{ false }}"><span class="cd-w">Happily married</span></sc-if>
+<span class="cd-s">{{cdSub}}</span>
+</div>
+</sc-if>
+</section>
+
+<sc-if value="{{showMetrics}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{notSetup}}" hint-placeholder-val="{{ true }}">
+<div class="metrics">
+<section class="mc" aria-label="Active events"><sc-if value="{{pageLoading}}" hint-placeholder-val="{{ false }}"><div class="skel" aria-hidden="true"><span class="sk t"></span><span class="sk w60" style="height: 26px"></span><span class="sk w80"></span></div></sc-if><sc-if value="{{ready}}" hint-placeholder-val="{{ true }}"><div class="mc-k"><span class="mc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span>Active events</div><div class="mc-b"><div class="mc-v">{{mEvents}}</div><a class="mc-a" href="#events">{{mEventsSub}}</a></div></sc-if></section>
+<sc-if value="{{m2}}" hint-placeholder-val="{{ true }}">
+<section class="mc" aria-label="Tasks completed"><sc-if value="{{pageLoading}}" hint-placeholder-val="{{ false }}"><div class="skel" aria-hidden="true"><span class="sk t"></span><span class="sk w60" style="height: 26px"></span><span class="sk w80"></span></div></sc-if><sc-if value="{{ready}}" hint-placeholder-val="{{ true }}"><div class="mc-k"><span class="mc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg></span>Tasks completed</div>
+<sc-if value="{{hasTasks}}" hint-placeholder-val="{{ true }}"><div class="mc-b"><div class="mc-v">{{tDone}}<small> of {{tTotal}}</small></div><div class="bar" role="img" aria-label="{{tPctLabel}}"><span style="width: {{tPct}}"></span></div><div class="mc-s">{{tPctLine}}</div></div></sc-if>
+<sc-if value="{{noTasks}}" hint-placeholder-val="{{ false }}"><div class="mc-b"><div class="mc-v quiet">No tasks yet</div><div class="mc-s">Add tasks inside an event</div></div></sc-if>
+</sc-if></section>
+<section class="mc" aria-label="Total expenses">
+<sc-if value="{{budgetLoading}}" hint-placeholder-val="{{ false }}"><div class="skel" aria-hidden="true"><span class="sk t"></span><span class="sk w60" style="height: 26px"></span><span class="sk w80"></span></div><span class="sr-only" role="status">Loading expenses</span></sc-if>
+<sc-if value="{{budgetError}}" hint-placeholder-val="{{ false }}"><div class="mc-k"><span class="mc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a6 6 0 0 0 0-10"></path></svg></span>Total expenses</div><div class="mc-err" role="alert"><span class="mc-err-r"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>Expenses didn't load</span><button class="txt-btn" type="button" onClick="{{retryBudget}}">Try again</button></div></sc-if>
+<sc-if value="{{expReady}}" hint-placeholder-val="{{ true }}"><div class="mc-k"><span class="mc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a6 6 0 0 0 0-10"></path></svg></span>Total expenses</div><div class="mc-b"><div class="mc-v">{{expTotal}}</div>
+<sc-if value="{{budgetSet}}" hint-placeholder-val="{{ true }}"><div class="bar" role="img" aria-label="{{budAria}}"><span style="width: {{budPct}}"></span></div><div class="mc-s">{{budTile}}</div></sc-if>
+<sc-if value="{{budgetOver}}" hint-placeholder-val="{{ false }}"><div class="bar over" role="img" aria-label="{{budAria}}"><span style="width: 100%"></span></div><div class="mc-s bad"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4M12 17h.01"></path></svg>{{overTile}}</div></sc-if>
+<sc-if value="{{budgetNone}}" hint-placeholder-val="{{ false }}"><div class="mc-s">No overall budget set · <a class="mc-a" href="#set-budget">Set one</a></div></sc-if>
+<sc-if value="{{budgetEmptyTile}}" hint-placeholder-val="{{ false }}"><div class="mc-s">No expenses recorded yet</div></sc-if>
+</div></sc-if>
+</section>
+</sc-if>
+<sc-if value="{{m3}}" hint-placeholder-val="{{ true }}">
+<section class="mc" aria-label="Guest records"><sc-if value="{{pageLoading}}" hint-placeholder-val="{{ false }}"><div class="skel" aria-hidden="true"><span class="sk t"></span><span class="sk w60" style="height: 26px"></span><span class="sk w80"></span></div></sc-if><sc-if value="{{ready}}" hint-placeholder-val="{{ true }}"><div class="mc-k"><span class="mc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>Guest records</div><div class="mc-b"><div class="mc-v">{{gRecords}}</div><div class="mc-s">{{gRecordsSub}}</div></div></sc-if></section>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{setupReady}}" hint-placeholder-val="{{ false }}">
+<section class="setup" aria-labelledby="h-setup">
+<div class="setup-h"><h2 class="card-t" id="h-setup">Set up your wedding</h2><span class="muted" style="font-size: 13px">A few first steps, whenever you're ready</span></div>
+<ul class="setup-list">
+<li><button class="setup-i" type="button" onClick="{{qa.event}}"><span class="n">1</span><span>Add your first event<small>Mehendi, ceremony, reception…</small></span></button></li>
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{ true }}"><li><button class="setup-i" type="button" onClick="{{qa.organizers}}"><span class="n">2</span><span>Invite family to plan<small>Add admins or managers</small></span></button></li></sc-if>
+<sc-if value="{{m3}}" hint-placeholder-val="{{ true }}"><li><button class="setup-i" type="button" onClick="{{qa.guest}}"><span class="n">3</span><span>Start your guest list<small>Individuals or families</small></span></button></li></sc-if>
+<sc-if value="{{m2}}" hint-placeholder-val="{{ true }}"><li><button class="setup-i" type="button" onClick="{{qa.budget}}"><span class="n">4</span><span>Set a budget<small>Optional, a guide only</small></span></button></li></sc-if>
+</ul>
+</section>
+</sc-if>
+</sc-if>
+
+<div class="{{duoCls}}">
+<sc-if value="{{m2}}" hint-placeholder-val="{{ true }}">
+<section class="panel" aria-labelledby="h-att">
+<div class="ph"><h2 id="h-att">Needs your attention</h2><div class="acts"><a class="link" href="#tasks">View all tasks</a><button class="btn btn-outline btn-sm" type="button" onClick="{{qa.task}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>Add task</button></div></div>
+<sc-if value="{{pageLoading}}" hint-placeholder-val="{{ false }}"><div class="skel" aria-hidden="true"><span class="sk w80"></span><span class="sk w60"></span><span class="sk w80"></span><span class="sk w60"></span></div></sc-if>
+<sc-if value="{{tasksReady}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{hasOverdue}}" hint-placeholder-val="{{ false }}"><div class="od-line" role="status"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>{{overdueLine}}</div></sc-if>
+<ul class="tasks">
+<sc-for list="{{attTasks}}" as="t" hint-placeholder-count="3">
+<li class="{{t.cls}}">
+<button class="{{t.chkCls}}" type="button" role="checkbox" aria-checked="{{t.checked}}" aria-label="{{t.aria}}" onClick="{{t.toggle}}" disabled="{{offline}}"><sc-if value="{{t.done}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></button>
+<div class="t-main"><div class="t-title">{{t.title}}</div><div class="t-meta"><span class="t-ev">{{t.event}}</span><span class="t-dot" aria-hidden="true"></span>
+<sc-if value="{{t.od}}" hint-placeholder-val="{{ false }}"><span class="due-od"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Overdue · {{t.due}}</span></sc-if>
+<sc-if value="{{t.notOd}}" hint-placeholder-val="{{ true }}"><span>Due {{t.due}}</span></sc-if>
+</div></div>
+<span class="who" title="{{t.whoName}}" aria-label="{{t.whoAria}}">{{t.who}}</span>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+<sc-if value="{{tasksEmpty}}" hint-placeholder-val="{{ false }}">
+<div class="empty"><span class="empty-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg></span><b>{{tasksEmptyTitle}}</b><p>{{tasksEmptyBody}}</p><button class="btn btn-outline btn-sm" type="button" onClick="{{tasksEmptyAction}}">{{tasksEmptyCta}}</button></div>
+</sc-if>
+</section>
+</sc-if>
+
+<section class="panel" aria-labelledby="h-next">
+<div class="ph"><h2 id="h-next">Coming up next</h2><div class="acts"><a class="link" href="#events">View all events</a><button class="icon-btn sm" type="button" aria-label="Add event" title="Add event" onClick="{{qa.event}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button></div></div>
+<sc-if value="{{pageLoading}}" hint-placeholder-val="{{ false }}"><div class="skel" aria-hidden="true"><span class="sk mid"></span><span class="sk mid"></span><span class="sk mid"></span></div></sc-if>
+<sc-if value="{{eventsReady}}" hint-placeholder-val="{{ true }}">
+<ol class="timeline">
+<sc-for list="{{events3}}" as="e" hint-placeholder-count="3">
+<li class="tl-i"><div class="tl-date" aria-hidden="true"><b>{{e.day}}</b><span>{{e.mon}}</span></div>
+<div><div class="tl-top"><span class="tl-name">{{e.name}}</span><sc-if value="{{e.hasStatus}}" hint-placeholder-val="{{ false }}"><span class="{{e.statusCls}}">{{e.status}}</span></sc-if></div>
+<div class="tl-meta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span class="sr-only">When: </span>{{e.time}}</div>
+<div class="{{e.venueCls}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="sr-only">Where: </span>{{e.venue}}</div></div>
+</li>
+</sc-for>
+</ol>
+<sc-if value="{{hasMoreEvents}}" hint-placeholder-val="{{ false }}"><a class="more" href="#events">{{moreEvents}}</a></sc-if>
+</sc-if>
+<sc-if value="{{eventsEmpty}}" hint-placeholder-val="{{ false }}">
+<div class="empty"><span class="empty-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span><b>{{evEmptyTitle}}</b><p>{{evEmptyBody}}</p><button class="btn btn-outline btn-sm" type="button" onClick="{{evEmptyAction}}">{{evEmptyCta}}</button></div>
+</sc-if>
+</section>
+</div>
+
+<sc-if value="{{showMods}}" hint-placeholder-val="{{ true }}">
+<div class="mods">
+<sc-if value="{{m3}}" hint-placeholder-val="{{ true }}">
+<section class="mod" aria-label="RSVP">
+<sc-if value="{{guestsLoading}}" hint-placeholder-val="{{ false }}"><div class="skel" aria-hidden="true"><span class="sk t"></span><span class="sk w40" style="height: 22px"></span><span class="sk w80"></span></div><span class="sr-only" role="status">Loading RSVP</span></sc-if>
+<sc-if value="{{rsvpReady}}" hint-placeholder-val="{{ true }}"><div class="mc-k"><span class="mc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg></span>RSVP</div>
+<sc-if value="{{rsvpLive}}" hint-placeholder-val="{{ true }}"><div class="mod-r"><span class="mod-v">{{gAwaiting}}</span><span class="mod-s">event replies awaited</span></div><div class="mod-acts"><a class="link" href="#rsvp" style="padding-left: 0">View responses</a></div></sc-if>
+<sc-if value="{{rsvpOff}}" hint-placeholder-val="{{ false }}"><div class="mod-s">RSVP is turned off. {{gCollected}} replies collected earlier are saved.</div><sc-if value="{{isAdmin}}" hint-placeholder-val="{{ true }}"><div class="mod-acts"><a class="link" href="#rsvp-settings" style="padding-left: 0">Turn on RSVP</a></div></sc-if></sc-if>
+<sc-if value="{{rsvpNoGuests}}" hint-placeholder-val="{{ false }}"><div class="mod-s">No guests yet. Replies appear here once invitations go out.</div><div class="mod-acts"><button class="txt-btn" type="button" onClick="{{qa.guest}}">Add guests</button></div></sc-if>
+</sc-if>
+</section>
+<section class="mod" aria-label="Wedding website">
+<sc-if value="{{pageLoading}}" hint-placeholder-val="{{ false }}"><div class="skel" aria-hidden="true"><span class="sk t"></span><span class="sk w40" style="height: 22px"></span><span class="sk w80"></span></div></sc-if>
+<sc-if value="{{ready}}" hint-placeholder-val="{{ true }}"><div class="mc-k"><span class="mc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span>Wedding website</div>
+<span class="{{webStatusCls}}"><i aria-hidden="true"></i>{{webStatus}}</span>
+<div class="mod-s">{{webShort}}</div>
+<div class="mod-acts"><button class="txt-btn" type="button" onClick="{{qa.preview}}">Preview</button>
+<sc-if value="{{canPublish}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary btn-sm" type="button" onClick="{{publish}}" disabled="{{publishing}}"><sc-if value="{{publishing}}" hint-placeholder-val="{{ false }}"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.3" stroke-width="2.5" fill="none"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"></path></svg></sc-if>{{publishLabel}}</button></sc-if>
+<sc-if value="{{canCustomise}}" hint-placeholder-val="{{ false }}"><button class="txt-btn" type="button" onClick="{{qa.website}}">Manage</button></sc-if>
+<sc-if value="{{managerDraftNote}}" hint-placeholder-val="{{ false }}"><span class="mod-s">Admins can publish</span></sc-if>
+</div>
+</sc-if>
+</section>
+</sc-if>
+<sc-if value="{{m2}}" hint-placeholder-val="{{ true }}">
+<section class="mod" aria-label="Saved vendors">
+<sc-if value="{{pageLoading}}" hint-placeholder-val="{{ false }}"><div class="skel" aria-hidden="true"><span class="sk t"></span><span class="sk w40" style="height: 22px"></span><span class="sk w60"></span></div></sc-if>
+<sc-if value="{{ready}}" hint-placeholder-val="{{ true }}"><div class="mc-k"><span class="mc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span>Saved vendors</div>
+<sc-if value="{{hasVendors}}" hint-placeholder-val="{{ true }}"><div class="mod-r"><span class="mod-v">{{vCount}}</span><span class="mod-s">vendors saved</span></div><div class="mod-acts"><a class="link" href="#vendors" style="padding-left: 0">Open vendors</a></div></sc-if>
+<sc-if value="{{noVendors}}" hint-placeholder-val="{{ false }}"><div class="mod-s">Nothing saved yet.</div><div class="mod-acts"><a class="link" href="#discover" style="padding-left: 0">Discover vendors</a></div></sc-if>
+</sc-if>
+</section>
+</sc-if>
+<sc-if value="{{m5}}" hint-placeholder-val="{{ true }}">
+<section class="mod" aria-label="Wedding memories">
+<sc-if value="{{pageLoading}}" hint-placeholder-val="{{ false }}"><div class="skel" aria-hidden="true"><span class="sk t"></span><span class="sk w40" style="height: 22px"></span><span class="sk w60"></span></div></sc-if>
+<sc-if value="{{ready}}" hint-placeholder-val="{{ true }}"><div class="mc-k"><span class="mc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"></path></svg></span>Wedding memories</div>
+<sc-if value="{{photosReady}}" hint-placeholder-val="{{ true }}"><div class="mod-r"><span class="mod-v">1,284</span><span class="mod-s">photos</span><span class="tmini" aria-hidden="true" style="margin-left: auto"><span class="tm" style="background: #EBD8DB"></span><span class="tm" style="background: #DED5CD"></span><span class="tm" style="background: #8E5A6C"></span></span></div><div class="mod-acts"><a class="link" href="#gallery" style="padding-left: 0">Open gallery</a></div></sc-if>
+<sc-if value="{{photosEmpty}}" hint-placeholder-val="{{ false }}"><div class="mod-s">No photos yet. Upload after each ceremony, or let guests share by QR code.</div><div class="mod-acts"><button class="txt-btn" type="button" onClick="{{qa.photos}}">Upload photos</button></div></sc-if>
+</sc-if>
+</section>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{m2}}" hint-placeholder-val="{{ true }}">
+<section class="panel" aria-labelledby="h-activity">
+<div class="ph" style="margin-bottom: 10px"><h2 id="h-activity">Recent activity</h2><div class="acts"><a class="link" href="#activity">View all activity</a></div></div>
+<sc-if value="{{pageLoading}}" hint-placeholder-val="{{ false }}"><div class="skel" aria-hidden="true"><span class="sk w80"></span><span class="sk w60"></span><span class="sk w80"></span></div></sc-if>
+<sc-if value="{{ready}}" hint-placeholder-val="{{ true }}"><ul class="act"><sc-for list="{{activity3}}" as="a" hint-placeholder-count="3"><li><span class="{{a.avCls}}" aria-hidden="true">{{a.ini}}</span><p><b>{{a.actor}}</b> {{a.action}} <b>{{a.object}}</b>{{a.ctxText}}</p><time>{{a.time}}</time></li></sc-for></ul></sc-if>
+</section>
+</sc-if>
+
+</div>
+</sc-if>
+</main>
+</div>
+
+<sc-if value="{{modalTask}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" onClick="{{closeModalScrim}}">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt-h">
+<h2 id="mt-h">Add a task</h2>
+<p>Every task belongs to an event. Which one is this for?</p>
+<sc-if value="{{hasPickEvents}}" hint-placeholder-val="{{ true }}">
+<ul class="ev-pick" role="radiogroup" aria-label="Event"><sc-for list="{{pick}}" as="o" hint-placeholder-count="5"><li><button class="{{o.cls}}" type="button" role="radio" aria-checked="{{o.checked}}" onClick="{{o.choose}}"><span>{{o.name}}</span><small>{{o.date}}</small></button></li></sc-for></ul>
+</sc-if>
+<sc-if value="{{noPickEvents}}" hint-placeholder-val="{{ false }}"><p style="margin-top: 0"><b>You don't have any active events yet.</b> Add an event first, then add tasks to it.</p></sc-if>
+<div class="modal-a"><button class="btn btn-outline" type="button" onClick="{{closeModal}}">Cancel</button><button class="btn btn-primary" type="button" onClick="{{confirmTask}}" disabled="{{cantConfirm}}">{{confirmLabel}}</button></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{toast}}</div></sc-if>
+</sc-if>
+</div>
+
+<sc-if value="{{devPanel}}" hint-placeholder-val="{{ false }}">
+<aside class="dev" aria-label="Design-review state controls, not part of the product">
+<div class="dev-head"><span class="dev-tag"><i></i>Design review · Dashboard</span><button class="dev-x" type="button" aria-label="Collapse state controls" aria-expanded="true" onClick="{{toggleDev}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div>
+<div class="dev-body">
+<div class="dev-h">Scenario</div>
+<div class="dev-grid"><sc-for list="{{presets}}" as="p" hint-placeholder-count="21"><button class="{{p.cls}}" type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div>
+<div class="dev-h">Context</div>
+<div class="dev-row"><label for="dev-role">Organiser role</label><select id="dev-role" value="{{role}}" onChange="{{onRole}}"><option value="admin">Admin · Ananya Sharma</option><option value="manager">Manager · Rohan Mehta</option></select></div>
+<div class="dev-row"><label for="dev-rel">Released modules</label><select id="dev-rel" value="{{relStr}}" onChange="{{onRel}}"><option value="10">V1.0 · Complete MVP</option><option value="5">V0.5 · + Gallery &amp; memories</option><option value="4">V0.4 · + Customisation &amp; livestreams</option><option value="3">V0.3 · + Guests, website, RSVP, notifications</option><option value="2">V0.2 · + Tasks, expenses, vendors, activity</option><option value="1">V0.1 · Identity, events, organisers</option></select></div>
+<div class="dev-foot"><span>Never rendered in production builds.</span><button class="dev-btn" type="button" onClick="{{reset}}">Reset</button></div>
+</div>
+</aside>
+</sc-if>
+<sc-if value="{{devChip}}" hint-placeholder-val="{{ false }}"><button class="dev-chip" type="button" aria-expanded="false" aria-label="Open design-review state controls" onClick="{{toggleDev}}"><i></i>Review · States</button></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"devTools":{"editor":"boolean","default":true,"section":"Design review"},"devPanelOpen":{"editor":"boolean","default":false,"section":"Design review"},"startCollapsed":{"editor":"boolean","default":false,"section":"Layout"},"startScenario":{"editor":"enum","options":["full","new"],"default":"full","section":"Design review"},"$preview":{"width":1440,"height":1260}}'>
+var PRESETS = [
+  ['full', 'Fully populated'], ['partial', 'Partially populated'], ['new', 'New wedding'],
+  ['pageLoading', 'Initial loading'], ['compLoading', 'Component loading'], ['pageError', 'Dashboard API error'],
+  ['compError', 'Component error'], ['network', 'Network failure'], ['noUpcoming', 'No upcoming events'],
+  ['noTasks', 'No tasks'], ['overdue', 'Overdue tasks'], ['noBudget', 'No budget set'],
+  ['overBudget', 'Budget exceeded'], ['rsvpOff', 'RSVP disabled'], ['unpublished', 'Website unpublished'],
+  ['emptyGallery', 'Empty gallery'], ['today', 'Wedding today'], ['passed', 'Wedding passed'],
+  ['admin', 'Admin view'], ['manager', 'Manager view'], ['revoked', 'Access revoked']
+];
+var CAT_COLORS = ['#794457', '#B07A8C', '#D9B6C0', '#6B6265', '#B5A79E', '#E3D9D0'];
+var DATA = {
+  full: {
+    events: [
+      { id: 'arr', name: 'Guest arrivals', day: '11', mon: 'Feb', date: 'Thu 11 – Fri 12 Feb', time: 'Thu 11 Feb – Fri 12 Feb', venue: 'Pichola Haveli', tag: 'Multi-day' },
+      { id: 'haldi', name: 'Haldi', day: '12', mon: 'Feb', date: 'Fri 12 Feb', time: 'Fri, 10:00 AM – 1:00 PM', venue: 'Courtyard, Pichola Haveli' },
+      { id: 'mehendi', name: 'Mehendi', day: '12', mon: 'Feb', date: 'Fri 12 Feb', time: 'Fri, 4:00 PM – 9:00 PM', venue: 'Garden terrace' },
+      { id: 'sangeet', name: 'Sangeet', day: '13', mon: 'Feb', date: 'Sat 13 Feb', time: 'Sat, 7:30 PM – 1:00 AM (Sun)', venue: 'Durbar hall', tag: 'Overnight' },
+      { id: 'wedding', name: 'Wedding Ceremony', day: '14', mon: 'Feb', date: 'Sun 14 Feb', time: 'Sun, 6:00 PM – 11:30 PM', venue: 'Lakeside lawn' },
+      { id: 'reception', name: 'Reception', day: '15', mon: 'Feb', date: 'Mon 15 Feb', time: 'Mon, 8:00 PM onwards', venue: null }
+    ],
+    archived: 1, evSpan: '11–15 Feb',
+    tDone: 36, tTotal: 48, tEvents: 5,
+    evProg: [['Haldi', 6, 6], ['Mehendi', 8, 9], ['Sangeet', 7, 11], ['Wedding Ceremony', 12, 16], ['Reception', 3, 6]],
+    tasks: [
+      { id: 't1', title: 'Confirm pandit for the pheras', event: 'Wedding Ceremony', due: '2 Dec', od: true, who: 'KM', whoName: 'Kabir Malhotra' },
+      { id: 't2', title: 'Confirm sound and lighting', event: 'Sangeet', due: '10 Dec', odDue: '3 Dec', who: 'RM', whoName: 'Rohan Mehta' },
+      { id: 't3', title: 'Finalise family choreography', event: 'Sangeet', due: '18 Dec', odDue: '5 Dec', who: 'IM', whoName: 'Isha Mehta' },
+      { id: 't4', title: 'Book travel for mehendi artists', event: 'Mehendi', due: '20 Dec', who: 'MM', whoName: 'Meera Mausi' }
+    ],
+    cats: [['Venue & stay', 820000], ['Catering', 460000], ['Décor', 240000], ['Outfits & jewellery', 180000], ['Photography', 100000], ['Other', 40000]],
+    budget: 3200000,
+    guests: { records: 186, shared: 172, attending: 412, declined: 38, awaiting: 96, att: [['Guest arrivals', 64], ['Haldi', 84], ['Mehendi', 156], ['Sangeet', 210], ['Wedding Ceremony', 248], ['Reception', 230]] },
+    website: 'published',
+    vendors: [['Décor', 3], ['Photography', 2], ['Catering', 2], ['Music & DJ', 3], ['Makeup', 2], ['Venues', 2]],
+    vRecent: [['RD', 'Rangrez Décor', 'Décor · saved 2 days ago'], ['LL', 'Lens & Light Studio', 'Photography · saved last week'], ['RK', 'Rasoi by Kapoor', 'Catering · saved last week']],
+    photos: true,
+    activity: [
+      { ini: 'MM', av: 'a3', actor: 'Meera Mausi', action: 'completed', object: 'Book mehendi artists', ctx: 'Mehendi', time: '2h ago', rel: 2 },
+      { ini: 'KM', av: 'a2', actor: 'Kabir', action: 'recorded an expense of', object: '₹1,85,000', ctx: 'Décor', time: 'Yesterday', rel: 2 },
+      { ini: 'IF', av: 'a5', actor: 'Iyer family', action: 'updated their RSVP for', object: 'Reception', ctx: '', time: 'Yesterday', rel: 3 },
+      { ini: 'AS', av: 'a1', actor: 'Ananya', action: 'published the', object: 'wedding website', ctx: '', time: '3 Dec', rel: 3 },
+      { ini: 'RM', av: 'a4', actor: 'Rohan', action: 'created the event', object: 'Guest arrivals', ctx: '', time: '1 Dec', rel: 1 }
+    ]
+  },
+  partial: {
+    events: [
+      { id: 'mehendi', name: 'Mehendi', day: '12', mon: 'Feb', date: 'Fri 12 Feb', time: 'Fri, 4:00 PM – 9:00 PM', venue: 'Garden terrace' },
+      { id: 'sangeet', name: 'Sangeet', day: '13', mon: 'Feb', date: 'Sat 13 Feb', time: 'Sat, 7:30 PM onwards', venue: null },
+      { id: 'wedding', name: 'Wedding Ceremony', day: '14', mon: 'Feb', date: 'Sun 14 Feb', time: 'Time to be decided', venue: 'Lakeside lawn' }
+    ],
+    archived: 0, evSpan: '12–14 Feb',
+    tDone: 4, tTotal: 14, tEvents: 3,
+    evProg: [['Mehendi', 2, 5], ['Sangeet', 1, 4], ['Wedding Ceremony', 1, 5]],
+    tasks: [
+      { id: 'p1', title: 'Shortlist mehendi artists', event: 'Mehendi', due: '15 Dec', who: 'AS', whoName: 'Ananya Sharma' },
+      { id: 'p2', title: 'Choose a Sangeet venue', event: 'Sangeet', due: '20 Dec', who: 'RM', whoName: 'Rohan Mehta' },
+      { id: 'p3', title: 'Book the pandit', event: 'Wedding Ceremony', due: '28 Dec', who: 'KM', whoName: 'Kabir Malhotra' }
+    ],
+    cats: [['Venue & stay', 150000], ['Décor', 60000]],
+    budget: null,
+    guests: { records: 42, shared: 18, attending: 22, declined: 3, awaiting: 31, att: [['Mehendi', 28], ['Sangeet', 34], ['Wedding Ceremony', 40]] },
+    website: 'draft',
+    vendors: [['Décor', 1], ['Photography', 2]],
+    photos: false,
+    activity: [
+      { ini: 'KM', av: 'a2', actor: 'Kabir', action: 'added', object: '12 guests', ctx: '', time: 'Today', rel: 3 },
+      { ini: 'RM', av: 'a4', actor: 'Rohan', action: 'created the event', object: 'Sangeet', ctx: '', time: '2 days ago', rel: 1 },
+      { ini: 'AS', av: 'a1', actor: 'Ananya', action: 'recorded an expense of', object: '₹1,50,000', ctx: 'Wedding Ceremony', time: '4 days ago', rel: 2 }
+    ]
+  },
+  new: {
+    events: [], archived: 0, evSpan: '', tDone: 0, tTotal: 0, tEvents: 0, evProg: [], tasks: [], cats: [], budget: null,
+    guests: null, website: 'draft', vendors: [], photos: false,
+    activity: [{ ini: 'AS', av: 'a1', actor: 'Ananya', action: 'created the', object: 'wedding workspace', ctx: '', time: 'Today', rel: 1 }]
+  }
+};
+var NOTIFS = [
+  { t: '3 new RSVP replies for the Sangeet', s: '10 min ago' },
+  { t: 'Task due in 4 days: Confirm sound and lighting', s: 'Sangeet · 1h ago' },
+  { t: 'Isha Mehta joined as a manager', s: 'Yesterday' }
+];
+var ME = {
+  admin: { name: 'Ananya Sharma', initials: 'AS', email: 'ananya@example.com', role: 'Admin', av: 'av a1' },
+  manager: { name: 'Rohan Mehta', initials: 'RM', email: 'rohan@example.com', role: 'Manager', av: 'av a4' }
+};
+function inr(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+function pct(n) { return Math.round(n) + '%'; }
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign(this.base(), { role: 'admin', rel: 10, devOpen: (props && props.devPanelOpen) ?? false, collapsed: (props && props.startCollapsed) ?? false });
+    if (((props && props.startScenario) ?? 'full') === 'new') { this.state.dataset = 'new'; this.state.preset = 'new'; }
+  }
+  base() {
+    return { preset: 'full', dataset: 'full', pageLoading: false, compLoading: false, pageError: false, compError: false, network: false, reconnecting: false,
+      noUpcoming: false, noTasks: false, overdue: false, budgetMode: 'set', rsvpOff: false, unpublished: false, emptyGallery: false, time: 'before', revoked: false,
+      done: {}, drawer: false, menu: null, modal: false, pickId: null, hoverCat: null, toast: '', notifRead: false, publishing: false };
+  }
+  componentWillUnmount() { [this._t, this._toast].forEach(function (t) { if (t) clearTimeout(t); }); }
+  later(fn, ms) { if (this._t) clearTimeout(this._t); this._t = setTimeout(() => { this._t = null; fn(); }, ms); }
+  say(msg) {
+    if (this._toast) clearTimeout(this._toast);
+    this.setState({ toast: msg, menu: null });
+    this._toast = setTimeout(() => { this._toast = null; this.setState({ toast: '' }); }, 2800);
+  }
+  preset(id) {
+    if (this._t) clearTimeout(this._t);
+    var s = Object.assign(this.base(), { preset: id });
+    switch (id) {
+      case 'partial': s.dataset = 'partial'; break;
+      case 'new': s.dataset = 'new'; break;
+      case 'pageLoading': s.pageLoading = true; break;
+      case 'compLoading': s.compLoading = true; break;
+      case 'pageError': s.pageError = true; break;
+      case 'compError': s.compError = true; break;
+      case 'network': s.network = true; break;
+      case 'noUpcoming': s.noUpcoming = true; break;
+      case 'noTasks': s.noTasks = true; break;
+      case 'overdue': s.overdue = true; break;
+      case 'noBudget': s.budgetMode = 'none'; break;
+      case 'overBudget': s.budgetMode = 'over'; break;
+      case 'rsvpOff': s.rsvpOff = true; break;
+      case 'unpublished': s.unpublished = true; break;
+      case 'emptyGallery': s.emptyGallery = true; break;
+      case 'today': s.time = 'today'; break;
+      case 'passed': s.time = 'passed'; break;
+      case 'admin': s.role = 'admin'; break;
+      case 'manager': s.role = 'manager'; break;
+      case 'revoked': s.revoked = true; break;
+    }
+    this.setState(s);
+  }
+  retryPage() { this.setState({ pageError: false, pageLoading: true }); this.later(() => this.setState({ pageLoading: false, preset: null }), 1200); }
+  retryBudget() { this.setState({ compError: false, budgetRetry: true }); this.later(() => this.setState({ budgetRetry: false, preset: null }), 1100); }
+  retryNetwork() { this.setState({ reconnecting: true }); this.later(() => { this.setState({ reconnecting: false, network: false, preset: null }); this.say('Back online. Dashboard updated.'); }, 1200); }
+  publish() { if (this.state.publishing) return; this.setState({ publishing: true }); this.later(() => { this.setState({ publishing: false, unpublished: false }); this.say('Website published. Guests can open it from their invitation links.'); }, 1200); }
+  vm() {
+    var st = this.state || {};
+    var rel = Number(st.rel) || 10;
+    var admin = st.role !== 'manager';
+    var d = DATA[st.dataset] || DATA.full;
+    var isNew = st.dataset === 'new';
+    var m2 = rel >= 2, m3 = rel >= 3, m4 = rel >= 4, m5 = rel >= 5;
+    var loadingAll = !!st.pageLoading;
+    var ready = !loadingAll;
+    var o = {};
+    // events, by time of the wedding
+    var evs = d.events.slice();
+    var evFoot = d.archived ? d.archived + ' archived event isn’t shown or counted' : '';
+    if (st.time === 'today') {
+      evs = [
+        { id: 'wedding', name: 'Wedding Ceremony', day: '14', mon: 'Feb', date: 'Today', time: 'Today, 6:00 PM – 11:30 PM', venue: 'Lakeside lawn', status: 'Today', statusCls: 'chip chip-today' },
+        { id: 'reception', name: 'Reception', day: '15', mon: 'Feb', date: 'Tomorrow', time: 'Tomorrow, 8:00 PM onwards', venue: null }
+      ];
+      evFoot = '4 earlier events have taken place';
+    }
+    var noUpcoming = st.noUpcoming || st.time === 'passed' || !evs.length;
+    o.events = noUpcoming ? [] : evs.map(function (e, i) {
+      var status = e.status || (i === 0 ? 'Next' : '');
+      return { day: e.day, mon: e.mon, name: e.name, time: e.time, venue: e.venue || 'Venue not added yet', venueCls: e.venue ? 'tl-meta' : 'tl-meta none',
+        hasStatus: !!status, status: status, statusCls: e.statusCls || 'chip chip-next', hasTag: !!e.tag, tag: e.tag || '' };
+    });
+    o.eventsReady = ready && !noUpcoming;
+    o.eventsEmpty = ready && noUpcoming;
+    o.hasEvFoot = !!evFoot; o.evFoot = evFoot;
+    if (isNew) { o.evEmptyTitle = 'No events yet'; o.evEmptyBody = 'Add the ceremonies you’re planning. Every wedding is different, so add only the ones you need.'; }
+    else if (st.time === 'passed') { o.evEmptyTitle = 'All events have taken place'; o.evEmptyBody = 'Your events, tasks and guest lists stay here for reference.'; }
+    else { o.evEmptyTitle = 'No upcoming events'; o.evEmptyBody = 'Past and archived events are still in Events. Add one when your next celebration is planned.'; }
+    o.evEmptyCta = st.time === 'passed' && m5 ? 'Open gallery' : 'Add event';
+    o.evEmptyAction = st.time === 'passed' && m5 ? () => this.say('Opening the photo gallery…') : () => this.say('Opening “Add event”…');
+    // identity
+    o.cdBefore = st.time === 'before'; o.cdToday = st.time === 'today'; o.cdPassed = st.time === 'passed';
+    o.daysLeft = '70';
+    o.idMeta = st.time === 'today' ? 'Wedding Ceremony today at 6:00 PM' : st.time === 'passed' ? 'Celebrated 11–15 Feb 2027 · your workspace stays here' : isNew ? 'No events added yet' : d.events.length + ' events · ' + d.evSpan;
+    var activeEvents = d.events.length;
+    o.mEvents = String(activeEvents);
+    o.mEventsSpan = d.evSpan ? 'across ' + d.evSpan : '';
+    o.mEventsSub = st.time === 'today' ? 'Wedding Ceremony today' : st.time === 'passed' ? 'All celebrated' : noUpcoming ? 'None upcoming' : 'Next: ' + evs[0].name + ' · ' + evs[0].day + ' ' + evs[0].mon;
+    // tasks
+    var self = this;
+    var od = function (t) { return !st.done[t.id] && (t.od || (st.overdue && !!t.odDue)); };
+    var hasTasks = m2 && !st.noTasks && d.tTotal > 0;
+    var extraDone = 0;
+    d.tasks.forEach(function (t) { if (st.done[t.id]) extraDone++; });
+    var tDone = d.tDone + extraDone, tTotal = d.tTotal;
+    var overdueN = hasTasks ? d.tasks.filter(od).length : 0;
+    o.hasTasks = hasTasks; o.noTasks = m2 && !hasTasks;
+    o.tDone = String(tDone); o.tTotal = String(tTotal);
+    o.tPct = tTotal ? pct(tDone / tTotal * 100) : '0%';
+    o.tPctLabel = tDone + ' of ' + tTotal + ' tasks done, ' + o.tPct;
+    o.tLeftLabel = (tTotal - tDone) + ' still to do';
+    o.tLeftLong = (tTotal - tDone) + ' still to do across ' + d.tEvents + ' events';
+    o.hasOverdue = overdueN > 0; o.noOverdue = overdueN === 0;
+    o.overdueLabel = overdueN + (overdueN === 1 ? ' task overdue' : ' tasks overdue');
+    var evDoneBonus = {};
+    d.tasks.forEach(function (t) { if (st.done[t.id]) evDoneBonus[t.event] = (evDoneBonus[t.event] || 0) + 1; });
+    o.evProg = d.evProg.map(function (p) { var dn = p[1] + (evDoneBonus[p[0]] || 0); return { name: p[0], w: pct(dn / p[2] * 100), label: dn + '/' + p[2], aria: p[0] + ': ' + dn + ' of ' + p[2] + ' tasks done' }; });
+    o.tasks = d.tasks.map(function (t) {
+      var done = !!st.done[t.id], isOd = od(t);
+      return { title: t.title, event: t.event, due: isOd && !t.od ? t.odDue : t.due, od: isOd, notOd: !isOd, who: t.who, whoName: t.whoName, whoAria: 'Assigned to ' + t.whoName,
+        done: done, checked: done ? 'true' : 'false', cls: 'task' + (done ? ' done' : ''), chkCls: 'chk' + (done ? ' on' : ''),
+        aria: (done ? 'Mark as not done: ' : 'Mark as done: ') + t.title + ' (' + t.event + ')',
+        toggle: () => { var n = Object.assign({}, self.state.done); n[t.id] = !n[t.id]; self.setState({ done: n }); self.say(n[t.id] ? 'Task marked as done' : 'Task marked as not done'); } };
+    });
+    o.tasksReady = ready && hasTasks;
+    o.tasksEmpty = ready && m2 && !hasTasks;
+    o.tasksEmptyTitle = activeEvents ? 'No tasks yet' : 'Add an event first';
+    o.tasksEmptyBody = activeEvents ? 'Tasks live inside events. Choose an event to add its first task.' : 'Tasks always belong to an event, such as the Mehendi or the ceremony.';
+    o.tasksEmptyCta = activeEvents ? 'Add task' : 'Add event';
+    o.tasksEmptyAction = activeEvents ? () => this.setState({ modal: true, pickId: null, menu: null }) : () => this.say('Opening “Add event”…');
+    // expenses
+    var cats = d.cats;
+    var total = cats.reduce(function (a, c) { return a + c[1]; }, 0);
+    var mode = isNew || !total ? 'empty' : (st.dataset === 'partial' ? 'none' : st.budgetMode);
+    var budget = mode === 'over' ? 1500000 : d.budget;
+    o.expTotal = total ? inr(total) : '₹0';
+    o.budgetSet = mode === 'set'; o.budgetOver = mode === 'over'; o.budgetNone = mode === 'none';
+    if (budget && (mode === 'set' || mode === 'over')) {
+      o.budget = inr(budget); o.budPct = pct(Math.min(100, total / budget * 100)); o.budPctText = pct(total / budget * 100);
+      o.remaining = inr(Math.max(0, budget - total)); o.overBy = inr(Math.max(0, total - budget));
+      o.overTile = o.overBy + ' over budget'; o.overNote = '(' + o.budPctText + ' used). The budget is a guide, so you can keep adding expenses.';
+      o.budTile = o.budPctText + ' of ' + o.budget; o.budUsedText = o.budPctText + ' used';
+      o.budAria = inr(total) + ' recorded against a budget of ' + inr(budget) + ', ' + o.budPctText + ' used';
+    } else { o.overTile = ''; o.overNote = ''; o.budTile = ''; o.budUsedText = ''; o.budget = ''; o.budPct = '0%'; o.budPctText = ''; o.remaining = ''; o.overBy = ''; o.budAria = ''; }
+    var acc = 0, stops = [];
+    cats.forEach(function (c, i) { var a = acc / total * 100, b = (acc + c[1]) / total * 100; acc += c[1]; stops.push(CAT_COLORS[i] + ' ' + a.toFixed(2) + '% ' + b.toFixed(2) + '%'); });
+    var hover = st.hoverCat;
+    o.donutBg = total ? 'conic-gradient(' + stops.join(', ') + ')' : '#F0EAE4';
+    o.donutAria = 'Expenses by category: ' + cats.map(function (c) { return c[0] + ' ' + inr(c[1]); }).join(', ');
+    var hc = hover != null && cats[hover];
+    o.dhK = hc ? hc[0] : 'Total recorded'; o.dhV = hc ? inr(hc[1]) : inr(total); o.dhS = hc ? pct(hc[1] / total * 100) + ' of total' : cats.length + ' categories';
+    o.cats = cats.map(function (c, i) { return { name: c[0], amount: inr(c[1]), color: CAT_COLORS[i], cls: 'lg' + (hover === i ? ' on' : ''), aria: c[0] + ': ' + inr(c[1]) + ', ' + pct(c[1] / total * 100) + ' of total', enter: () => self.setState({ hoverCat: i }) }; });
+    o.leaveCat = () => this.setState({ hoverCat: null });
+    var budgetLoading = loadingAll || st.compLoading || st.budgetRetry;
+    o.budgetLoading = m2 && budgetLoading;
+    o.budgetError = m2 && !budgetLoading && st.compError;
+    o.budgetReady = m2 && !budgetLoading && !st.compError && mode !== 'empty';
+    o.budgetEmpty = m2 && !budgetLoading && !st.compError && mode === 'empty';
+    // guests
+    var g = d.guests;
+    var guestsLoading = loadingAll || st.compLoading;
+    o.guestsLoading = m3 && guestsLoading;
+    o.guestsReady = m3 && !guestsLoading && !!g;
+    o.guestsEmpty = m3 && !guestsLoading && !g;
+    o.rsvpOn = !st.rsvpOff; o.rsvpOff = !!st.rsvpOff;
+    if (g) {
+      var resp = g.attending + g.declined + g.awaiting, maxAtt = Math.max.apply(null, g.att.map(function (a) { return a[1]; }));
+      o.gRecords = String(g.records); o.gShared = String(g.shared); o.gNotShared = String(g.records - g.shared);
+      o.gAttending = String(g.attending); o.gDeclined = String(g.declined); o.gAwaiting = String(g.awaiting); o.gCollected = String(g.attending + g.declined);
+      o.sAttW = pct(g.attending / resp * 100); o.sDecW = pct(g.declined / resp * 100); o.sAwW = pct(g.awaiting / resp * 100);
+      o.stackAria = 'Event responses: ' + g.attending + ' attending, ' + g.declined + ' declined, ' + g.awaiting + ' awaiting reply';
+      o.att = g.att.map(function (a) { return { name: a[0], n: String(a[1]), w: pct(a[1] / maxAtt * 100), aria: a[0] + ': ' + a[1] + ' people expected' }; });
+      o.followLabel = 'Follow up on ' + g.awaiting + ' awaited replies';
+      o.gTileSub = st.rsvpOff ? 'RSVP is turned off' : g.attending + ' attending · ' + g.awaiting + ' awaited, across events';
+    } else { o.gRecords = '0'; o.att = []; o.gTileSub = ''; }
+    // website
+    var published = d.website === 'published' && !st.unpublished;
+    o.webStatus = published ? 'Published' : 'Not published';
+    o.webStatusCls = 'status ' + (published ? 'st-pub' : 'st-draft');
+    o.webDesc = published ? 'Private. Guests open it only through their personal invitation links.' : 'Guests can’t open it yet. Once published, each guest reaches it through their own invitation link.';
+    o.liveLine = activeEvents ? 'Wedding Ceremony · scheduled' : 'None scheduled';
+    o.canPublish = admin && !published; o.canCustomise = admin && published; o.managerDraftNote = !admin && !published;
+    o.publishing = !!st.publishing; o.publishLabel = st.publishing ? 'Publishing…' : 'Publish website';
+    // vendors, photos, activity
+    o.vCount = String(d.vendors.reduce(function (a, v) { return a + v[1]; }, 0));
+    o.vCats = d.vendors.map(function (v) { return { name: v[0], n: String(v[1]) }; });
+    o.vRecent = (d.vRecent || []).map(function (r) { return { ini: r[0], name: r[1], cat: r[2] }; }); o.hasRecentV = o.vRecent.length > 0;
+    o.vendorsReady = ready && d.vendors.length > 0; o.vendorsEmpty = ready && !d.vendors.length;
+    var photos = d.photos && !st.emptyGallery;
+    o.photosReady = ready && photos; o.photosEmpty = ready && !photos;
+    o.activity = d.activity.filter(function (a) { return a.rel <= rel; }).map(function (a) { return { ini: a.ini, avCls: 'av ' + a.av, actor: a.actor, action: a.action, object: a.object, ctx: a.ctx, hasCtx: !!a.ctx, time: a.time }; });
+    // layout + flags
+    o.m2 = m2; o.m3 = m3; o.m4 = m4; o.m5 = m5;
+    o.isAdmin = admin; o.adminGroup = m2 || admin;
+    o.showMetrics = rel >= 2;
+    o.tilesReady = ready && !isNew; o.setupReady = ready && isNew;
+    o.ready = ready; o.pageLoading = loadingAll; o.pageBusy = loadingAll ? 'true' : 'false';
+    // refined layout values
+    o.cdSub = st.time === 'today' ? 'Wedding Ceremony at 6:00 PM' : st.time === 'passed' ? 'Your workspace and memories stay here' : (isNew ? 'No events added yet' : d.events.length + ' events · ' + d.evSpan);
+    o.notSetup = !isNew;
+    o.tPctLine = o.tPct + ' · ' + (tTotal - tDone) + ' to go';
+    o.overdueLine = overdueN === 1 ? '1 task is overdue' : overdueN + ' tasks are overdue';
+    var sorted = d.tasks.slice().sort(function (a, b) { var x = (a.od || (st.overdue && a.odDue)) ? 0 : 1, y = (b.od || (st.overdue && b.odDue)) ? 0 : 1; return x - y; });
+    var byId = {}; o.tasks.forEach(function (t, k) { byId[d.tasks[k].id] = t; });
+    o.attTasks = sorted.slice(0, 3).map(function (t) { return byId[t.id]; });
+    o.events3 = o.events.slice(0, 3);
+    var rest = o.events.length - 3; o.hasMoreEvents = rest > 0; o.moreEvents = rest > 0 ? '+ ' + rest + ' more ' + (rest === 1 ? 'event' : 'events') : '';
+    o.expReady = m2 && !budgetLoading && !st.compError;
+    o.budgetEmptyTile = mode === 'empty';
+    o.budTile = o.budgetSet ? o.budPctText + ' of ' + o.budget + ' budget' : o.budTile;
+    o.gRecordsSub = g ? g.shared + ' invitations shared' : 'No guests yet';
+    o.rsvpReady = m3 && !guestsLoading;
+    o.rsvpLive = !!g && !st.rsvpOff; o.rsvpNoGuests = !g;
+    o.rsvpOff = !!g && !!st.rsvpOff;
+    o.webShort = published ? 'Private · guests open it from their invitation links' : 'Guests can’t open it until it’s published';
+    o.hasVendors = d.vendors.length > 0; o.noVendors = !d.vendors.length;
+    o.showMods = rel >= 2;
+    o.duoCls = 'duo' + (m2 ? '' : ' single');
+    o.activity3 = o.activity.slice(0, 3).map(function (a) { return Object.assign({}, a, { ctxText: a.ctx ? ' · ' + a.ctx : '' }); });
+    o.gridCls = 'grid ' + (rel >= 5 ? 'rel-5' : rel >= 3 ? 'rel-3' : rel === 2 ? 'rel-2' : 'rel-1');
+    o.showGrid = !st.pageError; o.pageError = !!st.pageError;
+    o.network = !!st.network; o.offline = !!st.network; o.reconnecting = !!st.reconnecting; o.reconnectLabel = st.reconnecting ? 'Reconnecting…' : 'Try again';
+    return o;
+  }
+  renderVals() {
+    var st = this.state || {};
+    var o = this.vm();
+    var me = ME[st.role] || ME.admin;
+    var dev = this.props.devTools ?? true;
+    var m = st.menu;
+    var notifList = st.dataset === 'new' ? [] : NOTIFS;
+    var unread = st.notifRead ? 0 : notifList.length;
+    var activeEvents = (DATA[st.dataset] || DATA.full).events;
+    var go = (label) => () => this.say(label);
+    var self = this;
+    return Object.assign(o, {
+      revoked: !!st.revoked, notRevoked: !st.revoked,
+      sideCls: 'side' + (st.collapsed ? ' collapsed' : '') + (st.drawer ? ' open' : ''),
+      drawer: !!st.drawer, drawerExpanded: st.drawer ? 'true' : 'false',
+      openDrawer: () => this.setState({ drawer: true, menu: null }), closeDrawer: () => this.setState({ drawer: false }),
+      toggleCollapse: () => this.setState({ collapsed: !this.state.collapsed }),
+      collapseLabel: st.collapsed ? 'Expand sidebar' : 'Collapse sidebar', collapseText: st.collapsed ? 'Expand' : 'Collapse sidebar',
+      sideExpanded: st.collapsed ? 'false' : 'true', sideExpandedBool: !st.collapsed, collapsedBool: !!st.collapsed,
+      meName: me.name, meInitials: me.initials, meEmail: me.email, meRole: me.role, meAvCls: me.av,
+      menuQuick: m === 'quick', menuNotif: m === 'notif', menuProfile: m === 'profile',
+      quickOpen: m === 'quick' ? 'true' : 'false', notifOpen: m === 'notif' ? 'true' : 'false', profileOpen: m === 'profile' ? 'true' : 'false',
+      toggleQuick: () => this.setState({ menu: this.state.menu === 'quick' ? null : 'quick' }),
+      toggleNotif: () => this.setState({ menu: this.state.menu === 'notif' ? null : 'notif' }),
+      toggleProfile: () => this.setState({ menu: this.state.menu === 'profile' ? null : 'profile' }),
+      unread: String(unread), hasUnread: unread > 0, bellLabel: unread ? 'Notifications, ' + unread + ' unread' : 'Notifications',
+      notifs: notifList.map(function (n) { return { t: n.t, s: n.s, dot: 'dot' + (st.notifRead ? ' read' : '') }; }), hasNotifs: notifList.length > 0, noNotifs: !notifList.length,
+      markRead: () => this.setState({ notifRead: true }),
+      signOut: go('Signing you out…'),
+      qa: {
+        event: go('Opening “Add event”…'), expense: go('Opening “Add expense”…'), guest: go('Opening “Add guest”…'),
+        invites: go('Opening invitations…'), website: go('Opening website settings…'), photos: go('Opening photo upload…'),
+        profile: go('Opening your profile…'), settings: go('Opening wedding settings…'), organizers: go('Opening organisers…'),
+        budget: go('Opening budget settings…'), preview: go('Opening a private preview of your website…'), followUp: go('Opening replies awaited…'),
+        task: () => this.setState({ modal: true, pickId: null, menu: null })
+      },
+      modalTask: !!st.modal, hasPickEvents: activeEvents.length > 0, noPickEvents: !activeEvents.length,
+      pick: activeEvents.map(function (e) { return { name: e.name, date: e.date, checked: st.pickId === e.id ? 'true' : 'false', cls: 'ev-opt' + (st.pickId === e.id ? ' on' : ''), choose: () => self.setState({ pickId: e.id }) }; }),
+      cantConfirm: activeEvents.length > 0 && !st.pickId, confirmLabel: activeEvents.length ? 'Continue' : 'Add event',
+      confirmTask: () => { var ev = activeEvents.filter(function (e) { return e.id === self.state.pickId; })[0]; self.setState({ modal: false }); self.say(ev ? 'New task for ' + ev.name + '…' : 'Opening “Add event”…'); },
+      closeModal: () => this.setState({ modal: false }),
+      closeModalScrim: (e) => { if (e && e.target === e.currentTarget) this.setState({ modal: false }); },
+      onKey: (e) => { if (e && e.key === 'Escape') this.setState({ menu: null, modal: false, drawer: false }); },
+      hasToast: !!st.toast, toast: st.toast,
+      retryPage: () => this.retryPage(), retryBudget: () => this.retryBudget(), retryNetwork: () => this.retryNetwork(), publish: () => this.publish(),
+      devPanel: dev && !!st.devOpen, devChip: dev && !st.devOpen, toggleDev: () => this.setState({ devOpen: !this.state.devOpen }),
+      presets: PRESETS.map(function (p) { return { label: p[1], cls: st.preset === p[0] ? 'dev-btn on' : 'dev-btn', pressed: st.preset === p[0] ? 'true' : 'false', pick: () => self.preset(p[0]) }; }),
+      role: st.role, relStr: String(st.rel),
+      onRole: (e) => this.setState({ role: e.target.value }), onRel: (e) => this.setState({ rel: Number(e.target.value) }),
+      reset: () => { this.setState({ role: 'admin', rel: 10 }); this.preset('full'); }
+    });
+  }
+}
+</script>
+</body>
+</html>

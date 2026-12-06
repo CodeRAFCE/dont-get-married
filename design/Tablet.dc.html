@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make My Marriage — Landing page (tablet)</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:108px}
+body{margin:0;background:#FCFAF8;color:#302D2E;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#794457}a:hover{color:#5E3343}
+.page{overflow-x:clip;min-height:100vh}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+:focus-visible{outline:2px solid #794457;outline-offset:3px}
+.skip{position:absolute;left:16px;top:-80px;z-index:100;background:#302D2E;color:#fff;padding:12px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:16px;color:#fff}
+.ic{width:18px;height:18px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;font:600 15px/1 Manrope,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;white-space:nowrap}
+.btn-primary{background:#794457;color:#fff}
+.btn-primary:hover{background:#673848;color:#fff;box-shadow:0 8px 20px -10px rgba(121,68,87,.7)}
+.btn-ghost{background:transparent;color:#302D2E}
+.btn-ghost:hover{background:#F2EDE8;color:#302D2E}
+.btn-outline{background:#fff;color:#302D2E;border-color:#8C7F84}
+.btn-outline:hover{border-color:#794457;color:#794457}
+.btn-lg{min-height:54px;padding:0 26px;font-size:16px;border-radius:12px}
+.btn .arrow{transition:transform .2s ease}
+.btn:hover .arrow{transform:translateX(3px)}
+/* nav */
+.nav-shell{position:sticky;top:0;z-index:50;padding:16px clamp(20px,4vw,32px) 0}
+.nav{position:relative;max-width:1200px;margin:0 auto;height:68px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;padding:0 12px;background:rgba(252,250,248,.95);border:1px solid #E6DED6;border-radius:16px;box-shadow:0 1px 2px rgba(48,45,46,.04),0 10px 28px -14px rgba(48,45,46,.16);backdrop-filter:blur(6px)}
+.brand{display:inline-flex;align-items:center;justify-content:center;gap:10px;color:#302D2E;text-decoration:none;min-height:44px;min-width:44px;border-radius:10px;transition:opacity .2s ease}
+.brand:hover{opacity:.8}
+.nav .brand{justify-self:start;gap:12px;padding:0 4px}
+.brand-rule{display:block;width:1px;height:30px;background:#CFC4BA;flex:none}
+.brand-name{display:flex;flex-direction:column;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:18.5px;line-height:.92;letter-spacing:.01em;color:#302D2E;text-align:left}
+.foot-crest{display:inline-flex;flex-direction:column;align-items:flex-start;gap:12px;color:#302D2E;text-decoration:none}
+.foot-crest:hover{color:#302D2E}
+.foot-name{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:32px;line-height:1;letter-spacing:.01em}
+.foot-tag{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#6B6265}
+.foot-tag i{display:block;width:20px;height:1px;background:#794457}
+.brand:hover{color:#302D2E}
+.wordmark{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:24px;line-height:1;letter-spacing:.005em}
+.wordmark em{font-style:italic;color:#794457}
+.nav-links{display:flex;gap:2px;list-style:none;margin:0;padding:0;justify-self:center}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;color:#4A4447;text-decoration:none;font-size:14.5px;font-weight:500;transition:background-color .2s ease}
+.nav-links a:hover{background:#F2EDE8;color:#302D2E}
+.nav-actions{display:flex;align-items:center;gap:6px;justify-self:end}
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid #8C7F84;background:#fff;color:#302D2E;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.mobile-menu{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;border:1px solid #E6DED6;border-radius:16px;box-shadow:0 18px 40px -20px rgba(48,45,46,.3);padding:8px;display:flex;flex-direction:column}
+.mobile-menu a.mm-link{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 14px;border-radius:10px;color:#302D2E;text-decoration:none;font-size:16px;font-weight:600}
+.mobile-menu a.mm-link:hover{background:#F2EDE8}
+.mm-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 6px 6px;border-top:1px solid #EFE8E2;margin-top:6px}
+/* hero */
+.hero{padding-top:clamp(56px,8vw,104px);text-align:center}
+.reveal{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.34s}.d5{animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#6B6265}
+.eyebrow i{width:24px;height:1px;background:#794457;display:block}
+.hero-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(42px,6.3vw,90px);line-height:1.02;letter-spacing:-.015em;margin:26px auto 0;max-width:17ch;color:#302D2E}
+.hero-title em{font-style:italic;color:#794457}
+.hero-sub{font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:#6B6265;max-width:580px;margin:24px auto 0}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.hero-note{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:left;margin-top:20px;font-size:14.5px;color:#6B6265}
+.hero-note .ic{width:16px;height:16px;color:#794457}
+.preview-cap{margin:28px auto 0;text-align:center;font-size:13px;color:#6B6265}
+/* shared bits used elsewhere on the page */
+.chrome{height:40px;display:flex;align-items:center;gap:7px;padding:0 16px;border-bottom:1px solid #EFE8E2;background:#FBF8F5}
+.dot{width:10px;height:10px;border-radius:50%;background:#E3DAD2;flex:none}
+.addr{margin:0 auto;display:flex;align-items:center;gap:6px;font-size:12px;color:#6B6265;background:#fff;border:1px solid #EFE8E2;border-radius:8px;padding:5px 14px}
+.addr .ic{width:13px;height:13px}
+.av{width:30px;height:30px;border-radius:50%;border:2px solid #fff;margin-left:-8px;font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.a1{background:#EBD8DB;color:#794457}.a2{background:#DED5CD;color:#302D2E}.a3{background:#794457;color:#fff}.a4{background:#302D2E;color:#fff}
+.bar{height:4px;background:#F2EDE8;border-radius:4px;overflow:hidden;margin-top:8px}
+.bar span{display:block;height:100%;background:#794457;border-radius:4px}
+.chk{width:16px;height:16px;border-radius:5px;border:1.5px solid #CFC4BA;flex:none;display:grid;place-items:center;color:#fff}
+.chk.done{background:#794457;border-color:#794457}
+.chk .ic{width:11px;height:11px}
+.task.done .tt{color:#6B6265;text-decoration:line-through}
+.who{margin-left:auto;flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;background:#F2EDE8;color:#4A4447}
+/* hero product showcase: the approved dashboard, rendered at a fixed zoom and cropped */
+.sc{--z:.82;--h:760;--pty:226;--ov:28px;--pf:12px;--pt:calc(40px + var(--pty) * var(--z) * 1px);position:relative;margin:clamp(48px,6vw,80px) auto 0;max-width:none;padding-bottom:52px;min-height:calc(var(--pt) + 42.5 * var(--pf) + 52px);text-align:left}
+.sc-device{position:relative;margin:0 calc(var(--pf) * 21.5 - var(--ov)) 0 0;background:#fff;border:1px solid #E3DAD2;border-radius:14px;box-shadow:0 2px 4px rgba(48,45,46,.04),0 40px 70px -40px rgba(73,44,55,.35);overflow:hidden}
+.sc-view{position:relative}
+.sc-fade{position:absolute;left:0;right:0;bottom:0;height:88px;background:linear-gradient(180deg,rgba(252,250,248,0),#FCFAF8 88%);pointer-events:none}
+.sc .sc-phone{position:absolute;right:0;top:var(--pt);bottom:auto;margin:0;font-size:var(--pf)}
+.sc .preview-cap{position:absolute;left:0;right:0;bottom:12px;margin:0}
+.pv{zoom:var(--z);height:calc(var(--h)*1px);overflow:hidden;display:grid;grid-template-columns:248px minmax(0,1fr);background:#FCFAF8;color:#302D2E;font-family:Manrope,system-ui,sans-serif;text-align:left;line-height:normal}
+.pv .ic{width:18px;height:18px;flex:none}
+.pv-side{background:#fff;border-right:1px solid #EAE3DC;display:flex;flex-direction:column;min-width:0}
+.pv-side-h{display:flex;align-items:center;gap:12px;padding:20px 18px 16px;min-height:76px}
+.pv-logo{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#F5EAED;flex:none}
+.pv-ws{min-width:0}
+.pv-ws-n{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:600;line-height:1.1;white-space:nowrap}
+.pv-ws-s{font-size:12.5px;color:#6B6265;margin-top:2px;white-space:nowrap}
+.pv-nav{padding:4px 12px 12px}
+.pv-g{padding-top:14px}
+.pv-l{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B6265;padding:0 12px 6px}
+.pv-nav-i{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 12px;border-radius:9px;color:#4A4447;font-size:14px;font-weight:500}
+.pv-nav-i.on{background:#F5EAED;color:#794457;font-weight:700}
+.pv-nav-t{white-space:nowrap}
+.pv-main{min-width:0;display:flex;flex-direction:column}
+.pv-top{height:64px;flex:none;display:flex;align-items:center;gap:12px;padding:0 28px;background:#FCFAF8;border-bottom:1px solid #EAE3DC}
+.pv-title{flex:1;min-width:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.pv-acts{display:flex;align-items:center;gap:8px}
+.pv-ib{position:relative;width:40px;height:40px;border-radius:10px;border:1px solid #DED5CD;background:#fff;color:#4A4447;display:grid;place-items:center;flex:none}
+.pv-ib.sm{width:34px;height:34px;border-radius:9px}
+.pv-ib.sm .ic{width:16px;height:16px}
+.pv-menu{display:none}
+.pv-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#794457;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #FCFAF8}
+.pv-new{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;background:#794457;color:#fff;font-size:14px;font-weight:600}
+.pv-new .ic{width:16px;height:16px}
+.pv-av{width:38px;height:38px;border-radius:50%;background:#EBD8DB;color:#794457;display:grid;place-items:center;font-size:12.5px;font-weight:700;flex:none}
+.pv-content{padding:24px 28px;container-type:inline-size;min-width:0}
+.pv-dash{display:flex;flex-direction:column;gap:20px}
+.pv-wh{display:flex;align-items:center;gap:24px;padding:20px 24px;background:#fff;border:1px solid #EAE3DC;border-radius:12px}
+.pv-wh-main{flex:1;min-width:0}
+.pv-wh-k{font-size:12.5px;font-weight:600;color:#6B6265}
+.pv-wh-n{margin:2px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;font-weight:500;line-height:1.08;letter-spacing:-.01em}
+.pv-wh-n em{font-style:italic;color:#794457}
+.pv-wh-d{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:13.5px;color:#4A4447}
+.pv-wh-i{display:inline-flex;align-items:center;gap:6px}
+.pv-wh-i .ic{width:15px;height:15px;color:#6B6265}
+.pv-cd{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-left:24px;border-left:1px solid #EFE8E2;text-align:right}
+.pv-cd-r{display:flex;align-items:baseline;gap:8px}
+.pv-cd-n{font-size:40px;font-weight:600;line-height:1;letter-spacing:-.02em;color:#794457;font-variant-numeric:tabular-nums}
+.pv-cd-u{font-size:14px;font-weight:600}
+.pv-cd-s{font-size:12.5px;color:#6B6265}
+.pv-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pv-mc{background:#fff;border:1px solid #EAE3DC;border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.pv-mc-k{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:#4A4447}
+.pv-mc-ic{width:30px;height:30px;border-radius:8px;background:#F5EAED;color:#794457;display:grid;place-items:center;flex:none}
+.pv-mc-ic .ic{width:16px;height:16px}
+.pv-mc-b{display:flex;flex-direction:column;gap:8px}
+.pv-mc-v{font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pv-mc-v small{font-size:16px;font-weight:600;color:#6B6265;letter-spacing:0}
+.pv-mc-s{font-size:13px;line-height:1.45;color:#6B6265}
+.pv-mc-a{font-size:13px;font-weight:600;color:#794457}
+.pv-abbr{display:none}
+.pv-bar{height:4px;border-radius:6px;background:#F0EAE4;overflow:hidden}
+.pv-bar span{display:block;height:100%;border-radius:6px;background:#794457}
+.pv-duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
+.pv-panel{background:#fff;border:1px solid #EAE3DC;border-radius:12px;padding:22px 24px;min-width:0}
+.pv-ph{display:flex;align-items:center;gap:12px;margin-bottom:14px;min-height:36px}
+.pv-h2{font-size:16px;font-weight:700;letter-spacing:-.005em}
+.pv-ph-a{margin-left:auto;display:flex;align-items:center;gap:6px}
+.pv-link{display:inline-flex;align-items:center;min-height:32px;padding:0 4px;font-size:13.5px;font-weight:600;color:#794457;white-space:nowrap}
+.pv-btn{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:9px;border:1px solid #8C7F84;background:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.pv-btn .ic{width:16px;height:16px}
+.pv-odl{display:flex;align-items:center;gap:8px;padding:10px 12px;margin-bottom:6px;border-radius:10px;background:#FEF3F2;color:#B42318;font-size:13.5px;font-weight:600}
+.pv-odl .ic{width:16px;height:16px}
+.pv-task{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #F4EEE9}
+.pv-odl + .pv-task{border-top:0}
+.pv-chk{width:24px;height:24px;border-radius:7px;border:1.5px solid #8C7F84;background:#fff;flex:none}
+.pv-tm{flex:1;min-width:0}
+.pv-tt{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-meta{display:flex;align-items:center;gap:8px;margin-top:3px;font-size:13px;color:#6B6265;flex-wrap:wrap}
+.pv-ev{font-weight:600;color:#4A4447}
+.pv-dot{width:3px;height:3px;border-radius:50%;background:#B5A9AE;display:block}
+.pv-od{display:inline-flex;align-items:center;gap:4px;color:#B42318;font-weight:700}
+.pv-od .ic{width:13px;height:13px}
+.pv-who{width:28px;height:28px;border-radius:50%;background:#F2EDE8;color:#4A4447;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}
+.pv-tl{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid #F4EEE9}
+.pv-ph + .pv-tl{border-top:0;padding-top:2px}
+.pv-date{text-align:center;border:1px solid #EAE3DC;border-radius:10px;padding:6px 0;line-height:1;align-self:start;background:#FCFAF8}
+.pv-date b{display:block;font-size:19px;font-weight:700}
+.pv-date span{display:block;font-size:11px;font-weight:600;color:#6B6265;margin-top:3px}
+.pv-tl-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pv-tl-n{font-size:14.5px;font-weight:700;margin-right:2px}
+.pv-chip{display:inline-flex;font-size:11.5px;font-weight:700;border-radius:6px;padding:3px 7px;background:#F5EAED;color:#794457}
+.pv-tl-m{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;color:#4A4447}
+.pv-tl-m .ic{width:13px;height:13px;color:#6B6265}
+.pv-more{display:inline-flex;margin-top:6px;font-size:13px;font-weight:600;color:#794457}
+/* the dashboard's own responsive rules, keyed to the preview's workspace width */
+@container (max-width:1040px){.pv-duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@container (max-width:860px){.pv-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-duo{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:560px){
+.pv-dash{gap:12px}
+.pv-wh{flex-direction:column;align-items:stretch;gap:14px;padding:18px}
+.pv-cd{align-items:flex-start;text-align:left;padding:14px 0 0;border-left:0;border-top:1px solid #EFE8E2}
+.pv-cd-n{font-size:34px}
+.pv-metrics{gap:12px}
+.pv-mc{padding:16px;gap:12px}
+.pv-mc-k{font-size:13px;gap:8px}
+.pv-mc-ic{width:26px;height:26px}
+.pv-mc-v{font-size:22px}
+.pv-mc-v small{font-size:14px}
+.pv-panel{padding:18px 16px}
+.pv-ph{flex-wrap:wrap;row-gap:6px}
+.pv-h2{flex:1 1 100%}
+.pv-ph-a{margin-left:0}
+}
+@container (max-width:340px){.pv-full{display:none}.pv-abbr{display:inline}}
+@media (min-width:1366px){
+.sc{--scw:min(1288px,calc(100vw - 2*clamp(20px,4vw,48px) - 20px));width:var(--scw);margin-left:calc((100% - var(--scw))/2)}
+}
+/* laptop: the icon-only sidebar, as on the laptop dashboard */
+@media (max-width:1365px){
+.sc{--z:.8;--h:800;--pf:11.5px}
+.pv{grid-template-columns:76px minmax(0,1fr)}
+.pv-ws,.pv-nav-t{display:none}
+.pv-side-h{justify-content:center;padding-left:0;padding-right:0}
+.pv-l{font-size:0;padding:0;margin:4px 14px 8px;height:1px;background:#EFE8E2}
+.pv-nav-i{justify-content:center;padding:0}
+}
+/* tablet: 2 x 2 metrics and a concise Needs your attention */
+@media (max-width:1199px){
+.sc{--z:.72;--h:960;--pty:222;--pf:10.5px;--ov:24px}
+.pv-top{padding:0 20px}
+.pv-content{padding:20px}
+.pv-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pv-duo{grid-template-columns:minmax(0,1fr)}
+.pv-next{display:none}
+}
+/* phones: one showcase card, organiser workspace, Connected M divider, guest experience */
+.msc{display:none}
+@media (max-width:720px){
+.sc{max-width:480px;margin-left:auto;margin-right:auto;padding-bottom:0;min-height:0}
+.sc .sc-device,.sc .sc-phone{display:none}
+.msc{display:block;margin:0;background:#fff;border:1px solid #E6DED6;border-radius:14px;box-shadow:0 1px 2px rgba(48,45,46,.04),0 18px 40px -30px rgba(73,44,55,.3);padding:18px 16px 20px;text-align:left;container-type:inline-size}
+.sc .preview-cap{position:static;margin-top:16px}
+}
+.msc .ic{width:14px;height:14px;flex:none}
+.msc-lbl{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B6265;margin-bottom:12px}
+/* organiser workspace: the dashboard's header, metric cards and one priority task */
+.mo-wh{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid #EFE8E2}
+.mo-wh-main{flex:1;min-width:0}
+.mo-n{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(23px,6.6cqw,28px);font-weight:500;line-height:1.08;letter-spacing:-.01em;white-space:nowrap}
+.mo-n em{font-style:italic;color:#794457}
+.mo-d{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:5px;font-size:12.5px;color:#4A4447}
+.mo-d span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.mo-d .ic{color:#6B6265;width:13px;height:13px}
+.mo-cd{flex:none;display:flex;flex-direction:column;align-items:flex-end;padding-left:14px;border-left:1px solid #EFE8E2;text-align:right}
+.mo-cd-n{font-size:30px;font-weight:600;line-height:1;letter-spacing:-.02em;color:#794457;font-variant-numeric:tabular-nums}
+.mo-cd-u{font-size:12px;font-weight:600;margin-top:3px;white-space:nowrap}
+.mo-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.mo-mc{border:1px solid #EAE3DC;border-radius:12px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:6px;background:#fff}
+.mo-mc-k{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#4A4447;white-space:nowrap}
+.mo-ic{width:22px;height:22px;border-radius:6px;background:#F5EAED;color:#794457;display:grid;place-items:center;flex:none}
+.mo-ic .ic{width:13px;height:13px}
+.mo-mc-v{font-size:clamp(18px,5.6cqw,22px);font-weight:600;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mo-mc-v small{font-size:13px;font-weight:600;color:#6B6265;letter-spacing:0}
+.mo-mc-s{font-size:11.5px;line-height:1.35;color:#6B6265;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo-bar{height:4px;border-radius:4px;background:#F0EAE4;overflow:hidden;margin:5px 0 4px}
+.mo-bar span{display:block;height:100%;border-radius:4px;background:#794457}
+.mo-abbr,.mo-sa{display:none}
+.mo-task{display:flex;align-items:center;gap:12px;margin-top:10px;padding:11px 12px;border:1px solid #EAE3DC;border-radius:12px;background:#FCFAF8}
+.mo-chk{width:20px;height:20px;border-radius:6px;border:1.5px solid #8C7F84;background:#fff;flex:none}
+.mo-tm{min-width:0;flex:1}
+.mo-tt{font-size:13.5px;font-weight:600;line-height:1.3}
+.mo-meta{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;margin-top:3px;font-size:12px}
+.mo-ev{font-weight:600;color:#4A4447}
+.mo-od{display:inline-flex;align-items:center;gap:4px;color:#B42318;font-weight:700}
+.mo-od .ic{width:12px;height:12px}
+/* Connected M divider */
+.msc-div{display:flex;align-items:center;gap:14px;margin:20px 4px}
+.msc-line{flex:1;height:1px;background:#E5D3D8}
+.msc-m{width:26px;height:26px;flex:none}
+/* guest experience: a provisional invitation excerpt, replaceable on its own */
+.mo-inv-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:stretch}
+.mo-arch{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:190px;padding:30px 10px 18px;background:#F5EAED;border:1px solid #EBD8DB;border-radius:999px 999px 12px 12px}
+.mo-arch::before{content:"";position:absolute;inset:6px;border:1px solid rgba(121,68,87,.22);border-radius:999px 999px 8px 8px;pointer-events:none}
+.mo-arch-k{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:15px;color:#794457}
+.mo-arch-n{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(25px,7.4cqw,30px);font-weight:500;line-height:.98;color:#302D2E;display:flex;flex-direction:column}
+.mo-arch-n em{font-size:.62em;font-style:italic;color:#794457;margin:3px 0}
+.mo-arch-d{font-size:11.5px;font-weight:600;color:#4A4447;letter-spacing:.02em}
+.mo-inv-b{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.mo-dear{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:600;line-height:1.15}
+.mo-p{margin:4px 0 10px;font-size:12.5px;line-height:1.45;color:#6B6265}
+.mo-evs{list-style:none;margin:0 0 12px;padding:0;width:100%}
+.mo-evs li{display:flex;flex-direction:column;padding:6px 0;border-top:1px solid #EFE8E2}
+.mo-evs li:first-child{border-top:0;padding-top:0}
+.mo-evs b{font-size:12.5px;font-weight:700}
+.mo-evs span{font-size:11.5px;color:#6B6265;margin-top:1px}
+.mo-rsvp{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:9px;background:#302D2E;color:#fff;font-size:12.5px;font-weight:700;margin-top:auto}
+/* narrow phones: tighter cards, then a stacked invitation and shorter figures */
+@container (max-width:300px){
+.mo-mc{padding:11px 10px}
+.mo-mc-k{font-size:11.5px;gap:5px}
+.mo-ic{width:19px;height:19px}
+.mo-ic .ic{width:11px;height:11px}
+.mo-sa{display:inline}.mo-sf{display:none}
+}
+@container (max-width:268px){
+.mo-abbr{display:inline}.mo-full{display:none}
+.mo-ic{display:none}
+.mo-inv-g{grid-template-columns:minmax(0,1fr);gap:14px}
+.mo-arch{min-height:0;padding:22px 12px 14px;border-radius:120px 120px 12px 12px}
+.mo-arch-n{flex-direction:row;gap:6px;align-items:baseline}
+.mo-arch-n em{margin:0}
+}
+@media (max-width:360px){.msc{padding:16px 14px 18px}}
+/* phone */
+.phone{position:absolute;right:0;bottom:0;width:21.5em;font-size:13px;background:#fff;border:1px solid #E3DAD2;border-radius:2.8em;padding:.55em;box-shadow:0 50px 80px -40px rgba(73,44,55,.45),0 2px 6px rgba(48,45,46,.06)}
+.screen{border-radius:2.3em;overflow:hidden;background:#FCFAF8;border:1px solid #F0E9E3}
+.inv-top{padding:1.2em 1.2em .2em;display:flex;justify-content:center}
+.inv-pill{display:inline-flex;align-items:center;gap:.45em;font-size:.78em;font-weight:600;color:#794457;background:#F5EAED;border-radius:.6em;padding:.45em .95em}
+.inv-pill .ic{width:1.1em;height:1.1em}
+.arch{margin:.8em 1.1em 0;background:#F5EAED;border:1px solid #EBD8DB;border-radius:10em 10em 1.1em 1.1em;padding:2.6em 1em 1.5em;text-align:center}
+.arch-k{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.05em;color:#794457;font-weight:500}
+.arch-names{font-family:'Cormorant Garamond',Georgia,serif;font-size:2.75em;line-height:.92;font-weight:500;margin:.32em 0 .3em;color:#302D2E}
+.arch-names em{display:block;font-size:.55em;color:#794457;font-style:italic;margin:.12em 0}
+.arch-d{font-size:.8em;color:#4A4447;font-weight:500}
+.inv-body{padding:1.1em 1.25em 1.3em}
+.inv-dear{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5em;font-weight:600;line-height:1.1}
+.inv-p{font-size:.84em;color:#6B6265;line-height:1.5;margin:.35em 0 .8em}
+.inv-ev{display:flex;align-items:center;justify-content:space-between;gap:.6em;padding:.72em 0;border-top:1px solid #EFE8E2}
+.inv-ev-n{font-size:.95em;font-weight:700}
+.inv-ev-d{font-size:.76em;color:#6B6265;margin-top:.2em}
+.rsvp{display:inline-flex;align-items:center;gap:.35em;font-size:.76em;font-weight:700;border-radius:.6em;padding:.5em .85em;white-space:nowrap}
+.rsvp .ic{width:1.1em;height:1.1em}
+.rsvp.yes{background:#794457;color:#fff}
+.rsvp.ask{background:#fff;border:1px solid #CFC4BA;color:#302D2E}
+.inv-cta{margin-top:.9em;background:#302D2E;color:#fff;border-radius:.95em;padding:.95em;text-align:center;font-weight:700;font-size:.88em}
+/* journey */
+.journey{padding:clamp(64px,8vw,104px) 0 clamp(72px,9vw,120px);border-top:1px solid #EFE8E2;background:#FCFAF8}
+.journey-h{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(28px,3vw,42px);line-height:1.15;text-align:center;margin:0 auto;max-width:22ch}
+.journey-h em{font-style:italic;color:#794457}
+.steps{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #DED5CD}
+.step{position:relative;padding:30px 28px 0 0}
+.step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#FCFAF8;border:1.5px solid #794457}
+.step-n{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:18px;color:#794457}
+.step-t{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:600;color:#302D2E;text-decoration:none}
+.step-t .ic{width:18px;height:18px;color:#794457;opacity:0;transform:translateX(-4px);transition:opacity .2s ease,transform .2s ease}
+.step-t:hover{color:#794457}
+.step-t:hover .ic,.step-t:focus-visible .ic{opacity:1;transform:none}
+.step-d{font-size:16px;line-height:1.6;color:#6B6265;margin:4px 0 0;max-width:30ch}
+/* stories */
+.story{padding:clamp(80px,10vw,140px) 0}
+.stone{background:#F2EDE8}.blush{background:#F5EAED}.soft{background:#FCFAF8}
+.story-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:center}
+.story-grid.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.rev .story-copy{order:2}
+.kicker{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#794457}
+.kicker i{display:block;width:28px;height:1px;background:#794457}
+.story-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(36px,4.2vw,60px);line-height:1.04;letter-spacing:-.01em;margin:18px 0 0}
+.story-title em{font-style:italic;color:#794457}
+.story-p{font-size:17px;line-height:1.65;color:#6B6265;margin:20px 0 0;max-width:44ch}
+.points{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+.points li{display:flex;align-items:center;gap:14px;font-size:16px;font-weight:500;line-height:1.45}
+.pi{width:38px;height:38px;border-radius:10px;background:#fff;border:1px solid #E3DAD2;display:grid;place-items:center;color:#794457;flex:none}
+.pi .ic{width:17px;height:17px}
+.blush .pi{border-color:#EBD8DB}
+.tag{display:inline-flex;align-items:center;font-size:12px;font-weight:700;white-space:nowrap;color:#794457;background:#fff;border:1px solid #D7B9C1;border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:middle}
+.card{background:#fff;border:1px solid #E6DED6;border-radius:12px;box-shadow:0 30px 60px -36px rgba(73,44,55,.3)}
+.vis{position:relative}
+/* plan visual */
+.cer{width:84%;padding:22px 22px 10px}
+.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px}
+.card-t{font-size:17px;font-weight:700;line-height:1.2}
+.card-s{font-size:12.5px;color:#6B6265}
+.cer-row{display:grid;grid-template-columns:48px minmax(0,1fr) 92px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #F2ECE6}
+.cer-date{text-align:center;line-height:1}
+.cer-date b{display:block;font-size:19px;font-weight:700}
+.cer-date span{font-size:11px;font-weight:600;color:#6B6265}
+.cer-n{font-size:15px;font-weight:700}
+.cer-v{font-size:12.5px;color:#6B6265;margin-top:2px}
+.cer-p{font-size:11.5px;color:#4A4447;font-weight:600;text-align:right}
+.cer-open{background:#FCFAF8;border:1px solid #EBD8DB;border-radius:10px;padding:12px 14px;margin:0 -8px 12px}
+.cer-open .cer-row{border-top:0;padding-top:2px}
+.sub-task{display:flex;align-items:center;gap:10px;font-size:13px;padding:8px 0 8px 62px;border-top:1px solid #F2ECE6}
+.sub-task .who{width:auto;height:24px;border-radius:6px;padding:0 9px;font-size:11.5px;font-weight:600}
+.sub-task.done .tt{color:#6B6265;text-decoration:line-through}
+.float{position:absolute;padding:16px 18px}
+.vendor{right:0;top:-28px;width:262px}
+.vendor-k{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#6B6265}
+.vendor-k .ic{width:14px;height:14px;color:#794457}
+.vendor-n{font-size:17px;font-weight:700;margin-top:8px;line-height:1.2}
+.vendor-s{font-size:12.5px;color:#6B6265;margin-top:4px}
+.vendor-f{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #F2ECE6;font-size:14px;font-weight:700}
+.ok{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#2F6B4F;background:#E6F0EA;border-radius:6px;padding:4px 9px}
+.ok .ic{width:12px;height:12px}
+.activity{right:24px;bottom:-26px;display:flex;align-items:center;gap:12px;max-width:300px;border-radius:12px;padding:12px 16px}
+.activity p{margin:0;font-size:12.5px;line-height:1.45;color:#4A4447}
+.activity b{color:#302D2E}
+/* invite visual */
+.guests{padding:22px 22px 12px;margin-left:6%}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}
+.tab{font-size:12px;font-weight:600;border-radius:8px;padding:6px 12px;border:1px solid #E6DED6;color:#4A4447;background:#fff}
+.tab.on{background:#302D2E;border-color:#302D2E;color:#fff}
+.g-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) 118px;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #F2ECE6}
+.g-head{padding:8px 0;font-size:12px;font-weight:600;color:#6B6265}
+.g-n{font-size:14px;font-weight:700}
+.g-c{font-size:12px;color:#6B6265;margin-top:2px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-size:11.5px;font-weight:600;color:#4A4447;background:#F2EDE8;border-radius:7px;padding:4px 8px}
+.st{justify-self:start;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:6px;padding:5px 10px;white-space:nowrap}
+.st .ic{width:12px;height:12px}
+.st-yes{background:#E6F0EA;color:#2F6B4F}
+.st-wait{background:#F7EDDC;color:#8A5A12}
+.st-view{border:1px solid #DED5CD;color:#4A4447}
+.share{left:0;bottom:-48px;width:300px}
+.share-t{font-size:14px;font-weight:700}
+.share-s{font-size:12px;color:#6B6265;margin-top:2px}
+.link-f{display:flex;align-items:center;gap:8px;margin-top:12px;padding:9px 11px;background:#FCFAF8;border:1px solid #EFE8E2;border-radius:10px;font-size:12px;color:#4A4447}
+.link-f .ic{width:14px;height:14px;color:#6B6265}
+.link-f span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.share-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.share-btns span{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:10px;padding:10px}
+.sb-wa{background:#794457;color:#fff}
+.sb-em{border:1px solid #DED5CD;color:#302D2E}
+.share-btns .ic{width:15px;height:15px}
+/* celebrate */
+.center-head{text-align:center;max-width:720px;margin:0 auto}
+.center-head .kicker{justify-content:center}
+.center-head .story-p{margin-left:auto;margin-right:auto}
+.cel-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;margin-top:clamp(48px,6vw,72px)}
+.live{position:relative;background:#302D2E;color:#fff;border-radius:12px;min-height:460px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:22px}
+.live-art{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.live-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.live-pill{display:inline-flex;align-items:center;gap:7px;background:#794457;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:6px 12px}
+.live-pill i{width:7px;height:7px;border-radius:50%;background:#fff;display:block}
+.live-w{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#E8E1DC;background:rgba(255,255,255,.08);border-radius:6px;padding:6px 12px}
+.live-w .ic{width:14px;height:14px}
+.live-b{position:relative}
+.live-n{font-size:clamp(20px,2vw,24px);font-weight:700;line-height:1.2}
+.live-n em{font-style:normal;color:#EBD8DB}
+.live-s{font-size:13px;color:#D6CEC8;margin-top:6px}
+.live-ctrl{display:flex;align-items:center;gap:12px;margin-top:18px}
+.live-ctrl .pb{width:36px;height:36px;border-radius:50%;background:#fff;color:#302D2E;display:grid;place-items:center;flex:none}
+.live-ctrl .pb .ic{width:14px;height:14px}
+.track{flex:1;height:3px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden}
+.track span{display:block;width:100%;height:100%;background:#EBD8DB}
+.live-ctrl small{font-size:12px;color:#D6CEC8;white-space:nowrap}
+.cel-col{display:grid;gap:20px;align-content:start}
+.qr{display:flex;gap:18px;align-items:center;padding:20px}
+.qr-box{flex:none;width:104px;height:104px;border-radius:10px;border:1px solid #EFE8E2;display:grid;place-items:center;background:#fff}
+.qr-t{font-size:17px;font-weight:700;line-height:1.3}
+.qr-p{font-size:14px;line-height:1.5;color:#6B6265;margin:6px 0 0}
+.mem{padding:20px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.tile{position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;display:flex;align-items:flex-end;padding:7px}
+.tile svg.t-art{position:absolute;inset:0;width:100%;height:100%}
+.tile span{position:relative;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.92);color:#302D2E;border-radius:6px;padding:3px 7px}
+/* closing */
+.close{position:relative;overflow:hidden;padding:clamp(88px,11vw,152px) 0;text-align:center;background:#F2EDE8}
+.close-art{position:absolute;left:50%;top:50%;width:min(720px,140vw);transform:translate(-50%,-50%);pointer-events:none}
+.close-in{position:relative}
+.close-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(40px,5.2vw,72px);line-height:1.02;letter-spacing:-.01em;margin:22px auto 0;max-width:14ch}
+.close-title em{font-style:italic;color:#794457}
+/* footer */
+.foot{background:#FCFAF8;border-top:1px solid #EFE8E2;padding:64px 0 32px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:40px}
+.foot-p{font-size:15.5px;line-height:1.6;color:#6B6265;max-width:34ch;margin:14px 0 0}
+.foot-h{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#302D2E;margin:8px 0 10px}
+.foot ul{list-style:none;padding:0;margin:0}
+.foot ul a{display:inline-flex;align-items:center;min-height:40px;font-size:15.5px;color:#6B6265;text-decoration:none}
+.foot ul a:hover{color:#794457}
+.foot-b{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid #EFE8E2;font-size:13px;color:#6B6265}
+/* responsive */
+@media (max-width:1100px){
+}
+@media (max-width:960px){
+.nav-links,.nav-login{display:none}
+.nav{grid-template-columns:auto minmax(0,1fr);padding:0 10px 0 12px}
+.brand{order:-1}
+.menu-btn{display:inline-flex}
+.story-grid,.story-grid.rev{grid-template-columns:minmax(0,1fr)}
+.rev .story-copy{order:0}
+.story-p{max-width:56ch}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0;column-gap:32px;row-gap:32px}
+.step{border-top:1px solid #DED5CD;padding:24px 0 0}
+.cel-grid{grid-template-columns:minmax(0,1fr)}
+.cel-col{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.foot-brand{grid-column:1/-1}
+.vis-plan{padding-top:24px}
+}
+@media (min-width:961px){.mobile-menu{display:none}}
+@media (max-width:720px){
+.cer{width:100%}
+.float{position:relative;left:auto;right:auto;top:auto;bottom:auto}
+.vendor{width:auto;max-width:none;margin:-24px 0 0 24px}
+.activity{max-width:none;margin:12px 0 0 24px}
+.cer-open{margin:0 0 12px}
+.cer,.guests{padding-left:18px;padding-right:18px}
+.tabs{flex-wrap:nowrap}
+.tab{padding:6px 10px;white-space:nowrap}
+.journey{padding:64px 0}
+.guests{margin-left:0}
+.share{width:auto;max-width:none;margin:-24px 0 0 24px}
+.g-row{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+.g-row .chips{grid-column:1/-1;grid-row:2}
+.g-head{display:none}
+.cel-col{grid-template-columns:minmax(0,1fr)}
+.live{min-height:400px}
+}
+@media (max-width:520px){
+.wordmark{font-size:21px}
+.nav-cta{display:none}
+.hero-ctas .btn{width:100%}
+.steps{grid-template-columns:minmax(0,1fr)}
+.sub-task{padding-left:0}
+.qr{flex-direction:column;align-items:flex-start}
+.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.foot-tag{letter-spacing:.12em;font-size:11px}
+.eyebrow{font-size:14px}
+.eyebrow i{display:none}
+.cer-row{grid-template-columns:36px minmax(0,1fr) 76px;gap:10px}
+.cer-p{font-size:11px}
+}
+@media (max-width:360px){
+.cer-row{grid-template-columns:32px minmax(0,1fr)}
+.cer-row > div:last-child{display:none}
+.sub-task .who{display:none}
+.card-h{flex-wrap:wrap;row-gap:4px}
+.wordmark{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</helmet>
+<div class="page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav-shell">
+<nav class="nav" aria-label="Main" onKeyDown="{{onNavKey}}">
+<a class="brand" href="#top" aria-label="Make My Marriage — home"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="#794457" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36V22a9 9 0 0 1 18 0v14"></path><path d="M15 36V22a9 9 0 0 1 18 0v14"></path><path d="M24 36V22a9 9 0 0 1 18 0v14"></path></g></svg></a>
+<ul class="nav-links">
+<li><a href="#plan">Plan</a></li>
+<li><a href="#invite">Invite</a></li>
+<li><a href="#celebrate">Celebrate</a></li>
+<li><a href="#remember">Remember</a></li>
+</ul>
+<div class="nav-actions">
+<a class="btn btn-ghost nav-login" href="LoginTablet.dc.html">Log in</a>
+<a class="btn btn-primary nav-cta" href="SignupTablet.dc.html">Start planning</a>
+<button class="menu-btn" type="button" aria-label="{{menuLabel}}" aria-controls="mobile-menu" aria-expanded="{{menuExpanded}}" onClick="{{toggleMenu}}">
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+</sc-if>
+<sc-if value="{{menuClosed}}" hint-placeholder-val="{{ true }}">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</sc-if>
+</button>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="mobile-menu" id="mobile-menu">
+<a class="mm-link" href="#plan" onClick="{{closeMenu}}">Plan <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#794457" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+<a class="mm-link" href="#invite" onClick="{{closeMenu}}">Invite <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#794457" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+<a class="mm-link" href="#celebrate" onClick="{{closeMenu}}">Celebrate <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#794457" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+<a class="mm-link" href="#remember" onClick="{{closeMenu}}">Remember <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#794457" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+<div class="mm-actions">
+<a class="btn btn-outline" href="LoginTablet.dc.html">Log in</a>
+<a class="btn btn-primary" href="SignupTablet.dc.html">Start planning</a>
+</div>
+</div>
+</sc-if>
+</nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+<div class="wrap">
+<div class="eyebrow reveal"><i></i>Wedding planning app for Indian families<i></i></div>
+<h1 class="hero-title reveal d1" id="hero-title">Every ceremony, every guest, <em>together</em> in one place.</h1>
+<p class="hero-sub reveal d2">Make My Marriage gives couples and families one shared space to plan each ceremony, invite every guest and keep every memory.</p>
+<div class="hero-ctas reveal d3">
+<a class="btn btn-primary btn-lg" href="SignupTablet.dc.html">Start planning <svg class="ic arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+<a class="btn btn-outline btn-lg" href="#journey">Explore features</a>
+</div>
+<div class="hero-note reveal d3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="m16 11 2 2 4-4"></path></svg>Your guests never need an account.<sc-if value="{{soonInvite}}" hint-placeholder-val="{{ false }}"><span class="tag" style="margin-left: 0">Guest invitations coming soon</span></sc-if></div>
+
+<div class="hero-visual sc">
+<figure class="sc-device reveal d4" role="img" aria-label="Illustrative preview of the organiser dashboard for Ananya and Kabir: 70 days to go, 6 active events, 36 of 48 tasks completed, ₹18,40,000 spent of a ₹32,00,000 budget, 186 guest records, one overdue task, and the next events.">
+<div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="addr"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Ananya &amp; Kabir<span class="addr-long">&nbsp;· Wedding workspace</span></span></div>
+<div class="sc-view"><div class="pv">
+<div class="pv-side">
+<div class="pv-side-h"><span class="pv-logo"><svg width="26" height="26" viewBox="0 0 48 48" fill="none"><g stroke="#794457" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36V22a9 9 0 0 1 18 0v14"></path><path d="M15 36V22a9 9 0 0 1 18 0v14"></path><path d="M24 36V22a9 9 0 0 1 18 0v14"></path></g></svg></span><div class="pv-ws"><div class="pv-ws-n">Ananya &amp; Kabir</div><div class="pv-ws-s">14 Feb 2027 · Udaipur</div></div></div>
+<div class="pv-nav">
+<div class="pv-g"><div class="pv-l">Overview</div><div class="pv-nav-i on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg><span class="pv-nav-t">Dashboard</span></div></div>
+<div class="pv-g"><div class="pv-l">Wedding planning</div><div class="pv-nav-i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><span class="pv-nav-t">Events</span></div><div class="pv-nav-i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg><span class="pv-nav-t">Tasks</span></div><div class="pv-nav-i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg><span class="pv-nav-t">Expenses &amp; Budget</span></div><div class="pv-nav-i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span class="pv-nav-t">Vendors</span></div></div>
+<div class="pv-g"><div class="pv-l">Guest management</div><div class="pv-nav-i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span class="pv-nav-t">Guests</span></div><div class="pv-nav-i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span class="pv-nav-t">Invitations</span></div><div class="pv-nav-i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg><span class="pv-nav-t">RSVP</span></div></div>
+<div class="pv-g"><div class="pv-l">Wedding experience</div><div class="pv-nav-i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><span class="pv-nav-t">Wedding Website</span></div><div class="pv-nav-i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"></path></svg><span class="pv-nav-t">Photo Gallery</span></div></div>
+<div class="pv-g"><div class="pv-l">Administration</div><div class="pv-nav-i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg><span class="pv-nav-t">Activity Logs</span></div><div class="pv-nav-i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg><span class="pv-nav-t">Organizers</span></div></div>
+</div>
+</div>
+<div class="pv-main">
+<div class="pv-top"><span class="pv-ib pv-menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></span><div class="pv-title">Dashboard</div><div class="pv-acts"><span class="pv-new"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg><span>New</span></span><span class="pv-ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.27 21a2 2 0 0 0 3.46 0"></path><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"></path></svg><span class="pv-badge">3</span></span><span class="pv-av">AS</span></div></div>
+<div class="pv-content"><div class="pv-dash">
+<div class="pv-wh"><div class="pv-wh-main"><div class="pv-wh-k">Your wedding</div><div class="pv-wh-n">Ananya <em>&amp;</em> Kabir</div><div class="pv-wh-d"><span class="pv-wh-i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Sunday, 14 February 2027</span><span class="pv-wh-i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Udaipur</span></div></div>
+<div class="pv-cd"><div class="pv-cd-r"><span class="pv-cd-n">70</span><span class="pv-cd-u">days to go</span></div><span class="pv-cd-s">6 events · 11–15 Feb</span></div></div>
+<div class="pv-metrics">
+<div class="pv-mc"><div class="pv-mc-k"><span class="pv-mc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span>Active events</div><div class="pv-mc-b"><div class="pv-mc-v">6</div><span class="pv-mc-a">Next: Guest arrivals · 11 Feb</span></div></div>
+<div class="pv-mc"><div class="pv-mc-k"><span class="pv-mc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg></span>Tasks completed</div><div class="pv-mc-b"><div class="pv-mc-v">36<small> of 48</small></div><div class="pv-bar"><span style="width: 75%"></span></div><div class="pv-mc-s">75% · 12 to go</div></div></div>
+<div class="pv-mc"><div class="pv-mc-k"><span class="pv-mc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a6 6 0 0 0 0-10"></path></svg></span>Total expenses</div><div class="pv-mc-b"><div class="pv-mc-v"><span class="pv-full">₹18,40,000</span><span class="pv-abbr">₹18.4L</span></div><div class="pv-bar"><span style="width: 57.5%"></span></div><div class="pv-mc-s">57% of <span class="pv-full">₹32,00,000</span><span class="pv-abbr">₹32L</span> budget</div></div></div>
+<div class="pv-mc"><div class="pv-mc-k"><span class="pv-mc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>Guest records</div><div class="pv-mc-b"><div class="pv-mc-v">186</div><div class="pv-mc-s">172 invitations shared</div></div></div>
+</div>
+<div class="pv-duo">
+<div class="pv-panel pv-att"><div class="pv-ph"><div class="pv-h2">Needs your attention</div><div class="pv-ph-a"><span class="pv-link">View all tasks</span><span class="pv-btn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg>Add task</span></div></div>
+<div class="pv-odl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>1 task is overdue</div>
+<div class="pv-task"><span class="pv-chk"></span><div class="pv-tm"><div class="pv-tt">Confirm pandit for the pheras</div><div class="pv-meta"><span class="pv-ev">Wedding Ceremony</span><span class="pv-dot"></span><span class="pv-od"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Overdue · 2 Dec</span></div></div><span class="pv-who">KM</span></div>
+<div class="pv-task"><span class="pv-chk"></span><div class="pv-tm"><div class="pv-tt">Confirm sound and lighting</div><div class="pv-meta"><span class="pv-ev">Sangeet</span><span class="pv-dot"></span><span>Due 10 Dec</span></div></div><span class="pv-who">RM</span></div>
+<div class="pv-t3"><div class="pv-task"><span class="pv-chk"></span><div class="pv-tm"><div class="pv-tt">Finalise family choreography</div><div class="pv-meta"><span class="pv-ev">Sangeet</span><span class="pv-dot"></span><span>Due 18 Dec</span></div></div><span class="pv-who">IM</span></div></div>
+</div>
+<div class="pv-panel pv-next"><div class="pv-ph"><div class="pv-h2">Coming up next</div><div class="pv-ph-a"><span class="pv-link">View all events</span><span class="pv-ib sm"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></span></div></div>
+<div class="pv-tl"><div class="pv-date"><b>11</b><span>Feb</span></div><div><div class="pv-tl-top"><span class="pv-tl-n">Guest arrivals</span><span class="pv-chip">Next</span></div><div class="pv-tl-m"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Thu 11 Feb – Fri 12 Feb</div><div class="pv-tl-m"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Pichola Haveli</div></div></div>
+<div class="pv-tl"><div class="pv-date"><b>12</b><span>Feb</span></div><div><div class="pv-tl-top"><span class="pv-tl-n">Haldi</span></div><div class="pv-tl-m"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Fri, 10:00 AM – 1:00 PM</div><div class="pv-tl-m"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Courtyard, Pichola Haveli</div></div></div>
+<div class="pv-tl"><div class="pv-date"><b>12</b><span>Feb</span></div><div><div class="pv-tl-top"><span class="pv-tl-n">Mehendi</span></div><div class="pv-tl-m"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Fri, 4:00 PM – 9:00 PM</div><div class="pv-tl-m"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Garden terrace</div></div></div>
+<span class="pv-more">+ 3 more events</span>
+</div>
+</div>
+</div></div>
+</div>
+</div><div class="sc-fade"></div></div>
+</figure>
+<figure class="phone sc-phone reveal d5" role="img" aria-label="Illustrative preview of the personalised invitation the Mehta family opens: Ananya and Kabir, Sunday 14 February 2027 in Udaipur, with RSVP for Mehendi, Sangeet and the Wedding Ceremony.">
+<div class="screen">
+<div class="inv-top"><span class="inv-pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Invitation for the Mehta family</span></div>
+<div class="arch">
+<div class="arch-k">Together with their families</div>
+<div class="arch-names">Ananya<em>&amp;</em>Kabir</div>
+<div class="arch-d">Sunday, 14 February 2027 · Udaipur</div>
+</div>
+<div class="inv-body">
+<div class="inv-dear">Dear Mehta family,</div>
+<p class="inv-p">We would be honoured to celebrate with you at these ceremonies.</p>
+<div class="inv-ev"><div><div class="inv-ev-n">Mehendi</div><div class="inv-ev-d">Fri, 12 Feb · 4:00 PM</div></div><span class="rsvp yes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Attending</span></div>
+<div class="inv-ev"><div><div class="inv-ev-n">Sangeet</div><div class="inv-ev-d">Sat, 13 Feb · 7:30 PM</div></div><span class="rsvp yes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Attending</span></div>
+<div class="inv-ev"><div><div class="inv-ev-n">Wedding Ceremony</div><div class="inv-ev-d">Sun, 14 Feb · 6:00 PM</div></div><span class="rsvp ask">Respond</span></div>
+<div class="inv-cta">Confirm RSVP for 4 guests</div>
+</div>
+</div>
+</figure>
+<figure class="msc reveal d4" role="img" aria-label="Illustrative product preview. The organizer workspace for Ananya and Kabir, 14 February 2027 in Udaipur: 70 days to go, 6 active events, 36 of 48 tasks completed, ₹18,40,000 in total expenses, 186 guest records, and an overdue task to confirm the pandit for the pheras. Below it, the guest experience: a personal invitation to the Mehta family for the Mehendi, Sangeet and Wedding Ceremony.">
+<div class="mo-org">
+<div class="msc-lbl">The organizer workspace</div>
+<div class="mo-wh"><div class="mo-wh-main"><div class="mo-n">Ananya <em>&amp;</em> Kabir</div><div class="mo-d"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>14 Feb 2027</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Udaipur</span></div></div>
+<div class="mo-cd"><span class="mo-cd-n">70</span><span class="mo-cd-u">days to go</span></div></div>
+<div class="mo-metrics">
+<div class="mo-mc"><div class="mo-mc-k"><span class="mo-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span>Active events</div><div class="mo-mc-v">6</div><div class="mo-mc-s"><span class="mo-sf">Next: Guest arrivals</span><span class="mo-sa">Next: 11 Feb</span></div></div>
+<div class="mo-mc"><div class="mo-mc-k"><span class="mo-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg></span>Tasks completed</div><div class="mo-mc-v">36<small> of 48</small></div><div class="mo-bar"><span style="width: 75%"></span></div></div>
+<div class="mo-mc"><div class="mo-mc-k"><span class="mo-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a6 6 0 0 0 0-10"></path></svg></span>Total expenses</div><div class="mo-mc-v"><span class="mo-full">₹18,40,000</span><span class="mo-abbr">₹18.4L</span></div><div class="mo-bar"><span style="width: 57.5%"></span></div></div>
+<div class="mo-mc"><div class="mo-mc-k"><span class="mo-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>Guest records</div><div class="mo-mc-v">186</div><div class="mo-mc-s"><span class="mo-sf">172 invitations shared</span><span class="mo-sa">172 shared</span></div></div>
+</div>
+<div class="mo-task"><span class="mo-chk"></span><div class="mo-tm"><div class="mo-tt">Confirm pandit for the pheras</div><div class="mo-meta"><span class="mo-ev">Wedding Ceremony</span><span class="mo-od"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Overdue</span></div></div></div>
+</div>
+<div class="msc-div"><span class="msc-line"></span><svg class="msc-m" viewBox="0 0 48 48" fill="none"><g stroke="#794457" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36V22a9 9 0 0 1 18 0v14"></path><path d="M15 36V22a9 9 0 0 1 18 0v14"></path><path d="M24 36V22a9 9 0 0 1 18 0v14"></path></g></svg><span class="msc-line"></span></div>
+<div class="mo-inv">
+<div class="msc-lbl">The guest experience</div>
+<div class="mo-inv-g">
+<div class="mo-arch"><span class="mo-arch-k">The wedding of</span><span class="mo-arch-n">Ananya<em>&amp;</em>Kabir</span><span class="mo-arch-d"><span class="mo-sf">14 February 2027</span><span class="mo-sa">14 Feb 2027</span></span></div>
+<div class="mo-inv-b"><div class="mo-dear">Dear Mehta family,</div><p class="mo-p">We would love you to celebrate with us.</p>
+<ul class="mo-evs"><li><b>Mehendi</b><span>Fri, 12 Feb</span></li><li><b>Sangeet</b><span>Sat, 13 Feb</span></li><li><b>Wedding Ceremony</b><span>Sun, 14 Feb</span></li></ul>
+<span class="mo-rsvp">RSVP now</span></div>
+</div>
+</div>
+</figure>
+<p class="preview-cap">Illustrative product data · names, dates and amounts are examples</p>
+</div>
+</div>
+</section>
+
+<section class="journey" id="journey" aria-labelledby="journey-title">
+<div class="wrap">
+<h2 class="journey-h" id="journey-title">From the first list to the <em>last photograph</em>, in one shared space.</h2>
+<ol class="steps">
+<li class="step"><div class="step-n">01</div><a class="step-t" href="#plan">Plan <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><p class="step-d">Ceremonies, checklists, vendors and expenses, shared with the people helping you.</p></li>
+<li class="step"><div class="step-n">02</div><a class="step-t" href="#invite">Invite <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><sc-if value="{{soonInvite}}" hint-placeholder-val="{{ false }}"><span class="tag">Coming soon</span></sc-if><p class="step-d">A private wedding website that doubles as each guest's personal invitation.</p></li>
+<li class="step"><div class="step-n">03</div><a class="step-t" href="#celebrate">Celebrate <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><sc-if value="{{soonLive}}" hint-placeholder-val="{{ false }}"><span class="tag">Coming soon</span></sc-if><p class="step-d">Livestreams for loved ones far away, and photos shared with a scan.</p></li>
+<li class="step"><div class="step-n">04</div><a class="step-t" href="#remember">Remember <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><sc-if value="{{soonMemories}}" hint-placeholder-val="{{ false }}"><span class="tag">Coming soon</span></sc-if><p class="step-d">Every ceremony's photos, gathered and kept in one private gallery.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="story stone" id="plan" aria-labelledby="plan-title">
+<div class="wrap story-grid">
+<div class="story-copy">
+<div class="kicker"><i></i>01 · Plan</div>
+<h2 class="story-title" id="plan-title">Plan together, <em>ceremony by ceremony.</em></h2>
+<p class="story-p">Every ceremony gets its own checklist, vendors and expenses. Bring parents, siblings and cousins into one workspace, so everyone knows what's done and what's next.</p>
+<ul class="points">
+<li><span class="pi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span>A shared workspace for the whole family</span></li>
+<li><span class="pi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg></span><span>A checklist for every event</span></li>
+<li><span class="pi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></span><span>Expenses and vendors, with an optional budget<sc-if value="{{soonFinance}}" hint-placeholder-val="{{ false }}"><span class="tag">Coming soon</span></sc-if></span></li>
+</ul>
+</div>
+<div class="vis vis-plan" aria-label="Preview: ceremonies with checklists, a vendor and family activity" role="img">
+<div class="card cer">
+<div class="card-h"><span class="card-t">Ceremonies</span><span class="card-s">5 events · 12–15 Feb</span></div>
+<div class="cer-row"><div class="cer-date"><b>12</b><span>FEB</span></div><div><div class="cer-n">Haldi</div><div class="cer-v">Courtyard · 10 AM</div></div><div><div class="cer-p">12 of 12 tasks</div><div class="bar"><span style="width: 100%"></span></div></div></div>
+<div class="cer-open">
+<div class="cer-row"><div class="cer-date"><b>12</b><span>FEB</span></div><div><div class="cer-n">Mehendi</div><div class="cer-v">Garden terrace · 4 PM</div></div><div><div class="cer-p">8 of 10 tasks</div><div class="bar"><span style="width: 80%"></span></div></div></div>
+<div class="sub-task done"><span class="chk done"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="tt">Book mehendi artists</span><span class="who">Meera Mausi</span></div>
+<div class="sub-task done"><span class="chk done"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="tt">Bangles for the bridesmaids</span><span class="who">Isha</span></div>
+<div class="sub-task"><span class="chk"></span><span class="tt">Floor seating &amp; cushions</span><span class="who">Rohan</span></div>
+</div>
+<div class="cer-row"><div class="cer-date"><b>13</b><span>FEB</span></div><div><div class="cer-n">Sangeet</div><div class="cer-v">Durbar hall · 7:30 PM</div></div><div><div class="cer-p">6 of 11 tasks</div><div class="bar"><span style="width: 55%"></span></div></div></div>
+<div class="cer-row"><div class="cer-date"><b>14</b><span>FEB</span></div><div><div class="cer-n">Wedding</div><div class="cer-v">Lakeside lawn · 7 PM</div></div><div><div class="cer-p">14 of 22 tasks</div><div class="bar"><span style="width: 64%"></span></div></div></div>
+</div>
+<div class="card float vendor">
+<div class="vendor-k"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>Vendor · Décor</div>
+<div class="vendor-n">Rangrez Décor</div>
+<div class="vendor-s">Mehendi &amp; Sangeet</div>
+<div class="vendor-f"><span>₹1,85,000</span><span class="ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Confirmed</span></div>
+</div>
+<div class="card float activity">
+<span class="av a3" style="margin-left: 0; width: 34px; height: 34px; flex: none">MM</span>
+<p><b>Meera Mausi</b> ticked off “Book mehendi artists” · 2h ago</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="story soft" id="invite" aria-labelledby="invite-title">
+<div class="wrap story-grid rev">
+<div class="story-copy">
+<div class="kicker"><i></i>02 · Invite<sc-if value="{{soonInvite}}" hint-placeholder-val="{{ false }}"><span class="tag" style="margin-left: 4px; text-transform: none; letter-spacing: 0">Coming soon</span></sc-if></div>
+<h2 class="story-title" id="invite-title">Invitations as <em>personal</em> as your guest list.</h2>
+<p class="story-p">Each family receives a private link to your wedding website, showing only the ceremonies they're invited to. They reply event by event, with no app or account needed.</p>
+<ul class="points">
+<li><span class="pi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span><span>A private wedding website for every guest</span></li>
+<li><span class="pi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg></span><span>RSVPs for each event</span></li>
+<li><span class="pi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></span><span>Share on WhatsApp or by email</span></li>
+</ul>
+</div>
+<div class="vis vis-invite" role="img" aria-label="Preview: guest list with event-wise invitations and a share panel">
+<div class="card guests">
+<div class="card-h"><span class="card-t">Guests</span><span class="card-s">342 invited · 214 attending</span></div>
+<div class="tabs" aria-hidden="true"><span class="tab on">All families</span><span class="tab">Ananya's side</span><span class="tab">Kabir's side</span></div>
+<div class="g-row g-head"><span>Family</span><span>Invited to</span><span>RSVP</span></div>
+<div class="g-row"><div><div class="g-n">Mehta family</div><div class="g-c">4 guests</div></div><div class="chips"><span class="chip">Mehendi</span><span class="chip">Sangeet</span><span class="chip">Wedding</span></div><span class="st st-yes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>2 of 3 events</span></div>
+<div class="g-row"><div><div class="g-n">Iyer family</div><div class="g-c">2 guests</div></div><div class="chips"><span class="chip">Wedding</span><span class="chip">Reception</span></div><span class="st st-wait">Awaiting reply</span></div>
+<div class="g-row"><div><div class="g-n">Dr Farah Khan</div><div class="g-c">1 guest</div></div><div class="chips"><span class="chip">Sangeet</span><span class="chip">Reception</span></div><span class="st st-yes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Attending</span></div>
+<div class="g-row"><div><div class="g-n">Bose family</div><div class="g-c">5 guests</div></div><div class="chips"><span class="chip">All 5 events</span></div><span class="st st-view">Viewed invite</span></div>
+<div class="g-row"><div><div class="g-n">Gill family</div><div class="g-c">3 guests</div></div><div class="chips"><span class="chip">Haldi</span><span class="chip">Wedding</span></div><span class="st st-yes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Attending</span></div>
+</div>
+<div class="card float share">
+<div class="share-t">Share the Mehta family's invitation</div>
+<div class="share-s">Opens their private wedding website</div>
+<div class="link-f"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg><span>Personal link · ananya-kabir/mehta</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></div>
+<div class="share-btns"><span class="sb-wa"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>WhatsApp</span><span class="sb-em"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Email</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="story blush" id="celebrate" aria-labelledby="celebrate-title">
+<div class="wrap">
+<div class="center-head">
+<div class="kicker"><i></i>03 · Celebrate &amp; Remember<i></i></div>
+<h2 class="story-title" id="celebrate-title">Share the day. <em>Keep it</em> for a lifetime.</h2>
+<p class="story-p">Stream the ceremonies to loved ones who can't travel, and let guests add their photos with a quick scan. Every memory ends up in one private gallery.</p>
+</div>
+<div class="cel-grid">
+<div class="live" role="img" aria-label="Preview: livestream of the wedding pheras">
+<div class="live-art" aria-hidden="true">
+<svg width="560" height="380" viewBox="0 0 560 380" fill="none" style="max-width: 100%"><g stroke="#EBD8DB" stroke-width="1.2" opacity="0.22"><path d="M80 380V220a200 200 0 0 1 400 0v160"></path><path d="M120 380V230a160 160 0 0 1 320 0v150"></path><path d="M160 380V240a120 120 0 0 1 240 0v140"></path><path d="M200 380V250a80 80 0 0 1 160 0v130"></path></g></svg>
+</div>
+<div class="live-top">
+<span style="display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap"><span class="live-pill"><i></i>Live</span><sc-if value="{{soonLive}}" hint-placeholder-val="{{ false }}"><span class="tag" style="margin-left: 0">Coming soon</span></sc-if></span>
+<span class="live-w"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Invited guests only · 312 watching</span>
+</div>
+<div class="live-b">
+<div class="live-n">Wedding · <em>the pheras</em></div>
+<div class="live-s">Streaming from the lakeside lawn to family in Toronto, Dubai and Pune</div>
+<div class="live-ctrl"><span class="pb"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"></rect><rect x="6" y="4" width="4" height="16" rx="1"></rect></svg></span><span class="track"><span></span></span><small>Live · 42 min</small></div>
+</div>
+</div>
+<div class="cel-col">
+<div class="card qr">
+<div class="qr-box" aria-hidden="true">
+<svg width="76" height="76" viewBox="0 0 21 21" shape-rendering="crispEdges"><g fill="#302D2E"><path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"></path></g><g fill="#fff"><path d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"></path></g><g fill="#302D2E"><path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2z"></path><path d="M8 0h1v2H8zM10 1h2v1h-2zM9 3h2v2H9zM12 4h1v2h-1zM8 6h1v1H8zM10 6h1v2h-1zM0 8h2v1H0zM3 8h3v1H3zM7 8h2v2H7zM11 8h3v1h-3zM15 8h1v2h-1zM17 8h4v1h-4zM1 10h1v2H1zM4 10h2v1H4zM9 10h1v3H9zM12 10h2v2h-2zM16 11h2v1h-2zM19 10h2v2h-2zM0 12h1v1H0zM3 12h4v1H3zM11 13h1v2h-1zM14 13h2v1h-2zM18 13h1v3h-1zM8 14h2v1H8zM13 15h3v1h-3zM20 14h1v3h-1zM8 16h1v3H8zM10 16h2v1h-2zM15 17h2v2h-2zM10 18h3v1h-3zM19 18h2v1h-2zM8 20h4v1H8zM14 20h1v1h-1zM17 20h2v1h-2z"></path></g></svg>
+</div>
+<div>
+<div class="qr-t">QR photo sharing · Sangeet night<sc-if value="{{soonMemories}}" hint-placeholder-val="{{ false }}"><span class="tag">Coming soon</span></sc-if></div>
+<p class="qr-p">Guests scan the table card to add their photos. No app, no sign-up.</p>
+</div>
+</div>
+<div class="card mem" id="remember">
+<div class="card-h"><span class="card-t">Memories<sc-if value="{{soonMemories}}" hint-placeholder-val="{{ false }}"><span class="tag">Coming soon</span></sc-if></span><span class="card-s">1,284 photos · 5 ceremonies</span></div>
+<div class="tiles" role="img" aria-label="Photo albums for each ceremony">
+<div class="tile" style="background: #EBD8DB"><svg class="t-art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M20 100V60a30 30 0 0 1 60 0v40z" fill="#E0C6CB"></path></svg><span>Haldi</span></div>
+<div class="tile" style="background: #DED5CD"><svg class="t-art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="70" cy="34" r="20" fill="#CFC3B8"></circle><path d="M0 100V78c20-14 40-14 60 0s30 10 40 4v18z" fill="#D2C7BD"></path></svg><span>Mehendi</span></div>
+<div class="tile" style="background: #8E5A6C"><svg class="t-art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="none" stroke="#B17F91" stroke-width="2"><path d="M14 100V64a22 22 0 0 1 44 0v36"></path><path d="M42 100V64a22 22 0 0 1 44 0v36"></path></g></svg><span>Sangeet</span></div>
+<div class="tile" style="background: #F2EDE8"><svg class="t-art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M10 100V50a40 40 0 0 1 80 0v50z" fill="#E6DCD3"></path><path d="M30 100V62a20 20 0 0 1 40 0v38z" fill="#DED5CD"></path></svg><span>Wedding</span></div>
+<div class="tile" style="background: #E4D2D6"><svg class="t-art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="30" cy="30" r="6" fill="#F5EAED"></circle><circle cx="58" cy="22" r="4" fill="#F5EAED"></circle><circle cx="76" cy="44" r="5" fill="#F5EAED"></circle></svg><span>Reception</span></div>
+<div class="tile" style="background: #FCFAF8; border: 1px dashed #CFC4BA; justify-content: center; align-items: center"><span style="background: transparent; color: #794457; display: inline-flex; align-items: center; gap: 4px"><svg class="ic" style="width: 14px; height: 14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>Album</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="close" aria-labelledby="close-title">
+<svg class="close-art" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="#E3D9D0" stroke-width="0.35" stroke-linecap="round"><path d="M6 36V22a9 9 0 0 1 18 0v14"></path><path d="M15 36V22a9 9 0 0 1 18 0v14"></path><path d="M24 36V22a9 9 0 0 1 18 0v14"></path></g></svg>
+<div class="wrap close-in">
+<div class="kicker" style="justify-content: center"><i></i>Begin<i></i></div>
+<h2 class="close-title" id="close-title">Start your wedding <em>together.</em></h2>
+<p class="story-p" style="margin-left: auto; margin-right: auto; text-align: center">Create your workspace, bring in the family and plan your first ceremony, at your own pace.</p>
+<div class="hero-ctas">
+<a class="btn btn-primary btn-lg" href="SignupTablet.dc.html">Start planning <svg class="ic arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+<a class="btn btn-outline btn-lg" href="LoginTablet.dc.html">Log in</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">
+<a class="foot-crest" href="#top" aria-label="Make My Marriage — back to top"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="#794457" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36V22a9 9 0 0 1 18 0v14"></path><path d="M15 36V22a9 9 0 0 1 18 0v14"></path><path d="M24 36V22a9 9 0 0 1 18 0v14"></path></g></svg><span class="foot-name">make my marriage</span><span class="foot-tag"><i></i>Plan · Invite · Celebrate · Remember</span></a>
+<p class="foot-p">One calm, shared space to plan, invite, celebrate and remember an Indian wedding.</p>
+</div>
+<div><div class="foot-h">Explore</div><ul><li><a href="#plan">Plan</a></li><li><a href="#invite">Invite</a></li><li><a href="#celebrate">Celebrate</a></li><li><a href="#remember">Remember</a></li></ul></div>
+<div><div class="foot-h">Account</div><ul><li><a href="SignupTablet.dc.html">Start planning</a></li><li><a href="LoginTablet.dc.html">Log in</a></li></ul></div>
+</div>
+<div class="foot-b"><span>© 2026 Make My Marriage</span><span>Names, dates and amounts shown are illustrative.</span></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"release":{"editor":"enum","options":["Full MVP (concept)","V0.5 · Gallery","V0.4 · Themes & livestreams","V0.3 · Guests & RSVP","V0.2 · Planning & finances","V0.1 · Foundation"],"default":"Full MVP (concept)","section":"Live release"},"$preview":{"width":768,"height":6270}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menuOpen: false };
+  }
+  renderVals() {
+    const open = !!(this.state && this.state.menuOpen);
+    const release = this.props.release ?? 'Full MVP (concept)';
+    const m = /^V0\.(\d)/.exec(release);
+    const stage = m ? Number(m[1]) : 10;
+    return {
+      menuOpen: open,
+      menuClosed: !open,
+      menuExpanded: open ? 'true' : 'false',
+      menuLabel: open ? 'Close menu' : 'Open menu',
+      toggleMenu: () => this.setState({ menuOpen: !open }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      onNavKey: (e) => { if (e && e.key === 'Escape' && open) this.setState({ menuOpen: false }); },
+      soonFinance: stage < 2,
+      soonInvite: stage < 3,
+      soonLive: stage < 4,
+      soonMemories: stage < 5
+    };
+  }
+}
+</script>
+</body>
+</html>
