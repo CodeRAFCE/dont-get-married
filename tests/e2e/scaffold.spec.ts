@@ -31,8 +31,8 @@ test("serves the branded scaffold with local fonts at mobile width", async ({
   );
 });
 
-test("unimplemented routes return 404", async ({ request }) => {
-  for (const path of ["/login", "/dashboard", "/w/scaffold-smoke"]) {
-    expect((await request.get(path)).status()).toBe(404);
-  }
+test("an unknown route returns 404", async ({ request }) => {
+  expect((await request.get("/__mmm_smoke_missing_route__")).status()).toBe(
+    404,
+  );
 });

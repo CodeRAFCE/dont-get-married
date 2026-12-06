@@ -13,7 +13,7 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000).
 
-The build and smoke tests run without credentials. When working on database-backed features, copy [.env.example](.env.example) to `.env.local` and set `MONGODB_URI` and `MONGODB_DB` for your Atlas development database. The connection helper opens a connection on first use. The other variables are reserved for later features.
+The build and smoke tests run without credentials. When working on database-backed features, copy [.env.example](.env.example) to `.env.local` and set `MONGODB_URI` and `MONGODB_DB` for your Atlas Free development database. The connection opens on first use with a minimum pool size of 0 and a maximum of 5. Set `MONGODB_MAX_POOL_SIZE` to a positive integer to adjust the maximum. Integration variables are reserved for later features.
 
 ## Checks
 
