@@ -1,0 +1,54 @@
+import "server-only";
+import { isEmailVerificationRequired } from "@/lib/auth/config";
+import { verifyAgainstDummy, verifyPassword } from "@/lib/auth/password";
+import { connectToDatabase } from "@/lib/database/connect";
+import { ApiError } from "@/lib/http/responses";
+import {
+  assertUnderRateLimit,
+  recordRateLimitHit,
+} from "@/lib/rate-limit/rate-limit";
+import type { LoginInput } from "../validation";
+import { normalizeEmail, User } from "../models/user";
+import { AUTH_RATE_LIMITS } from "../rate-limits";
+import { getAccountContext } from "./account-context";
+import { createLogin } from "./session";
+
+const invalidCredentials = () =>
+  new ApiError(
+    401,
+    "INVALID_CREDENTIALS",
+    "The email or password is incorrect.",
+  );
+
+/**
+ * Password sign-in (FR-AUTH-002). Unknown emails, disabled accounts and wrong
+ * passwords give the same 401 in about the same time. A correct password on
+ * an unverified account gives 403 without a session, while verification is on.
+ */
+export async function loginWithPassword(input: LoginInput, ip: string) {
+  await connectToDatabase();
+  const emailNormalized = normalizeEmail(input.email);
+  const failureKey = `${emailNormalized}|${ip}`;
+  await assertUnderRateLimit(AUTH_RATE_LIMITS.loginFailures, failureKey);
+
+  const user = await User.findOne({ emailNormalized });
+  const passwordOk = user?.passwordHash
+    ? await verifyPassword(user.passwordHash, input.password)
+    : await verifyAgainstDummy(input.password);
+
+  if (!user || !passwordOk || user.status !== "active") {
+    await recordRateLimitHit(AUTH_RATE_LIMITS.loginFailures, failureKey);
+    throw invalidCredentials();
+  }
+
+  if (isEmailVerificationRequired() && !user.emailVerifiedAt) {
+    throw new ApiError(
+      403,
+      "EMAIL_NOT_VERIFIED",
+      "Please verify your email first. Open the link we sent to finish setting up your account.",
+    );
+  }
+
+  const session = await createLogin(user);
+  return { context: getAccountContext(user), session };
+}
