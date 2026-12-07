@@ -18,6 +18,18 @@ Anything left out is listed below.
 - `LoginTablet.dc.html` — Log in · Tablet 768
 - `LoginMobile.dc.html` — Log in · Mobile 390
 
+### Forgot password
+
+- `ForgotPassword.dc.html` — Forgot password · Desktop 1440
+- `ForgotPasswordTablet.dc.html` — Forgot password · Tablet 768
+- `ForgotPasswordMobile.dc.html` — Forgot password · Mobile 390
+
+### Reset password
+
+- `ResetPassword.dc.html` — Reset password · Desktop 1440
+- `ResetPasswordTablet.dc.html` — Reset password · Tablet 768
+- `ResetPasswordMobile.dc.html` — Reset password · Mobile 390
+
 ### Sign up
 
 - `Signup.dc.html` — Sign up · Desktop 1440
