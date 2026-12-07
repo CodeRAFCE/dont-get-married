@@ -1,0 +1,150 @@
+/*
+ * Page-level tokens and primitives shared by every landing section.
+ * Component-specific styles live next to their component.
+ */
+
+.page {
+  --display: var(--font-display, "Cormorant Garamond Variable", Georgia, serif);
+  --hairline: color-mix(in srgb, var(--neutral), var(--surface) 38%);
+  --panel-shadow: 0 16px 34px -26px rgb(48 45 46 / 35%);
+}
+
+.page [id] {
+  scroll-margin-top: 6.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html):has(.page:target, .page :target:not([id="main"])) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Zero specificity so component styles can recolor emphasis. */
+.page :where(em) {
+  color: var(--primary);
+}
+
+.wrap {
+  width: min(100%, 77.5rem);
+  margin-inline: auto;
+  padding-inline: clamp(1.125rem, 4vw, 3rem);
+}
+
+.skip {
+  position: fixed;
+  z-index: 30;
+  inset: 1rem auto auto 1rem;
+  transform: translateY(-180%);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  background: var(--foreground);
+  color: var(--surface);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* Vertical rhythm for the story sections. */
+.section {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+.centered {
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--muted-foreground);
+  font-size: 0.925rem;
+  font-weight: 650;
+}
+
+.eyebrow::before {
+  width: 1.5rem;
+  height: 1px;
+  flex: none;
+  background: var(--primary);
+  content: "";
+}
+
+.display,
+.sectionTitle {
+  font-family: var(--display);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.sectionTitle {
+  font-size: clamp(2.65rem, 5.1vw, 4.5rem);
+}
+
+.eyebrow + .sectionTitle {
+  margin-top: 1rem;
+}
+
+.intro {
+  max-width: 34rem;
+  margin-top: 1.1rem;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.centered .intro {
+  margin-inline: auto;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1.95rem;
+}
+
+.actions > [data-slot="button"] {
+  height: clamp(2.75rem, 2.125rem + 2.5vw, 3.375rem);
+  padding-inline: clamp(0.875rem, 0.25rem + 2.5vw, 1.5rem);
+  font-size: clamp(0.875rem, 0.75rem + 0.5vw, 1rem);
+}
+
+/* Hover lift for cards and primary actions; arrows nudge forward. */
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover,
+  .actions > [data-slot="button"]:hover {
+    box-shadow: 0 5px 14px -7px
+      color-mix(in srgb, var(--primary) 38%, transparent);
+    --hover-lift: -2px;
+    --arrow-shift: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lift,
+  .actions > [data-slot="button"] {
+    translate: 0 var(--hover-lift, 0px);
+    transition:
+      translate 160ms ease,
+      box-shadow 160ms ease,
+      border-color 160ms ease,
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .lift:active,
+  .actions > [data-slot="button"]:active {
+    translate: none;
+  }
+
+  .lift svg,
+  .actions svg {
+    translate: var(--arrow-shift, 0px) 0;
+    transition: translate 160ms ease;
+  }
+}

@@ -1,0 +1,82 @@
+.phone {
+  overflow: hidden;
+  padding: 0.5rem;
+  border: 1px solid var(--neutral);
+  border-radius: 1.75rem;
+  background: var(--surface);
+}
+
+.notch {
+  width: 2.55rem;
+  height: 0.25rem;
+  margin: 0.2rem auto 0.55rem;
+  border-radius: 99px;
+  background: var(--foreground);
+}
+
+.label {
+  padding: 0.35rem 0.35rem 0.65rem;
+  color: var(--muted-foreground);
+  font-size: 0.65rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.cover {
+  padding: 0.95rem 0.4rem;
+  border: 1px solid var(--hairline);
+  border-radius: 0.85rem;
+  background: var(--section-blush);
+  text-align: center;
+}
+
+.cover p,
+.cover span {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.65rem;
+}
+
+.cover strong {
+  display: block;
+  margin-block: 0.2rem;
+  font: 600 clamp(1.75rem, 2.55vw, 2.6rem) / 1.1 var(--display);
+}
+
+.body {
+  padding: 0.7rem 0.45rem 0.35rem;
+  font-size: 0.75rem;
+}
+
+.body p,
+.body li span {
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+}
+
+.body ul {
+  margin-top: 0.6rem;
+}
+
+.body li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.body li span {
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .notch {
+    display: none;
+  }
+
+  .cover strong {
+    font-size: 2.35rem;
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 1280,
+      "y": 0,
+      "w": 1440,
+      "h": 6020,
+      "title": "Desktop · 1440",
+      "expand": "fill",
+      "page": "landing",
+      "is_interactive": true
+    },
+    {
+      "file": "Brand.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 1360,
+      "title": "Brand · Connected M & lockups",
+      "page": "landing"
+    },
+    {
+      "file": "Tablet.dc.html",
+      "x": 2800,
+      "y": 0,
+      "w": 768,
+      "h": 6270,
+      "title": "Tablet · 768",
+      "expand": "fill",
+      "page": "landing",
+      "is_interactive": true
+    },
+    {
+      "file": "Mobile.dc.html",
+      "x": 3648,
+      "y": 0,
+      "w": 390,
+      "h": 7720,
+      "title": "Mobile · 390",
+      "expand": "fill",
+      "page": "landing",
+      "is_interactive": true
+    },
+    {
+      "file": "Login.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Log in · Desktop 1440",
+      "expand": "fill",
+      "page": "login",
+      "is_interactive": true
+    },
+    {
+      "file": "LoginTablet.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 768,
+      "h": 1024,
+      "title": "Log in · Tablet 768",
+      "expand": "fill",
+      "page": "login",
+      "is_interactive": true
+    },
+    {
+      "file": "LoginMobile.dc.html",
+      "x": 2368,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Log in · Mobile 390",
+      "expand": "fill",
+      "page": "login",
+      "is_interactive": true
+    },
+    {
+      "file": "Signup.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1040,
+      "title": "Sign up · Desktop 1440",
+      "expand": "fill",
+      "page": "signup",
+      "is_interactive": true
+    },
+    {
+      "file": "SignupTablet.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 768,
+      "h": 1180,
+      "title": "Sign up · Tablet 768",
+      "expand": "fill",
+      "page": "signup",
+      "is_interactive": true
+    },
+    {
+      "file": "SignupMobile.dc.html",
+      "x": 2368,
+      "y": 0,
+      "w": 390,
+      "h": 1000,
+      "title": "Sign up · Mobile 390",
+      "expand": "fill",
+      "page": "signup",
+      "is_interactive": true
+    },
+    {
+      "file": "Dashboard.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1260,
+      "title": "Dashboard · Desktop 1440",
+      "expand": "fill",
+      "page": "dashboard",
+      "is_interactive": true
+    },
+    {
+      "file": "DashboardLarge.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1920,
+      "h": 1260,
+      "title": "Dashboard · Large 1920",
+      "expand": "fill",
+      "page": "dashboard",
+      "is_interactive": true
+    },
+    {
+      "file": "DashboardLaptop.dc.html",
+      "x": 3520,
+      "y": 0,
+      "w": 1280,
+      "h": 1240,
+      "title": "Dashboard · Laptop 1280",
+      "expand": "fill",
+      "page": "dashboard",
+      "is_interactive": true
+    },
+    {
+      "file": "DashboardTablet.dc.html",
+      "x": 4880,
+      "y": 0,
+      "w": 768,
+      "h": 1880,
+      "title": "Dashboard · Tablet 768",
+      "expand": "fill",
+      "page": "dashboard",
+      "is_interactive": true
+    },
+    {
+      "file": "DashboardMobile.dc.html",
+      "x": 5728,
+      "y": 0,
+      "w": 390,
+      "h": 2190,
+      "title": "Dashboard · Mobile 390",
+      "expand": "fill",
+      "page": "dashboard",
+      "is_interactive": true
+    },
+    {
+      "file": "Onboarding.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "Onboarding · Desktop 1440",
+      "expand": "fill",
+      "page": "onboarding",
+      "is_interactive": true
+    },
+    {
+      "file": "OnboardingLaptop.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1280,
+      "h": 1000,
+      "title": "Onboarding · Laptop 1280",
+      "expand": "fill",
+      "page": "onboarding",
+      "is_interactive": true
+    },
+    {
+      "file": "OnboardingTablet.dc.html",
+      "x": 2880,
+      "y": 0,
+      "w": 768,
+      "h": 1150,
+      "title": "Onboarding · Tablet 768",
+      "expand": "fill",
+      "page": "onboarding",
+      "is_interactive": true
+    },
+    {
+      "file": "OnboardingMobile.dc.html",
+      "x": 3728,
+      "y": 0,
+      "w": 390,
+      "h": 1500,
+      "title": "Onboarding · Mobile 390",
+      "expand": "fill",
+      "page": "onboarding",
+      "is_interactive": true
+    },
+    {
+      "file": "DashboardNew.dc.html",
+      "x": 4278,
+      "y": 0,
+      "w": 1440,
+      "h": 1060,
+      "title": "After setup · Dashboard 1440 (new wedding)",
+      "expand": "fill",
+      "page": "onboarding",
+      "is_interactive": true
+    },
+    {
+      "file": "DashboardNewMobile.dc.html",
+      "x": 5798,
+      "y": 0,
+      "w": 390,
+      "h": 1980,
+      "title": "After setup · Dashboard 390 (new wedding)",
+      "expand": "fill",
+      "page": "onboarding",
+      "is_interactive": true
+    },
+    {
+      "file": "ForgotPassword.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Forgot password · Desktop 1440",
+      "expand": "fill",
+      "page": "forgot",
+      "is_interactive": true
+    },
+    {
+      "file": "ForgotPasswordTablet.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 768,
+      "h": 1024,
+      "title": "Forgot password · Tablet 768",
+      "expand": "fill",
+      "page": "forgot",
+      "is_interactive": true
+    },
+    {
+      "file": "ForgotPasswordMobile.dc.html",
+      "x": 2368,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Forgot password · Mobile 390",
+      "expand": "fill",
+      "page": "forgot",
+      "is_interactive": true
+    },
+    {
+      "file": "ResetPassword.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Reset password · Desktop 1440",
+      "expand": "fill",
+      "page": "reset",
+      "is_interactive": true
+    },
+    {
+      "file": "ResetPasswordTablet.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 768,
+      "h": 1024,
+      "title": "Reset password · Tablet 768",
+      "expand": "fill",
+      "page": "reset",
+      "is_interactive": true
+    },
+    {
+      "file": "ResetPasswordMobile.dc.html",
+      "x": 2368,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Reset password · Mobile 390",
+      "expand": "fill",
+      "page": "reset",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "title",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4038,
+      "text": "Make My Marriage — Contemporary Romantic Luxury",
+      "kind": "title1",
+      "page": "landing"
+    },
+    {
+      "id": "handoff",
+      "x": 0,
+      "y": 1500,
+      "w": 560,
+      "text": "Handoff notes\n• Hero product showcase uses the approved dashboard's own components and sample data (70 days, 6 events, 36 of 48 tasks, ₹18,40,000 of ₹32,00,000, 186 guest records, 1 overdue task). Desktop shows the full sidebar with the invitation over the right gutter; laptop and tablet use the icon-only sidebar (tablet: 2 × 2 metrics, Needs your attention only); phones (≤720px) get one showcase card: organizer workspace (header, 2 × 2 metrics, one overdue task), a Connected M divider, then the guest experience. The guest invitation excerpt is provisional: it is its own block (.mo-inv), so the approved guest website can replace it without touching the dashboard preview, divider or layout. If the dashboard changes, update the preview to match.\n• Start planning → registration, Log in → sign-in. Routes get wired at build; no legal or contact links until those pages exist.\n• Desktop › Tweaks › Live release adds “Coming soon” labels for features not yet shipped (V0.2 finances, V0.3 guests & RSVP, V0.4 livestreams, V0.5 gallery & QR).\n• Logo: four lockup options on the Brand board. A (hairline) is in the nav, D (crest) in the footer; the symbol alone is for the app icon and favicon. Record the chosen lockup in DESIGN.md §5.\n• Connected M is a concept: final geometry, vector export, small-size checks and trademark clearance still needed.\n• Tablet and Mobile are copies of Desktop: edit Desktop, then ask Claude to resync them.",
+      "size": 24,
+      "fill": "gray",
+      "page": "landing"
+    },
+    {
+      "id": "loginTitle",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2758,
+      "text": "Log in — interactive prototype",
+      "kind": "title1",
+      "page": "login"
+    },
+    {
+      "id": "loginHandoff",
+      "x": 0,
+      "y": 1020,
+      "w": 620,
+      "text": "Log in · handoff notes\n• One page, every state: the form reacts to a mock API. Open “Dev · Scenarios” (bottom left in Play) to jump to any state or choose what the next log-in or Google attempt returns.\n• The dev panel is development-only: Tweaks › Development › Dev tools hides it. Ship it behind a dev flag (for example ?mock=1 in non-production builds), never in production.\n• Mock accounts: priya@example.com / Mehendi@2027 → success; verify@example.com → verify email; anything else → invalid credentials.\n• After success (Continue opens the dashboard prototype) the app routes by account: dashboard, onboarding, or the pending organiser invitation. No wedding picker.\n• Create account opens Sign up; Forgot password opens the Forgot password page; Back to home opens the landing page.\n• Invalid credentials never say whether the email exists. The email is kept after any failure; the password is cleared only after invalid credentials.\n• Tablet and Mobile are copies of Desktop: edit Desktop, then ask Claude to resync them.",
+      "size": 24,
+      "fill": "gray",
+      "page": "login"
+    },
+    {
+      "id": "signupTitle",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2758,
+      "text": "Sign up — interactive prototype",
+      "kind": "title1",
+      "page": "signup"
+    },
+    {
+      "id": "signupHandoff",
+      "x": 0,
+      "y": 1160,
+      "w": 640,
+      "text": "Sign up · handoff notes\n• Same components as Log in: inputs, alerts, buttons, spinner and Google button. One page, every state, driven by a mock API.\n• “Review · States” (bottom left in Play) jumps to any of the 15 states, and sets the next sign-up response, verification email delivery, Google result and delay. Tweaks › Design review › Dev tools hides it; never ship it to production.\n• Mock data: existing@example.com → registration conflict; any other valid details → account created → Check your inbox.\n• Email sign-up: account created → verify email (masked address, resend, next steps) → onboarding or a pending organiser invitation. Google sign-up skips verification and goes straight on. Existing members land on their dashboard.\n• The conflict message never confirms an account exists; it offers Log in and Reset password.\n• Password rule shown live: 8+ characters with a letter and a number. Name, email and password are kept after recoverable errors.\n• No wedding, partner or role details at sign-up. Terms and Privacy links point to pages still to be written.\n• Tablet and Mobile are copies of Desktop: edit Desktop, then ask Claude to resync them.",
+      "size": 24,
+      "fill": "gray",
+      "page": "signup"
+    },
+    {
+      "id": "dashTitle",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 6118,
+      "text": "Organiser dashboard — interactive prototype",
+      "kind": "title1",
+      "page": "dashboard"
+    },
+    {
+      "id": "dashHandoff",
+      "x": 0,
+      "y": 1380,
+      "w": 700,
+      "text": "Dashboard · handoff notes\n• Action-first order: wedding header → 4 metric cards → Needs your attention + Coming up next → RSVP / Website / Vendors / Memories summaries → Recent activity (3). Charts, donut and category breakdowns live on their own pages, not here.\n• Layout responds to the workspace width (container queries), so a collapsed sidebar or a drawer reflows correctly: 4 → 2 metric columns, two panels → stacked, 4 → 2 summaries.\n• One page, every state. “Review · States” (bottom left in Play) switches between the 21 scenarios, the organiser role (Admin / Manager) and the released modules (V0.1 → V1.0). Tweaks › Design review › Dev tools hides it; never ship it.\n• Release gating: modules that aren’t released are removed entirely (cards, metric tiles, nav entries, quick actions). No zero placeholders.\n• Roles: Managers don’t see Organizers, Wedding Settings, website publishing or RSVP configuration. Activity Logs stay visible to both.\n• Tasks always belong to an event: Add task asks for the event first. Archived events are excluded from progress and the schedule.\n• Budget is a guide: the Total expenses card shows use of budget, the exceeded amount when over, or the total alone when no budget is set. It never blocks expenses.\n• Guests: the Guest records card counts records only; RSVP shows event replies awaited. Neither is a headcount, and attendance is never summed into unique guests. WhatsApp sharing is shown as “shared”, never delivered or read.\n• Website is private and reached only through invitation links; unpublished sites stay closed to guests.\n• Countdown never goes negative: “Today’s the day” on the date, “Happily married” after it.\n• Revoked access shows no wedding details.\n• All frames are copies of Desktop 1440: edit it, then ask Claude to resync.",
+      "size": 24,
+      "fill": "gray",
+      "page": "dashboard"
+    },
+    {
+      "id": "obTitle",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 6188,
+      "text": "Wedding onboarding — interactive prototype",
+      "kind": "title1",
+      "page": "onboarding"
+    },
+    {
+      "id": "obHandoff",
+      "x": 0,
+      "y": 1120,
+      "w": 700,
+      "text": "Onboarding · handoff notes\n• One page: four steps, completion, and organiser invitation acceptance. “Review · States” (bottom left in Play) jumps to 18 setup scenarios and 9 invitation states, and sets the mock API results. Tweaks › Design review › Dev tools hides it; never ship it.\n• Step 1 is the only required step. “Create wedding” creates it once; going back and saving afterwards updates the same wedding (button reads “Save and continue”). The creator becomes the first admin.\n• Once created, “Finish later” opens the dashboard. There is no completion lock; skipped steps can be done later.\n• Partner invite = equal admin; family invites = managers. Every invite shows “awaiting acceptance”, never delivered or accepted. Retrying family invitations only resends unsent and failed ones.\n• Mock emails: contains “existing” → already invited; contains “bounce” → delivery fails; priya@example.com (you) → refused.\n• Cover photo: real file picker and drag and drop, JPG/PNG/WebP up to 10 MB, simulated upload progress. Workspace only, not the guest website.\n• Completion opens the dashboard in its new-wedding empty state (frames on the right). No events, tasks, budget, vendors or guests are created.\n• Invitation errors (expired, invalid, mismatch, other wedding) show no wedding details.\n• Sign-up’s Google success now continues here. Laptop, Tablet and Mobile are copies of Desktop: edit it, then ask Claude to resync.",
+      "size": 24,
+      "fill": "gray",
+      "page": "onboarding"
+    },
+    {
+      "id": "forgotTitle",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2758,
+      "text": "Forgot password — interactive prototype",
+      "kind": "title1",
+      "page": "forgot"
+    },
+    {
+      "id": "forgotHandoff",
+      "x": 0,
+      "y": 1020,
+      "w": 620,
+      "text": "Forgot password · handoff notes\n• Opened from “Forgot password?” on Log in and “Reset password” on Sign up’s conflict message. Same components as Log in.\n• The response is always neutral: “If an account uses p•••a@example.com…”. It never confirms whether an account exists, and the API should answer the same way for every valid email.\n• Check your inbox: masked email, three next steps, Resend with a 60-second cooldown, Use a different email. A resent link replaces the old one; only the newest works.\n• Errors: empty or invalid email (inline), 429 too many requests, 500 with Try again, network failure with Try again. The email is kept after every error.\n• Google sign-up accounts have no password: the note points them to Continue with Google without revealing anything about the account.\n• To confirm with engineering: link lifetime (shown as 60 minutes), resend cooldown (60 s) and the rate limit.\n• “Review · States” (bottom left in Play) previews 11 states, sets the next API response and cooldown, and opens the emailed link. Development only, never in production.\n• Tablet and Mobile are copies of Desktop: edit Desktop, then ask Claude to resync them.",
+      "size": 24,
+      "fill": "gray",
+      "page": "forgot"
+    },
+    {
+      "id": "resetTitle",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2758,
+      "text": "Reset password — interactive prototype",
+      "kind": "title1",
+      "page": "reset"
+    },
+    {
+      "id": "resetHandoff",
+      "x": 0,
+      "y": 1020,
+      "w": 620,
+      "text": "Reset password · handoff notes\n• Opened from the link in the reset email. The link is checked first (“One moment.”), then shows the form, or an expired or unusable-link screen with Send a new link.\n• Form: masked account email, New password with the live rule from Sign up (8+ characters, a letter, a number), Confirm new password with a “Passwords match” hint. Both fields have show/hide; a hidden username field lets password managers save the new password.\n• Validation on submit: empty fields, password too weak, passwords don’t match. Editing a field clears its error.\n• Errors: 500 and network failure keep the typed passwords and offer Try again; a link that expires while the form is open moves to the expired screen.\n• Success: “Password updated.” with a Log in button. No automatic sign-in.\n• Expired (410) and invalid or already used (404) screens show no account details.\n• “Review · States” previews 12 states, sets the link check and update responses, and re-opens the link. Development only, never in production.\n• Tablet and Mobile are copies of Desktop: edit Desktop, then ask Claude to resync them.",
+      "size": 24,
+      "fill": "gray",
+      "page": "reset"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "landing",
+      "name": "Landing page"
+    },
+    {
+      "id": "login",
+      "name": "Log in"
+    },
+    {
+      "id": "forgot",
+      "name": "Forgot password"
+    },
+    {
+      "id": "reset",
+      "name": "Reset password"
+    },
+    {
+      "id": "signup",
+      "name": "Sign up"
+    },
+    {
+      "id": "onboarding",
+      "name": "Onboarding"
+    },
+    {
+      "id": "dashboard",
+      "name": "Dashboard"
+    }
+  ]
+}

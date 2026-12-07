@@ -1,0 +1,19 @@
+.closing {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(5.5rem, 10vw, 9.5rem);
+  background: var(--section-warm);
+}
+
+/* Oversized logo watermark behind the call to action. */
+.mark {
+  position: absolute;
+  z-index: -1;
+  width: 32rem;
+  max-width: 110vw;
+  color: var(--neutral);
+  opacity: 0.35;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}

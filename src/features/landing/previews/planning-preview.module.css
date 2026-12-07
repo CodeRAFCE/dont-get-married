@@ -1,0 +1,94 @@
+.events,
+.row,
+.vendor {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.event {
+  border: 1px solid var(--hairline);
+  border-radius: 0.5rem;
+  padding: 0.6rem;
+}
+
+.row {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.row small,
+.vendor small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.date {
+  padding: 0.48rem 0.35rem;
+  border-radius: 0.4rem;
+  background: var(--section-blush);
+  color: var(--primary);
+  font-size: 0.65rem;
+  font-weight: 750;
+}
+
+.progress {
+  color: var(--primary);
+  font-size: 0.65rem;
+}
+
+.tasks {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.6rem 0 0.05rem 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.tasks li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Empty checkbox. */
+.tasks li > span {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--input);
+  border-radius: 0.25rem;
+}
+
+.tasks svg {
+  color: var(--success);
+}
+
+.vendor {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  margin-top: 0.8rem;
+  padding: 0.7rem;
+  border-radius: 0.5rem;
+  background: var(--section-warm);
+  font-size: 0.75rem;
+}
+
+.vendor b {
+  display: block;
+}
+
+.vendor > :last-child {
+  text-align: right;
+}
+
+.vendor small:last-child:not(:first-child) {
+  line-height: 1.4;
+}
+
+@media (max-width: 400px) {
+  .row {
+    gap: 0.35rem;
+  }
+}

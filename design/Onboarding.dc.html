@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make My Marriage — Wedding setup (desktop)</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FCFAF8;color:#302D2E;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#794457}a:hover{color:#5E3343}
+:focus-visible{outline:2px solid #794457;outline-offset:3px}
+button,input,select,textarea{font-family:inherit}
+.ic{width:18px;height:18px;flex:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ob{min-height:100vh;display:flex;flex-direction:column;background:#FCFAF8}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px;padding:0 clamp(16px,3vw,32px);border-bottom:1px solid #EFE8E2;background:#FCFAF8}
+.brand{display:inline-flex;align-items:center;gap:12px;color:#302D2E;text-decoration:none;min-height:44px}
+.brand-t{font-size:14px;font-weight:600;color:#6B6265;padding-left:12px;border-left:1px solid #DED5CD}
+.top-r{display:flex;align-items:center;gap:6px}
+.tlink{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border-radius:9px;border:0;background:transparent;font:600 14px Manrope,system-ui,sans-serif;color:#4A4447;text-decoration:none;cursor:pointer}
+.tlink:hover{background:#F2EDE8;color:#302D2E}
+.tlink .ic{width:16px;height:16px}
+.who{font-size:13px;color:#6B6265;padding-right:6px}
+/* body */
+.body{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.main{padding:40px clamp(20px,5vw,72px) 48px;display:flex;justify-content:center;min-width:0}
+.col{width:100%;max-width:560px}
+.aside{background:#F2EDE8;border-left:1px solid #EAE3DC;padding:40px clamp(20px,3.5vw,56px)}
+.aside-in{position:sticky;top:32px}
+.aside-k{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B6265;margin-bottom:14px}
+.aside-k .ic{width:15px;height:15px;color:#794457}
+.aside-n{font-size:12.5px;color:#6B6265;line-height:1.5;margin-top:12px}
+/* stepper */
+.steps{list-style:none;margin:0 0 36px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:s}
+.st{position:relative}
+.st::before{content:"";position:absolute;top:15px;left:40px;right:0;height:2px;border-radius:2px;background:#E6DDD5}
+.st:last-child::before{display:none}
+.st.done::before{background:#794457}
+.st-b{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;color:inherit;border-radius:8px}
+.st-b:disabled{cursor:default}
+.dot{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:#fff;border:1.5px solid #C9BEB6;color:#6B6265;flex:none;transition:background-color .2s ease,border-color .2s ease}
+.dot .ic{width:15px;height:15px}
+.st.cur .dot{border-color:#794457;color:#794457;box-shadow:0 0 0 4px #F5EAED}
+.st.done .dot{background:#794457;border-color:#794457;color:#fff}
+.st.skip .dot{border-style:dashed}
+.st-l{display:none}
+.st-name{display:block;font-size:13px;font-weight:700;line-height:1.25;color:#302D2E}
+.st-meta{display:block;font-size:12px;color:#6B6265;margin-top:2px}
+.st:not(.cur):not(.done) .st-name{color:#6B6265;font-weight:600}
+.st-now{display:none}
+/* headings */
+.k{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#794457}
+.h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(34px,3.2vw,46px);line-height:1.04;letter-spacing:-.01em;margin:10px 0 0}
+.h1 em{font-style:italic;color:#794457}
+.lead{font-size:16px;line-height:1.6;color:#6B6265;margin:10px 0 0}
+.pane{animation:rise .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* form */
+.form{margin-top:28px;display:grid;gap:20px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{min-width:0}
+.lrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.label{font-size:14.5px;font-weight:600}
+.opt{font-size:12.5px;font-weight:500;color:#6B6265}
+.input,.select,.ta{display:block;width:100%;height:50px;border:1px solid #8C7F84;border-radius:10px;background:#fff;padding:0 14px;font:500 16px/1.2 Manrope,system-ui,sans-serif;color:#302D2E;transition:border-color .15s ease,box-shadow .15s ease;appearance:none}
+.ta{height:auto;min-height:88px;padding:12px 14px;line-height:1.5;resize:vertical}
+.select{padding-right:40px;background-image:none;cursor:pointer}
+.sel-wrap{position:relative}
+.sel-wrap .ic{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:#6B6265}
+.input::placeholder,.ta::placeholder{color:#8C7F84;font-weight:400}
+.input:hover,.select:hover,.ta:hover{border-color:#6B6265}
+.input:focus,.select:focus,.ta:focus{outline:none;border-color:#794457;box-shadow:0 0 0 1px #794457,0 0 0 5px rgba(121,68,87,.16)}
+.input[readonly]{background:#FBF8F5;color:#4A4447}
+.bad .input,.bad .ta{border-color:#B42318;box-shadow:0 0 0 1px #B42318}
+.date-wrap{position:relative}
+.date-wrap .input{padding-left:44px}
+.date-wrap .lead-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#6B6265;pointer-events:none}
+.bad .lead-ic{color:#B42318}
+.help{font-size:13px;line-height:1.5;color:#6B6265;margin:8px 0 0;display:flex;gap:6px;align-items:flex-start}
+.help .ic{width:15px;height:15px;margin-top:1px}
+.err{display:flex;align-items:flex-start;gap:6px;margin:8px 0 0;font-size:14px;line-height:1.45;font-weight:500;color:#B42318}
+.err .ic{width:16px;height:16px;margin-top:1px}
+.mini-link{border:0;background:none;padding:0;font:600 13px Manrope,system-ui,sans-serif;color:#794457;cursor:pointer;border-radius:4px}
+.mini-link:hover{text-decoration:underline;text-underline-offset:3px}
+.count{font-size:12.5px;color:#6B6265;text-align:right;margin-top:6px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid transparent;font:600 15px/1 Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .1s ease}
+.btn:active:not(:disabled){transform:scale(.99)}
+.btn .ic{width:17px;height:17px}
+.btn-primary{background:#794457;color:#fff}
+.btn-primary:hover:not(:disabled){background:#673848;color:#fff;box-shadow:0 8px 20px -10px rgba(121,68,87,.7)}
+.btn-primary:disabled{cursor:progress;opacity:.9}
+.btn-outline{background:#fff;color:#302D2E;border-color:#8C7F84}
+.btn-outline:hover:not(:disabled){border-color:#302D2E;color:#302D2E}
+.btn-outline:disabled{cursor:progress;color:#6B6265}
+.btn-ghost{background:transparent;color:#4A4447}
+.btn-ghost:hover{background:#F2EDE8;color:#302D2E}
+.btn-sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+.spin{width:17px;height:17px;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:36px;padding-top:20px;border-top:1px solid #EFE8E2}
+.foot-r{display:flex;align-items:center;gap:8px;margin-left:auto}
+/* alerts (same component as log in) */
+.alert{display:flex;gap:12px;padding:14px 16px;border-radius:10px;border:1px solid;margin:24px 0 0;text-align:left}
+.alert .a-ic{width:20px;height:20px;flex:none;margin-top:1px}
+.a-title{font-size:15px;font-weight:700;line-height:1.35}
+.a-body{font-size:14.5px;line-height:1.5;color:#4A4447;margin-top:2px}
+.a-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.a-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:9px;background:#fff;border:1px solid currentColor;font:600 14px/1 Manrope,system-ui,sans-serif;cursor:pointer;color:inherit;text-decoration:none}
+.a-btn:disabled{cursor:progress;opacity:.75}
+.a-btn .ic,.a-btn .spin{width:15px;height:15px}
+.alert-error{background:#FEF3F2;border-color:#F4C7C2;color:#B42318}
+.alert-warning{background:#FFF7E8;border-color:#F0D3A1;color:#8A5A12}
+.alert-info{background:#F2EDE8;border-color:#DED5CD;color:#302D2E}
+.alert-info .a-ic{color:#794457}
+.alert-success{background:#EEF6F1;border-color:#B8D8C5;color:#2F6B4F}
+/* identity preview (same as the dashboard card) */
+.idc{background:#fff;border:1px solid #EAE3DC;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(73,44,55,.35)}
+.cover{position:relative;height:150px;background:#F5EAED;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover svg.art{width:70%;max-width:320px;margin-bottom:-26px}
+.cover .scene{position:absolute;inset:0;width:100%;height:100%}
+.idc-b{padding:18px 22px 20px}
+.idc-k{font-size:12px;font-weight:600;color:#6B6265}
+.idc-n{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:500;line-height:1.05;margin-top:4px;word-break:break-word}
+.idc-n em{font-style:italic;color:#794457}
+.idc-n.ph{color:#B5A9AE}
+.idc-t{font-size:13.5px;color:#4A4447;margin-top:6px}
+.idc-cd{display:flex;align-items:baseline;gap:8px;margin-top:14px}
+.idc-cd b{font-size:32px;font-weight:700;color:#794457;line-height:1;font-variant-numeric:tabular-nums}
+.idc-cd > span{font-size:13.5px;font-weight:600}
+.idc-cd.ph b{color:#C9BEB6}
+.idc-m{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#6B6265;margin-top:10px}
+.idc-m .ic{width:14px;height:14px}
+.orgs{margin-top:16px;background:#fff;border:1px solid #EAE3DC;border-radius:12px;padding:6px 16px}
+.orgs-h{font-size:13px;font-weight:700;padding:10px 0 4px}
+.org{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #F4EEE9}
+.org:first-of-type{border-top:0}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none;background:#F2EDE8;color:#4A4447}
+.av.me{background:#794457;color:#fff}
+.org-t{flex:1;min-width:0}
+.org-t b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.org-t .os{display:block;font-size:12px;color:#6B6265}
+/* status chips (text + icon, not colour alone) */
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.chip .ic{width:12px;height:12px}
+.c-ok{background:#E6F0EA;color:#2F6B4F}
+.c-wait{background:#F2EDE8;color:#4A4447}
+.c-warn{background:#FFF7E8;color:#8A5A12}
+.c-bad{background:#FEF3F2;color:#B42318}
+.c-role{background:#F5EAED;color:#794457}
+/* upload */
+.drop{position:relative;border:1.5px dashed #B5A9AE;border-radius:12px;background:#fff;padding:28px 20px;text-align:center;transition:border-color .15s ease,background-color .15s ease}
+.drop.over{border-color:#794457;background:#FCF7F8}
+.drop:focus-within{outline:2px solid #794457;outline-offset:3px}
+.drop.bad{border-color:#B42318}
+.drop-ic{width:48px;height:48px;border-radius:12px;background:#F5EAED;color:#794457;display:grid;place-items:center;margin:0 auto 12px}
+.drop-ic .ic{width:22px;height:22px}
+.drop b{display:block;font-size:15px}
+.drop p{margin:4px 0 16px;font-size:13.5px;color:#6B6265}
+.pick{display:inline-flex}
+.up{border:1px solid #EAE3DC;border-radius:12px;background:#fff;overflow:hidden}
+.up-img{position:relative;height:220px;background:#F5EAED;overflow:hidden}
+.up-img img,.up-img .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.up-b{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.up-t{flex:1;min-width:0}
+.up-t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up-t .us{display:block;font-size:12.5px;color:#6B6265;margin-top:2px}
+.prog{height:6px;border-radius:6px;background:#F0EAE4;overflow:hidden;margin-top:8px}
+.prog span{display:block;height:100%;background:#794457;border-radius:6px;transition:width .2s linear}
+.up-acts{display:flex;gap:6px}
+/* invites */
+.invite-row{display:flex;gap:10px;align-items:flex-start}
+.invite-row .field{flex:1}
+.invite-row .btn{margin-top:30px}
+.note{display:flex;gap:12px;padding:14px 16px;border-radius:10px;background:#fff;border:1px solid #EAE3DC;font-size:14px;line-height:1.55;color:#4A4447}
+.note .ic{color:#794457;margin-top:2px}
+.note b{color:#302D2E}
+.sent{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid #EAE3DC}
+.sent .org-t b{font-size:14px}
+.list{list-style:none;margin:0;padding:0;border:1px solid #EAE3DC;border-radius:12px;background:#fff}
+.li{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-top:1px solid #F4EEE9;min-height:56px}
+.li:first-child{border-top:0}
+.li-t{flex:1;min-width:0}
+.li-t b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li-t .ls{display:block;font-size:12.5px;color:#6B6265;margin-top:2px}
+.x{width:36px;height:36px;border-radius:9px;border:1px solid #DED5CD;background:#fff;color:#4A4447;display:grid;place-items:center;cursor:pointer;flex:none}
+.x:hover{border-color:#8C7F84}
+.x .ic{width:15px;height:15px}
+.list-empty{padding:16px;font-size:13.5px;color:#6B6265;text-align:center}
+.list-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.list-foot .lf{font-size:13px;color:#6B6265}
+/* done + join cards */
+.center{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:48px 20px 64px}
+.card{width:100%;max-width:520px;background:#fff;border:1px solid #E6DED6;border-radius:12px;box-shadow:0 30px 60px -36px rgba(73,44,55,.3);overflow:hidden;animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
+.card-b{padding:28px 32px 32px}
+.card .h1{font-size:clamp(32px,3vw,40px)}
+.sum{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:10px}
+.sum li{display:flex;align-items:center;gap:10px;font-size:14.5px;color:#4A4447}
+.sum .ic{width:16px;height:16px}
+.sum .s-ok{color:#2F6B4F}
+.sum .s-skip{color:#6B6265}
+.full{width:100%}
+.later{font-size:13px;color:#6B6265;text-align:center;margin:12px 0 0;line-height:1.5}
+.j-id{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid #EAE3DC;border-radius:12px;background:#FCFAF8;margin-top:20px}
+.j-arch{width:56px;height:56px;border-radius:12px;background:#F5EAED;display:grid;place-items:center;flex:none}
+.j-n{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:500;line-height:1.1}
+.j-s{font-size:13px;color:#6B6265;margin-top:2px}
+.j-kv{display:grid;gap:10px;margin:18px 0 22px;font-size:14px;color:#4A4447}
+.j-kv div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.j-kv .ic{width:16px;height:16px;color:#6B6265}
+.j-acts{display:grid;gap:10px}
+.state-ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px}
+.state-ic .ic{width:24px;height:24px}
+.si-bad{background:#FEF3F2;color:#B42318}
+.si-warn{background:#FFF7E8;color:#8A5A12}
+.si-ok{background:#EEF6F1;color:#2F6B4F}
+.si-info{background:#F5EAED;color:#794457}
+.signed{font-size:13px;color:#6B6265;margin-top:16px;text-align:center}
+/* dev panel (design review only) */
+.dev{position:fixed;left:16px;bottom:16px;z-index:100;width:360px;max-width:calc(100vw - 32px);background:#1F1D1E;color:#EFE8E2;border:1px dashed rgba(235,216,219,.45);border-radius:12px;box-shadow:0 24px 48px -20px rgba(0,0,0,.5);font:500 13px/1.4 Manrope,system-ui,sans-serif}
+.dev-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 14px}
+.dev-tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#F5EAED}
+.dev-tag i,.dev-chip i{display:block;width:8px;height:8px;border-radius:2px;background:#E8A33D}
+.dev-x{min-width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#EFE8E2;display:grid;place-items:center;cursor:pointer}
+.dev-body{max-height:min(68vh,640px);overflow:auto;padding:4px 14px 14px;border-top:1px solid rgba(255,255,255,.1)}
+.dev-h{margin:14px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C9BEB6}
+.dev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.dev-btn{min-height:32px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#EFE8E2;font:600 12.5px/1.25 Manrope,system-ui,sans-serif;text-align:left;cursor:pointer}
+.dev-btn:hover{background:rgba(255,255,255,.1)}
+.dev-btn.on{background:#F5EAED;border-color:#F5EAED;color:#302D2E}
+.dev-row{display:grid;gap:4px;margin-top:8px}
+.dev-row label{font-size:12px;color:#C9BEB6}
+.dev select{width:100%;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#2B2829;color:#EFE8E2;font:500 13px Manrope,system-ui,sans-serif;padding:0 8px}
+.dev-acc{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:12.5px;color:#D6CEC8}
+.dev-acc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#F5EAED}
+.dev-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:#C9BEB6}
+.dev-chip{position:fixed;left:16px;bottom:16px;z-index:100;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px dashed rgba(235,216,219,.5);background:#1F1D1E;color:#F5EAED;font:700 12px/1 Manrope,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 24px -12px rgba(0,0,0,.5)}
+/* responsive */
+@media (min-width:1280px){.st-l{display:block}}
+@media (max-width:1279px){
+.body{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+.st-l{display:block}
+.st-meta{display:none}
+}
+@media (max-width:960px){
+.body{grid-template-columns:minmax(0,1fr)}
+.aside{display:none}
+.main{padding:32px 32px 48px}
+.col{max-width:600px}
+}
+@media (max-width:640px){
+.top{height:60px}
+.brand-t,.who{display:none}
+.main{padding:20px 16px 40px}
+.steps{gap:6px;margin-bottom:8px}
+.st::before{left:34px;right:0;top:13px}
+.dot{width:28px;height:28px;font-size:12px}
+.st-l{display:none !important}
+.steps{margin-bottom:28px}
+.row2{grid-template-columns:minmax(0,1fr);gap:20px}
+.foot{flex-wrap:wrap;margin-top:28px}
+.foot-r{width:100%;margin-left:0;flex-direction:column-reverse;align-items:stretch}
+.foot-r .btn{width:100%}
+.foot > .btn-ghost{order:2;width:100%}
+.invite-row{flex-direction:column;align-items:stretch}
+.invite-row .btn{margin-top:0;width:100%}
+.up-img{height:180px}
+.center{padding:24px 16px 48px}
+.card-b{padding:22px 20px 24px}
+.dev{left:8px;right:8px;bottom:8px;width:auto;max-width:none}
+.dev-chip{left:12px;bottom:12px}
+.main,.center{padding-bottom:88px}
+}
+@media (max-width:360px){
+.h1{font-size:32px}
+.up-b{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none !important;transition:none !important}
+.spin{animation:spin 2.4s linear infinite !important}
+}
+</style>
+</helmet>
+<div class="ob">
+<header class="top">
+<a class="brand" href="{{homeHref}}" aria-label="Make My Marriage — home"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="#794457" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36V22a9 9 0 0 1 18 0v14"></path><path d="M15 36V22a9 9 0 0 1 18 0v14"></path><path d="M24 36V22a9 9 0 0 1 18 0v14"></path></g></svg><span class="brand-t">{{topLabel}}</span></a>
+<div class="top-r">
+<span class="who">{{signedIn}}</span>
+<sc-if value="{{canFinishLater}}" hint-placeholder-val="{{ false }}"><a class="tlink" href="{{dashNewHref}}">Finish later<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></sc-if>
+<sc-if value="{{showSignOut}}" hint-placeholder-val="{{ true }}"><button class="tlink" type="button" onClick="{{signOut}}">Sign out</button></sc-if>
+</div>
+</header>
+
+<sc-if value="{{isWizard}}" hint-placeholder-val="{{ true }}">
+<div class="body">
+<main class="main">
+<div class="col">
+<nav aria-label="Setup progress">
+<ol class="steps">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<li class="{{s.cls}}" aria-current="{{s.current}}">
+<button class="st-b" type="button" onClick="{{s.go}}" disabled="{{s.locked}}" aria-label="{{s.aria}}">
+<span class="dot" aria-hidden="true"><sc-if value="{{s.done}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if><sc-if value="{{s.notDone}}" hint-placeholder-val="{{ true }}">{{s.n}}</sc-if></span>
+<span class="st-l" aria-hidden="true"><span class="st-name">{{s.name}}</span><span class="st-meta">{{s.meta}}</span></span>
+</button>
+</li>
+</sc-for>
+</ol>
+</nav>
+<p class="st-now" aria-hidden="true">{{stepNow}}</p>
+
+<sc-if value="{{step1}}" hint-placeholder-val="{{ true }}">
+<section class="pane" aria-labelledby="h-s1">
+<div class="k">Step 1 of 4 · Required</div>
+<h1 class="h1" id="h-s1">Your beautiful <em>beginning.</em></h1>
+<p class="lead">Start with the essentials. Event dates and everything else come later.</p>
+<div aria-live="polite">
+<sc-if value="{{a1Show}}" hint-placeholder-val="{{ false }}">
+<div class="alert {{a1Cls}}" role="{{a1Role}}"><svg class="a-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><div><div class="a-title">{{a1Title}}</div><div class="a-body">{{a1Body}}</div>
+<div class="a-acts"><sc-if value="{{a1Retry}}" hint-placeholder-val="{{ false }}"><button class="a-btn" type="button" onClick="{{submit1}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M8 16H3v5"></path></svg>Try again</button></sc-if><sc-if value="{{a1Dash}}" hint-placeholder-val="{{ false }}"><a class="a-btn" href="{{dashHref}}">Go to your dashboard</a></sc-if></div>
+</div></div>
+</sc-if>
+</div>
+<form class="form" noValidate="{{ true }}" onSubmit="{{submit1}}" aria-busy="{{busyStr}}">
+<div class="row2">
+<div class="{{fP1}}"><div class="lrow"><label class="label" for="p1">Partner one</label></div><input class="input" id="p1" name="partner-one" autoComplete="off" autoCapitalize="words" placeholder="e.g. Ananya" value="{{p1}}" onChange="{{onP1}}" readOnly="{{busy}}" aria-invalid="{{p1Inv}}" aria-describedby="{{p1Desc}}">
+<sc-if value="{{p1Err}}" hint-placeholder-val="{{ false }}"><p class="err" id="p1-err"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span><span class="sr-only">Error: </span>{{p1ErrT}}</span></p></sc-if></div>
+<div class="{{fP2}}"><div class="lrow"><label class="label" for="p2">Partner two</label></div><input class="input" id="p2" name="partner-two" autoComplete="off" autoCapitalize="words" placeholder="e.g. Kabir" value="{{p2}}" onChange="{{onP2}}" readOnly="{{busy}}" aria-invalid="{{p2Inv}}" aria-describedby="{{p2Desc}}">
+<sc-if value="{{p2Err}}" hint-placeholder-val="{{ false }}"><p class="err" id="p2-err"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span><span class="sr-only">Error: </span>{{p2ErrT}}</span></p></sc-if></div>
+</div>
+<div class="field"><div class="lrow"><label class="label" for="title">Wedding title</label><sc-if value="{{canResetTitle}}" hint-placeholder-val="{{ false }}"><button class="mini-link" type="button" onClick="{{resetTitle}}">Use suggestion</button></sc-if></div><input class="input" id="title" name="title" autoComplete="off" placeholder="Filled in from the names" value="{{titleVal}}" onChange="{{onTitle}}" readOnly="{{busy}}" aria-describedby="title-help"><p class="help" id="title-help">{{titleHelp}}</p></div>
+<div class="row2">
+<div class="{{fDate}}"><div class="lrow"><label class="label" for="date">Main wedding date</label></div><div class="date-wrap"><svg class="ic lead-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><input class="input" id="date" name="wedding-date" type="date" min="{{minDate}}" max="{{maxDate}}" value="{{date}}" onChange="{{onDate}}" readOnly="{{busy}}" aria-invalid="{{dateInv}}" aria-describedby="{{dateDesc}}"></div>
+<sc-if value="{{dateErr}}" hint-placeholder-val="{{ false }}"><p class="err" id="date-err"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span><span class="sr-only">Error: </span>{{dateErrT}}</span></p></sc-if>
+<sc-if value="{{dateOk}}" hint-placeholder-val="{{ true }}"><p class="help" id="date-help">The main celebration. You'll add each event later.</p></sc-if></div>
+<div class="field"><div class="lrow"><label class="label" for="tz">Time zone</label></div><div class="sel-wrap"><select class="select" id="tz" name="timezone" value="{{tz}}" onChange="{{onTz}}" disabled="{{busy}}"><option value="Asia/Kolkata">India · IST (UTC+5:30)</option><option value="Asia/Dubai">UAE · GST (UTC+4)</option><option value="Asia/Singapore">Singapore · SGT (UTC+8)</option><option value="Europe/London">United Kingdom · UK time</option><option value="America/New_York">US Eastern · ET</option><option value="Australia/Sydney">Sydney · AET</option></select><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div></div>
+</div>
+<div class="field"><div class="lrow"><label class="label" for="loc">Location</label><span class="opt">Optional</span></div><input class="input" id="loc" name="location" autoComplete="address-level2" placeholder="City or venue, e.g. Udaipur" value="{{loc}}" onChange="{{onLoc}}" readOnly="{{busy}}"></div>
+<div class="field"><div class="lrow"><label class="label" for="desc">A few words about your wedding</label><span class="opt">Optional</span></div><textarea class="ta" id="desc" name="description" maxLength="280" placeholder="Anything your family should know at a glance" value="{{desc}}" onChange="{{onDesc}}" readOnly="{{busy}}" aria-describedby="desc-count"></textarea><div class="count" id="desc-count">{{descCount}}</div></div>
+<div class="foot">
+<span></span>
+<div class="foot-r"><button class="btn btn-primary" type="submit" disabled="{{busy}}"><sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.3" stroke-width="2.5" fill="none"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"></path></svg></sc-if><span>{{submit1Label}}</span></button></div>
+</div>
+</form>
+</section>
+</sc-if>
+
+<sc-if value="{{step2}}" hint-placeholder-val="{{ false }}">
+<section class="pane" aria-labelledby="h-s2">
+<div class="k">Step 2 of 4 · Optional</div>
+<h1 class="h1" id="h-s2">Make it <em>yours.</em></h1>
+<p class="lead">Add a cover photo to your wedding workspace. Only your organisers see it.</p>
+<div class="form">
+<sc-if value="{{coverEmpty}}" hint-placeholder-val="{{ true }}">
+<div class="{{dropCls}}" onDragOver="{{onDragOver}}" onDragLeave="{{onDragLeave}}" onDrop="{{onDrop}}">
+<div class="drop-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"></path></svg></div>
+<b>Drag a photo here</b>
+<p>JPG, PNG or WebP, up to 10 MB</p>
+<label class="btn btn-outline btn-sm pick" for="cover-file"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m17 8-5-5-5 5"></path><path d="M12 3v12"></path></svg>Choose a photo</label>
+<input class="sr-only" id="cover-file" type="file" accept="image/jpeg,image/png,image/webp" onChange="{{onFile}}" aria-describedby="{{coverDesc}}">
+</div>
+</sc-if>
+<sc-if value="{{coverHasFile}}" hint-placeholder-val="{{ false }}">
+<div class="up">
+<div class="up-img">
+<sc-if value="{{coverReal}}" hint-placeholder-val="{{ false }}"><img src="{{coverUrl}}" alt="Your cover photo"></sc-if>
+<sc-if value="{{coverSample}}" hint-placeholder-val="{{ true }}"><svg class="scene" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Your cover photo"><rect width="400" height="220" fill="#E9D9DC"></rect><circle cx="300" cy="70" r="34" fill="#F4E6D9"></circle><path d="M0 150c60-30 120-36 200-20s140 14 200-10v100H0z" fill="#C9A9B3"></path><path d="M0 175c80-20 150-18 220-6s120 10 180-6v57H0z" fill="#A87C8C"></path><g fill="none" stroke="#F7EEF0" stroke-width="3" opacity="0.8"><path d="M120 150v-36a18 18 0 0 1 36 0v36"></path><path d="M144 150v-36a18 18 0 0 1 36 0v36"></path><path d="M168 150v-36a18 18 0 0 1 36 0v36"></path></g></svg></sc-if>
+</div>
+<div class="up-b">
+<div class="up-t"><b>{{coverName}}</b><span class="us">{{coverMeta}}</span>
+<sc-if value="{{uploading}}" hint-placeholder-val="{{ false }}"><div class="prog" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progNum}}"><span style="width: {{progPct}}"></span></div></sc-if>
+</div>
+<sc-if value="{{coverDone}}" hint-placeholder-val="{{ false }}"><div class="up-acts"><label class="btn btn-outline btn-sm" for="cover-file-2">Replace</label><input class="sr-only" id="cover-file-2" type="file" accept="image/jpeg,image/png,image/webp" onChange="{{onFile}}"><button class="btn btn-ghost btn-sm" type="button" onClick="{{removeCover}}">Remove</button></div></sc-if>
+<sc-if value="{{uploading}}" hint-placeholder-val="{{ false }}"><button class="btn btn-ghost btn-sm" type="button" onClick="{{removeCover}}">Cancel</button></sc-if>
+</div>
+</div>
+</sc-if>
+<div aria-live="polite">
+<sc-if value="{{coverErr}}" hint-placeholder-val="{{ false }}">
+<div class="alert alert-error" role="alert" id="cover-err" style="margin-top: 0"><svg class="a-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><div><div class="a-title">{{coverErrTitle}}</div><div class="a-body">{{coverErrBody}}</div><sc-if value="{{coverRetry}}" hint-placeholder-val="{{ false }}"><div class="a-acts"><button class="a-btn" type="button" onClick="{{retryUpload}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M8 16H3v5"></path></svg>Try again</button></div></sc-if></div></div>
+</sc-if>
+<sc-if value="{{coverDoneMsg}}" hint-placeholder-val="{{ false }}"><p class="sr-only" role="status">Cover photo uploaded.</p></sc-if>
+</div>
+<p class="help"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>No photo? Your workspace keeps its soft arch design. You can add one any time in Wedding Settings.</p>
+</div>
+<div class="foot">
+<button class="btn btn-ghost" type="button" onClick="{{back}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Back</button>
+<div class="foot-r"><button class="btn btn-outline" type="button" onClick="{{skip}}" disabled="{{uploading}}">Skip for now</button><button class="btn btn-primary" type="button" onClick="{{next}}" disabled="{{uploading}}">Continue</button></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{step3}}" hint-placeholder-val="{{ false }}">
+<section class="pane" aria-labelledby="h-s3">
+<div class="k">Step 3 of 4 · Optional</div>
+<h1 class="h1" id="h-s3">Better <em>together.</em></h1>
+<p class="lead">Invite your partner to plan with you.</p>
+<div class="form">
+<div class="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg><span>They join as an <b>equal admin</b>, with the same access as you, once they accept with an account under this email.</span></div>
+<sc-if value="{{partnerForm}}" hint-placeholder-val="{{ true }}">
+<form class="invite-row" noValidate="{{ true }}" onSubmit="{{sendPartner}}">
+<div class="{{fPartner}}"><div class="lrow"><label class="label" for="partner">Partner's email</label></div><input class="input" id="partner" name="partner-email" type="email" inputMode="email" autoComplete="off" autoCapitalize="none" spellCheck="false" placeholder="name@example.com" value="{{partnerEmail}}" onChange="{{onPartner}}" readOnly="{{partnerBusy}}" aria-invalid="{{partnerInv}}" aria-describedby="{{partnerDesc}}">
+<sc-if value="{{partnerErr}}" hint-placeholder-val="{{ false }}"><p class="err" id="partner-err"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span><span class="sr-only">Error: </span>{{partnerErrT}}</span></p></sc-if></div>
+<button class="btn btn-primary" type="submit" disabled="{{partnerBusy}}"><sc-if value="{{partnerBusy}}" hint-placeholder-val="{{ false }}"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.3" stroke-width="2.5" fill="none"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"></path></svg></sc-if><span>{{partnerBtn}}</span></button>
+</form>
+</sc-if>
+<div aria-live="polite">
+<sc-if value="{{pShow}}" hint-placeholder-val="{{ false }}">
+<div class="alert {{pCls}}" role="{{pRole}}" style="margin-top: 0"><svg class="a-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><div><div class="a-title">{{pTitle}}</div><div class="a-body">{{pBody}}</div><sc-if value="{{pRetry}}" hint-placeholder-val="{{ false }}"><div class="a-acts"><button class="a-btn" type="button" onClick="{{resendPartner}}" disabled="{{partnerBusy}}">Try sending again</button></div></sc-if></div></div>
+</sc-if>
+<sc-if value="{{partnerSent}}" hint-placeholder-val="{{ false }}">
+<div class="sent" role="status"><span class="av">{{partnerIni}}</span><div class="org-t"><b>{{partnerEmail}}</b><span class="os">Invited as admin · they'll get an email to accept</span></div><span class="chip c-wait"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Awaiting acceptance</span></div>
+</sc-if>
+</div>
+<p class="help"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>You can also invite them later from Organisers.</p>
+</div>
+<div class="foot">
+<button class="btn btn-ghost" type="button" onClick="{{back}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Back</button>
+<div class="foot-r"><sc-if value="{{partnerNotSent}}" hint-placeholder-val="{{ true }}"><button class="btn btn-outline" type="button" onClick="{{skip}}" disabled="{{partnerBusy}}">Skip for now</button></sc-if><sc-if value="{{partnerSent}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" type="button" onClick="{{next}}">Continue</button></sc-if></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{step4}}" hint-placeholder-val="{{ false }}">
+<section class="pane" aria-labelledby="h-s4">
+<div class="k">Step 4 of 4 · Optional</div>
+<h1 class="h1" id="h-s4">Bring your <em>loved ones</em> closer.</h1>
+<p class="lead">Invite family to help plan. They join as managers.</p>
+<div class="form">
+<div class="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span><b>Managers</b> help with events, tasks, expenses, guests and more as those arrive. Only admins can change wedding settings.</span></div>
+<form class="invite-row" noValidate="{{ true }}" onSubmit="{{addFamily}}">
+<div class="{{fFam}}"><div class="lrow"><label class="label" for="fam">Family member's email</label></div><input class="input" id="fam" name="family-email" type="email" inputMode="email" autoComplete="off" autoCapitalize="none" spellCheck="false" placeholder="name@example.com" value="{{famInput}}" onChange="{{onFam}}" readOnly="{{famBusy}}" aria-invalid="{{famInv}}" aria-describedby="{{famDesc}}">
+<sc-if value="{{famErr}}" hint-placeholder-val="{{ false }}"><p class="err" id="fam-err"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span><span class="sr-only">Error: </span>{{famErrT}}</span></p></sc-if></div>
+<button class="btn btn-outline" type="submit" disabled="{{famBusy}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>Add</button>
+</form>
+<div>
+<sc-if value="{{hasFam}}" hint-placeholder-val="{{ true }}">
+<ul class="list" aria-label="Family members to invite">
+<sc-for list="{{fam}}" as="f" hint-placeholder-count="3">
+<li class="li"><span class="av">{{f.ini}}</span><div class="li-t"><b>{{f.email}}</b><span class="ls">Manager</span></div>
+<sc-if value="{{f.unsent}}" hint-placeholder-val="{{ true }}"><span class="chip c-wait">Not sent yet</span><button class="x" type="button" aria-label="{{f.removeAria}}" onClick="{{f.remove}}" disabled="{{famBusy}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></sc-if>
+<sc-if value="{{f.sending}}" hint-placeholder-val="{{ false }}"><span class="chip c-wait"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.3" stroke-width="3" fill="none"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"></path></svg>Sending…</span></sc-if>
+<sc-if value="{{f.sent}}" hint-placeholder-val="{{ false }}"><span class="chip c-ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Invitation sent</span></sc-if>
+<sc-if value="{{f.failed}}" hint-placeholder-val="{{ false }}"><span class="chip c-bad"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Couldn't send</span><button class="x" type="button" aria-label="{{f.removeAria}}" onClick="{{f.remove}}" disabled="{{famBusy}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></sc-if>
+<sc-if value="{{f.dup}}" hint-placeholder-val="{{ false }}"><span class="chip c-warn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>Already invited</span></sc-if>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+<sc-if value="{{noFam}}" hint-placeholder-val="{{ false }}"><div class="list"><p class="list-empty">Add one or more emails, then send them together.</p></div></sc-if>
+<div aria-live="polite">
+<sc-if value="{{fShow}}" hint-placeholder-val="{{ false }}">
+<div class="alert {{fCls}}" role="{{fRole}}"><svg class="a-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><div><div class="a-title">{{fTitle}}</div><div class="a-body">{{fBody}}</div></div></div>
+</sc-if>
+</div>
+<sc-if value="{{showSendAll}}" hint-placeholder-val="{{ false }}">
+<div class="list-foot"><span class="lf">{{sendHint}}</span><button class="btn btn-primary btn-sm" type="button" onClick="{{sendFamily}}" disabled="{{famBusy}}"><sc-if value="{{famBusy}}" hint-placeholder-val="{{ false }}"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.3" stroke-width="2.5" fill="none"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"></path></svg></sc-if><span>{{sendLabel}}</span></button></div>
+</sc-if>
+</div>
+</div>
+<div class="foot">
+<button class="btn btn-ghost" type="button" onClick="{{back}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Back</button>
+<div class="foot-r"><sc-if value="{{noneSent}}" hint-placeholder-val="{{ true }}"><button class="btn btn-outline" type="button" onClick="{{skip}}" disabled="{{famBusy}}">Skip for now</button></sc-if><button class="btn btn-primary" type="button" onClick="{{finish}}" disabled="{{famBusy}}">Finish setup</button></div>
+</div>
+</section>
+</sc-if>
+</div>
+</main>
+
+<aside class="aside" aria-label="Preview of your wedding workspace">
+<div class="aside-in">
+<div class="aside-k"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"></path><circle cx="12" cy="12" r="3"></circle></svg>Dashboard preview</div>
+<div class="idc">
+<div class="cover">
+<sc-if value="{{pvReal}}" hint-placeholder-val="{{ false }}"><img src="{{coverUrl}}" alt=""></sc-if>
+<sc-if value="{{pvSample}}" hint-placeholder-val="{{ false }}"><svg class="scene" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="220" fill="#E9D9DC"></rect><circle cx="300" cy="70" r="34" fill="#F4E6D9"></circle><path d="M0 150c60-30 120-36 200-20s140 14 200-10v100H0z" fill="#C9A9B3"></path><path d="M0 175c80-20 150-18 220-6s120 10 180-6v57H0z" fill="#A87C8C"></path><g fill="none" stroke="#F7EEF0" stroke-width="3" opacity="0.8"><path d="M120 150v-36a18 18 0 0 1 36 0v36"></path><path d="M144 150v-36a18 18 0 0 1 36 0v36"></path><path d="M168 150v-36a18 18 0 0 1 36 0v36"></path></g></svg></sc-if>
+<sc-if value="{{pvArch}}" hint-placeholder-val="{{ true }}"><svg class="art" viewBox="0 0 48 30" fill="none" aria-hidden="true"><g stroke="#E3CDD3" stroke-width="0.9" stroke-linecap="round"><path d="M6 30V16a9 9 0 0 1 18 0v14"></path><path d="M15 30V16a9 9 0 0 1 18 0v14"></path><path d="M24 30V16a9 9 0 0 1 18 0v14"></path></g></svg></sc-if>
+</div>
+<div class="idc-b">
+<div class="idc-k">Your wedding</div>
+<div class="{{pvNameCls}}">{{pvP1}} <em>&amp;</em> {{pvP2}}</div>
+<div class="idc-t">{{pvLine}}</div>
+<div class="{{pvCdCls}}"><b>{{pvDays}}</b><span>{{pvDaysUnit}}</span></div>
+<sc-if value="{{pvHasLoc}}" hint-placeholder-val="{{ false }}"><div class="idc-m"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>{{loc}}</div></sc-if>
+</div>
+</div>
+<sc-if value="{{pvOrgs}}" hint-placeholder-val="{{ false }}">
+<div class="orgs">
+<div class="orgs-h">Organisers</div>
+<div class="org"><span class="av me">PS</span><div class="org-t"><b>You</b><span class="os">Admin · created this wedding</span></div><span class="chip c-role">Admin</span></div>
+<sc-if value="{{partnerSent}}" hint-placeholder-val="{{ false }}"><div class="org"><span class="av">{{partnerIni}}</span><div class="org-t"><b>{{partnerEmail}}</b><span class="os">Invited · awaiting acceptance</span></div><span class="chip c-role">Admin</span></div></sc-if>
+<sc-for list="{{famSentList}}" as="f" hint-placeholder-count="0"><div class="org"><span class="av">{{f.ini}}</span><div class="org-t"><b>{{f.email}}</b><span class="os">Invited · awaiting acceptance</span></div><span class="chip c-wait">Manager</span></div></sc-for>
+</div>
+</sc-if>
+<p class="aside-n">{{asideNote}}</p>
+</div>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<main class="center">
+<div class="card" role="status" aria-live="polite">
+<div class="cover" style="height: 170px">
+<sc-if value="{{pvReal}}" hint-placeholder-val="{{ false }}"><img src="{{coverUrl}}" alt=""></sc-if>
+<sc-if value="{{pvSample}}" hint-placeholder-val="{{ false }}"><svg class="scene" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="220" fill="#E9D9DC"></rect><circle cx="300" cy="70" r="34" fill="#F4E6D9"></circle><path d="M0 150c60-30 120-36 200-20s140 14 200-10v100H0z" fill="#C9A9B3"></path><path d="M0 175c80-20 150-18 220-6s120 10 180-6v57H0z" fill="#A87C8C"></path></svg></sc-if>
+<sc-if value="{{pvArch}}" hint-placeholder-val="{{ true }}"><svg class="art" viewBox="0 0 48 30" fill="none" aria-hidden="true"><g stroke="#E3CDD3" stroke-width="0.9" stroke-linecap="round"><path d="M6 30V16a9 9 0 0 1 18 0v14"></path><path d="M15 30V16a9 9 0 0 1 18 0v14"></path><path d="M24 30V16a9 9 0 0 1 18 0v14"></path></g></svg></sc-if>
+</div>
+<div class="card-b">
+<div class="k">Your wedding space is ready</div>
+<h1 class="h1">{{pvP1}} <em>&amp;</em> {{pvP2}}</h1>
+<p class="lead" style="margin-top: 6px">{{pvLine}}</p>
+<ul class="sum">
+<li><svg class="ic s-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>You're the admin of this wedding</li>
+<sc-for list="{{summary}}" as="r" hint-placeholder-count="3"><li><sc-if value="{{r.ok}}" hint-placeholder-val="{{ true }}"><svg class="ic s-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if><sc-if value="{{r.skip}}" hint-placeholder-val="{{ false }}"><svg class="ic s-skip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path></svg></sc-if>{{r.text}}</li></sc-for>
+</ul>
+<a class="btn btn-primary full" href="{{dashNewHref}}">Go to dashboard<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+<p class="later">Anything you skipped can be done later from your dashboard.</p>
+</div>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{isJoin}}" hint-placeholder-val="{{ false }}">
+<main class="center">
+<div class="card">
+<div class="card-b">
+<sc-if value="{{jValid}}" hint-placeholder-val="{{ true }}">
+<div class="k">Organiser invitation</div>
+<h1 class="h1">You're invited to <em>help plan.</em></h1>
+<div class="j-id"><span class="j-arch"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="#794457" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36V22a9 9 0 0 1 18 0v14"></path><path d="M15 36V22a9 9 0 0 1 18 0v14"></path><path d="M24 36V22a9 9 0 0 1 18 0v14"></path></g></svg></span><div><div class="j-n">Ananya &amp; Kabir</div><div class="j-s">Sunday, 14 February 2027 · Udaipur</div></div></div>
+<div class="j-kv">
+<div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>Role <span class="chip c-role">{{jRole}}</span></div>
+<div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Invited by <b>Ananya Sharma</b></div>
+<div style="color: #6B6265; font-size: 13.5px; line-height: 1.5">{{jRoleText}}</div>
+</div>
+<div aria-live="polite"><sc-if value="{{jErr}}" hint-placeholder-val="{{ false }}"><div class="alert alert-error" role="alert" style="margin: 0 0 16px"><svg class="a-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><div><div class="a-title">We couldn't accept the invitation</div><div class="a-body">Something went wrong on our side. Please try again.</div></div></div></sc-if></div>
+<div class="j-acts">
+<button class="btn btn-primary full" type="button" onClick="{{accept}}" disabled="{{jBusy}}"><sc-if value="{{jBusy}}" hint-placeholder-val="{{ false }}"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.3" stroke-width="2.5" fill="none"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"></path></svg></sc-if><span>{{acceptLabel}}</span></button>
+<a class="btn btn-ghost full" href="{{homeHref}}">Not now</a>
+</div>
+<p class="signed">Signed in as rohan@example.com</p>
+</sc-if>
+<sc-if value="{{jSuccess}}" hint-placeholder-val="{{ false }}">
+<div role="status"><span class="state-ic si-ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<h1 class="h1">Welcome to the <em>family.</em></h1>
+<p class="lead">You've joined Ananya &amp; Kabir's wedding as {{jRoleA}}.</p></div>
+<div class="j-acts" style="margin-top: 24px"><a class="btn btn-primary full" href="{{dashHref}}">Go to the dashboard</a></div>
+</sc-if>
+<sc-if value="{{jOther}}" hint-placeholder-val="{{ false }}">
+<span class="{{jIcCls}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg></span>
+<h1 class="h1" style="font-size: 34px">{{jTitle}}</h1>
+<p class="lead">{{jBody}}</p>
+<div class="j-acts" style="margin-top: 24px">
+<sc-if value="{{jDashBtn}}" hint-placeholder-val="{{ false }}"><a class="btn btn-primary full" href="{{dashHref}}">Go to your dashboard</a></sc-if>
+<sc-if value="{{jSwitchBtn}}" hint-placeholder-val="{{ false }}"><a class="btn btn-primary full" href="{{loginHref}}">Log in with the invited email</a></sc-if>
+<sc-if value="{{jHomeBtn}}" hint-placeholder-val="{{ false }}"><a class="btn btn-outline full" href="{{homeHref}}">Back to home</a></sc-if>
+<button class="btn btn-ghost full" type="button" onClick="{{signOut}}">Sign out</button>
+</div>
+<p class="signed">Signed in as rohan@example.com</p>
+</sc-if>
+</div>
+</div>
+</main>
+</sc-if>
+</div>
+
+<sc-if value="{{devPanel}}" hint-placeholder-val="{{ false }}">
+<aside class="dev" aria-label="Design-review state controls, not part of the product">
+<div class="dev-head"><span class="dev-tag"><i></i>Design review · Onboarding</span><button class="dev-x" type="button" aria-label="Collapse state controls" aria-expanded="true" onClick="{{toggleDev}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div>
+<div class="dev-body">
+<div class="dev-h">Create a wedding</div>
+<div class="dev-grid"><sc-for list="{{presetsA}}" as="p" hint-placeholder-count="18"><button class="{{p.cls}}" type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div>
+<div class="dev-h">Join with an invitation</div>
+<div class="dev-grid"><sc-for list="{{presetsB}}" as="p" hint-placeholder-count="9"><button class="{{p.cls}}" type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div>
+<div class="dev-h">Simulated API</div>
+<div class="dev-row"><label for="d-create">Create wedding · accept invitation</label><select id="d-create" value="{{rCreate}}" onChange="{{onRCreate}}"><option value="success">201 · Created</option><option value="server">500 · Server error</option><option value="network">Network failure</option><option value="conflict">409 · Already in a wedding</option></select></div>
+<div class="dev-row"><label for="d-upload">Cover upload</label><select id="d-upload" value="{{rUpload}}" onChange="{{onRUpload}}"><option value="success">Succeeds</option><option value="fail">Fails at 60%</option></select></div>
+<div class="dev-row"><label for="d-partner">Partner invitation</label><select id="d-partner" value="{{rPartner}}" onChange="{{onRPartner}}"><option value="auto">Auto (mock emails)</option><option value="sent">Sent</option><option value="duplicate">Already invited</option><option value="bounce">Email delivery fails</option></select></div>
+<div class="dev-row"><label for="d-delay">Response delay</label><select id="d-delay" value="{{delay}}" onChange="{{onDelay}}"><option value="600">0.6 s</option><option value="1400">1.4 s</option><option value="3000">3 s</option></select></div>
+<div class="dev-h">Mock emails (Auto)</div>
+<ul class="dev-acc"><li>Contains <code>existing</code> → already invited</li><li>Contains <code>bounce</code> → delivery fails</li><li>Your own email <code>priya@example.com</code> → refused</li><li>Anything else → invitation sent</li></ul>
+<div class="dev-foot"><span>Never rendered in production builds.</span><button class="dev-btn" type="button" onClick="{{reset}}">Reset</button></div>
+</div>
+</aside>
+</sc-if>
+<sc-if value="{{devChip}}" hint-placeholder-val="{{ false }}"><button class="dev-chip" type="button" aria-expanded="false" aria-label="Open design-review state controls" onClick="{{toggleDev}}"><i></i>Review · States</button></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"devTools":{"editor":"boolean","default":true,"section":"Design review"},"devPanelOpen":{"editor":"boolean","default":false,"section":"Design review"},"$preview":{"width":1440,"height":1000}}'>
+var ME = 'priya@example.com';
+var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+var STEP_NAMES = ['Wedding details', 'Personalise', 'Invite your partner', 'Invite family'];
+var LINKS = { home: 'Main.dc.html', dash: 'Dashboard.dc.html', dashNew: 'DashboardNew.dc.html', login: 'Login.dc.html' };
+var PRESETS_A = [
+  ['default', 'Default'], ['partial', 'Partly filled'], ['missing', 'Missing required'], ['badDate', 'Invalid date'],
+  ['creating', 'Creating wedding'], ['createErr', 'Creation API error'], ['network', 'Network failure'], ['conflict', 'Already in a wedding'],
+  ['uploading', 'Upload in progress'], ['badImage', 'Invalid / large image'], ['uploadErr', 'Upload failed'], ['badInvite', 'Invalid invite email'],
+  ['dupInvite', 'Duplicate invitation'], ['inviting', 'Sending invitation'], ['bounce', 'Delivery failed'], ['famPartial', 'Family partial success'],
+  ['skipped', 'Optional steps skipped'], ['complete', 'Setup complete']
+];
+var PRESETS_B = [
+  ['jManager', 'Valid · Manager'], ['jAdmin', 'Valid · Admin'], ['jLoading', 'Accepting'], ['jError', 'Accept API error'],
+  ['jExpired', 'Expired'], ['jInvalid', 'Revoked / invalid'], ['jMismatch', 'Email mismatch'], ['jAccepted', 'Already accepted'], ['jOther', 'In another wedding']
+];
+var JOIN = {
+  jExpired: { ic: 'state-ic si-warn', title: 'This invitation has expired', body: 'Invitations stay open for a limited time. Ask the person who invited you to send a new one.', home: true },
+  jInvalid: { ic: 'state-ic si-bad', title: "This invitation link isn't valid", body: 'It may have been withdrawn, or the link is incomplete. Ask the person who invited you for a new link.', home: true },
+  jMismatch: { ic: 'state-ic si-warn', title: 'This invitation is for a different email', body: "You're signed in as rohan@example.com, but the invitation was sent to another address. Log in with that email to accept it.", sw: true },
+  jAccepted: { ic: 'state-ic si-ok', title: "You've already joined this wedding", body: 'This invitation has been accepted. Your wedding dashboard is ready for you.', dash: true },
+  jOther: { ic: 'state-ic si-info', title: 'Your account already belongs to a wedding', body: "Each account can be part of one wedding, so this invitation can't be accepted with this account. Your current wedding is unchanged.", dash: true }
+};
+function initials(e) { var s = (e || '').split('@')[0].replace(/[^A-Za-z]/g, ''); return (s.slice(0, 2) || '?').toUpperCase(); }
+function todayStr() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function plusYears(n) { var d = new Date(); return (d.getFullYear() + n) + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function fmtDate(s) { if (!s) return ''; var d = new Date(s + 'T00:00:00'); if (isNaN(d)) return ''; return d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+function daysTo(s) { var d = new Date(s + 'T00:00:00'), t = new Date(todayStr() + 'T00:00:00'); return Math.round((d - t) / 86400000); }
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign(this.base(), { devOpen: (props && props.devPanelOpen) ?? false, rCreate: 'success', rUpload: 'success', rPartner: 'auto', delay: '1400' });
+  }
+  base() {
+    return { mode: 'create', step: 1, maxStep: 1, created: false, busy: false, preset: 'default',
+      p1: '', p2: '', title: '', titleEdited: false, date: '', tz: 'Asia/Kolkata', loc: '', desc: '', errs: {}, a1: null,
+      cover: { status: 'none', progress: 0, url: '', name: '', size: '', sample: false }, coverError: null, dragOver: false,
+      partner: { email: '', status: 'idle', err: '' }, pAlert: null,
+      famInput: '', famErr: '', fam: [], famBusy: false, fAlert: null,
+      skipped: {}, jState: 'valid', jRole: 'Manager' };
+  }
+  componentWillUnmount() { this.stopTimers(); }
+  stopTimers() { if (this._t) clearTimeout(this._t); if (this._iv) clearInterval(this._iv); this._t = null; this._iv = null; }
+  wait() { return Number(this.state.delay) || 1400; }
+  later(fn) { if (this._t) clearTimeout(this._t); this._t = setTimeout(() => { this._t = null; fn(); }, this.wait()); }
+  suggestion() { var a = (this.state.p1 || '').trim(), b = (this.state.p2 || '').trim(); return a && b ? a + ' & ' + b + '’s Wedding' : ''; }
+  validate1() {
+    var st = this.state, e = {};
+    if (!st.p1.trim()) e.p1 = 'Enter the first partner’s name.';
+    if (!st.p2.trim()) e.p2 = 'Enter the second partner’s name.';
+    if (!st.date) e.date = 'Choose the main wedding date.';
+    else if (st.date < todayStr()) e.date = 'Choose a date from today onwards.';
+    else if (st.date > plusYears(5)) e.date = 'Choose a date within the next five years.';
+    return e;
+  }
+  submit1(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (this.state.busy) return;
+    var e = this.validate1();
+    if (e.p1 || e.p2 || e.date) { this.setState({ errs: e, a1: null, preset: null }); return; }
+    var updating = this.state.created;
+    this.setState({ busy: true, errs: {}, a1: null, preset: null });
+    this.later(() => {
+      var r = updating ? 'success' : this.state.rCreate;
+      if (r === 'success') { this.setState({ busy: false, created: true, step: 2, maxStep: Math.max(this.state.maxStep, 2) }); return; }
+      var a = r === 'server' ? { kind: 'error', title: 'We couldn’t create your wedding', body: 'Something went wrong on our side. Your details are still here, so you can try again.', retry: true }
+        : r === 'network' ? { kind: 'warning', title: 'We couldn’t connect', body: 'Check your internet connection, then try again. Nothing has been lost.', retry: true }
+        : { kind: 'info', title: 'Your account already belongs to a wedding', body: 'Each account can be part of one wedding, so a new one wasn’t created.', dash: true };
+      this.setState({ busy: false, a1: a });
+    });
+  }
+  go(n) { if (this.state.busy) return; this.stopTimersSoft(); this.setState({ step: n, preset: null }); }
+  stopTimersSoft() { if (this.state.cover.status === 'uploading') return; }
+  next() { var n = this.state.step + 1; var sk = Object.assign({}, this.state.skipped); delete sk[this.state.step]; this.setState({ step: n, maxStep: Math.max(this.state.maxStep, n), skipped: sk, preset: null }); }
+  skip() { var sk = Object.assign({}, this.state.skipped); sk[this.state.step] = true; if (this.state.step >= 4) { this.setState({ skipped: sk, step: 'done', preset: null }); return; } var n = this.state.step + 1; this.setState({ skipped: sk, step: n, maxStep: Math.max(this.state.maxStep, n), preset: null }); }
+  back() { if (this.state.step > 1) this.setState({ step: this.state.step - 1, preset: null }); }
+  finish() { var anySent = this.state.fam.some(function (f) { return f.status === 'sent'; }); var sk = Object.assign({}, this.state.skipped); if (!anySent) sk[4] = true; else delete sk[4]; this.setState({ step: 'done', skipped: sk, preset: null }); }
+  // cover upload
+  pickFile(file) {
+    if (!file) return;
+    var okType = /^image\/(jpeg|png|webp)$/.test(file.type);
+    if (!okType) { this.setState({ coverError: { title: 'That file type isn’t supported', body: 'Choose a JPG, PNG or WebP photo.' }, preset: null }); return; }
+    if (file.size > 10 * 1024 * 1024) { this.setState({ coverError: { title: 'That photo is too large', body: 'Choose a photo under 10 MB. Yours is ' + (file.size / 1048576).toFixed(1) + ' MB.' }, preset: null }); return; }
+    var url = ''; try { url = URL.createObjectURL(file); } catch (e) { url = ''; }
+    this.startUpload({ name: file.name, size: (file.size / 1048576).toFixed(1) + ' MB', url: url, sample: !url });
+  }
+  startUpload(meta) {
+    this.stopTimers();
+    this.setState({ cover: { status: 'uploading', progress: 0, url: meta.url, name: meta.name, size: meta.size, sample: meta.sample }, coverError: null, preset: null });
+    var fail = this.state.rUpload === 'fail';
+    this._iv = setInterval(() => {
+      var c = Object.assign({}, this.state.cover);
+      c.progress = Math.min(100, c.progress + 8);
+      if (fail && c.progress >= 60) { clearInterval(this._iv); this._iv = null; c.status = 'failed'; this.setState({ cover: c, coverError: { title: 'Upload didn’t finish', body: 'The connection dropped part-way. Your photo is still selected, so you can try again.', retry: true } }); return; }
+      if (c.progress >= 100) { clearInterval(this._iv); this._iv = null; c.status = 'done'; }
+      this.setState({ cover: c });
+    }, Math.max(60, this.wait() / 14));
+  }
+  retryUpload() { var c = this.state.cover; this.startUpload({ name: c.name || 'cover-photo.jpg', size: c.size || '3.2 MB', url: c.url, sample: c.sample || !c.url }); }
+  removeCover() { this.stopTimers(); this.setState({ cover: { status: 'none', progress: 0, url: '', name: '', size: '', sample: false }, coverError: null }); }
+  // partner
+  partnerOutcome(email) {
+    var r = this.state.rPartner;
+    if (r !== 'auto') return r;
+    var e = email.toLowerCase();
+    if (e.indexOf('existing') >= 0) return 'duplicate';
+    if (e.indexOf('bounce') >= 0) return 'bounce';
+    return 'sent';
+  }
+  sendPartner(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var p = this.state.partner; if (p.status === 'sending') return;
+    var email = (p.email || '').trim();
+    var err = !email ? 'Enter your partner’s email address.' : !EMAIL_RE.test(email) ? 'Enter a valid email address, like name@example.com.' : email.toLowerCase() === ME ? 'That’s your own email. Enter your partner’s address.' : '';
+    if (err) { this.setState({ partner: Object.assign({}, p, { err: err }), pAlert: null, preset: null }); return; }
+    this.setState({ partner: Object.assign({}, p, { email: email, err: '', status: 'sending' }), pAlert: null, preset: null });
+    this.later(() => {
+      var o = this.partnerOutcome(email), cur = this.state.partner;
+      if (o === 'sent') this.setState({ partner: Object.assign({}, cur, { status: 'sent' }), pAlert: null });
+      else if (o === 'duplicate') this.setState({ partner: Object.assign({}, cur, { status: 'idle' }), pAlert: { kind: 'warning', title: 'An invitation is already pending for this email', body: 'They can accept the earlier invitation, or you can manage it later from Organisers.' } });
+      else this.setState({ partner: Object.assign({}, cur, { status: 'failed' }), pAlert: { kind: 'error', title: 'We couldn’t email the invitation', body: 'The invitation is saved, but the email didn’t go out. Check the address and try sending again.', retry: true } });
+    });
+  }
+  // family
+  addFamily(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var st = this.state, email = (st.famInput || '').trim(), lower = email.toLowerCase();
+    var err = !email ? 'Enter an email address to add.' : !EMAIL_RE.test(email) ? 'Enter a valid email address, like name@example.com.'
+      : lower === ME ? 'That’s your own email.' : (st.partner.status === 'sent' && lower === st.partner.email.toLowerCase()) ? 'Your partner is already invited as an admin.'
+      : st.fam.some(function (f) { return f.email.toLowerCase() === lower; }) ? 'This email is already in your list.' : '';
+    if (err) { this.setState({ famErr: err, preset: null }); return; }
+    this.setState({ fam: st.fam.concat([{ id: 'f' + Date.now(), email: email, status: 'unsent' }]), famInput: '', famErr: '', fAlert: null, preset: null });
+  }
+  sendFamily() {
+    if (this.state.famBusy) return;
+    var queue = this.state.fam.filter(function (f) { return f.status === 'unsent' || f.status === 'failed'; });
+    if (!queue.length) return;
+    this.setState({ famBusy: true, fAlert: null, preset: null, fam: this.state.fam.map(function (f) { return (f.status === 'unsent' || f.status === 'failed') ? Object.assign({}, f, { status: 'sending' }) : f; }) });
+    this.later(() => {
+      var fam = this.state.fam.map(function (f) {
+        if (f.status !== 'sending') return f;
+        var e = f.email.toLowerCase();
+        return Object.assign({}, f, { status: e.indexOf('bounce') >= 0 ? 'failed' : e.indexOf('existing') >= 0 ? 'duplicate' : 'sent' });
+      });
+      var sent = fam.filter(function (f) { return f.status === 'sent'; }).length, failed = fam.filter(function (f) { return f.status === 'failed'; }).length, dup = fam.filter(function (f) { return f.status === 'duplicate'; }).length;
+      var a = null;
+      if (failed) a = { kind: 'warning', title: (sent ? sent + ' sent, ' : '') + failed + ' couldn’t be sent', body: 'Check the address' + (failed > 1 ? 'es' : '') + ' marked “Couldn’t send”, then try again. Sent invitations won’t be sent twice.' };
+      else if (dup && !sent) a = { kind: 'info', title: 'Already invited', body: 'These family members already have a pending invitation.' };
+      else a = { kind: 'success', title: sent + (sent === 1 ? ' invitation sent' : ' invitations sent'), body: 'They’ll get an email to accept and join as managers.' + (dup ? ' ' + dup + ' already had an invitation.' : '') };
+      this.setState({ fam: fam, famBusy: false, fAlert: a });
+    });
+  }
+  // join
+  accept() {
+    if (this.state.jState === 'accepting') return;
+    this.setState({ jState: 'accepting', preset: null });
+    this.later(() => this.setState({ jState: this.state.rCreate === 'server' ? 'error' : 'success' }));
+  }
+  preset(id) {
+    this.stopTimers();
+    var s = Object.assign(this.base(), { preset: id });
+    var filled = { p1: 'Ananya', p2: 'Kabir', date: '2027-02-14', loc: 'Udaipur', desc: '' };
+    var created = { created: true };
+    var sample = { status: 'done', progress: 100, url: '', name: 'lake-pichola-sunset.jpg', size: '3.2 MB', sample: true };
+    switch (id) {
+      case 'partial': Object.assign(s, { p1: 'Ananya', p2: '', date: '' }); break;
+      case 'missing': Object.assign(s, { errs: { p1: 'Enter the first partner’s name.', p2: 'Enter the second partner’s name.', date: 'Choose the main wedding date.' } }); break;
+      case 'badDate': Object.assign(s, filled, { date: '2025-11-02', errs: { date: 'Choose a date from today onwards.' } }); break;
+      case 'creating': Object.assign(s, filled, { busy: true }); break;
+      case 'createErr': Object.assign(s, filled, { a1: { kind: 'error', title: 'We couldn’t create your wedding', body: 'Something went wrong on our side. Your details are still here, so you can try again.', retry: true } }); break;
+      case 'network': Object.assign(s, filled, { a1: { kind: 'warning', title: 'We couldn’t connect', body: 'Check your internet connection, then try again. Nothing has been lost.', retry: true } }); break;
+      case 'conflict': Object.assign(s, filled, { a1: { kind: 'info', title: 'Your account already belongs to a wedding', body: 'Each account can be part of one wedding, so a new one wasn’t created.', dash: true } }); break;
+      case 'uploading': Object.assign(s, filled, created, { step: 2, maxStep: 2, cover: Object.assign({}, sample, { status: 'uploading', progress: 46 }) }); break;
+      case 'badImage': Object.assign(s, filled, created, { step: 2, maxStep: 2, coverError: { title: 'That photo is too large', body: 'Choose a photo under 10 MB. Yours is 18.4 MB.' } }); break;
+      case 'uploadErr': Object.assign(s, filled, created, { step: 2, maxStep: 2, cover: Object.assign({}, sample, { status: 'failed', progress: 60 }), coverError: { title: 'Upload didn’t finish', body: 'The connection dropped part-way. Your photo is still selected, so you can try again.', retry: true } }); break;
+      case 'badInvite': Object.assign(s, filled, created, { step: 3, maxStep: 3, cover: sample, partner: { email: 'kabir@example', status: 'idle', err: 'Enter a valid email address, like name@example.com.' } }); break;
+      case 'dupInvite': Object.assign(s, filled, created, { step: 3, maxStep: 3, cover: sample, partner: { email: 'kabir.existing@example.com', status: 'idle', err: '' }, pAlert: { kind: 'warning', title: 'An invitation is already pending for this email', body: 'They can accept the earlier invitation, or you can manage it later from Organisers.' } }); break;
+      case 'inviting': Object.assign(s, filled, created, { step: 3, maxStep: 3, cover: sample, partner: { email: 'kabir@example.com', status: 'sending', err: '' } }); break;
+      case 'bounce': Object.assign(s, filled, created, { step: 3, maxStep: 3, cover: sample, partner: { email: 'kabir.bounce@example.com', status: 'failed', err: '' }, pAlert: { kind: 'error', title: 'We couldn’t email the invitation', body: 'The invitation is saved, but the email didn’t go out. Check the address and try sending again.', retry: true } }); break;
+      case 'famPartial': Object.assign(s, filled, created, { step: 4, maxStep: 4, cover: sample, partner: { email: 'kabir@example.com', status: 'sent', err: '' },
+        fam: [{ id: 'a', email: 'meera.mausi@example.com', status: 'sent' }, { id: 'b', email: 'rohan.mehta@example.com', status: 'sent' }, { id: 'c', email: 'isha.bounce@example.com', status: 'failed' }],
+        fAlert: { kind: 'warning', title: '2 sent, 1 couldn’t be sent', body: 'Check the address marked “Couldn’t send”, then try again. Sent invitations won’t be sent twice.' } }); break;
+      case 'skipped': Object.assign(s, filled, created, { step: 'done', maxStep: 4, skipped: { 2: true, 3: true, 4: true } }); break;
+      case 'complete': Object.assign(s, filled, created, { step: 'done', maxStep: 4, cover: sample, partner: { email: 'kabir@example.com', status: 'sent', err: '' }, fam: [{ id: 'a', email: 'meera.mausi@example.com', status: 'sent' }, { id: 'b', email: 'rohan.mehta@example.com', status: 'sent' }] }); break;
+      case 'jManager': Object.assign(s, { mode: 'join', jState: 'valid', jRole: 'Manager' }); break;
+      case 'jAdmin': Object.assign(s, { mode: 'join', jState: 'valid', jRole: 'Admin' }); break;
+      case 'jLoading': Object.assign(s, { mode: 'join', jState: 'accepting', jRole: 'Manager' }); break;
+      case 'jError': Object.assign(s, { mode: 'join', jState: 'error', jRole: 'Manager' }); break;
+      default: if (JOIN[id]) Object.assign(s, { mode: 'join', jState: id });
+    }
+    this.setState(s);
+  }
+  alert(p, a) {
+    var o = {};
+    o[p + 'Show'] = !!a; o[p + 'Cls'] = a ? 'alert-' + a.kind : ''; o[p + 'Role'] = a && a.kind === 'error' ? 'alert' : 'status';
+    o[p + 'Title'] = a ? a.title : ''; o[p + 'Body'] = a ? a.body : ''; o[p + 'Retry'] = !!(a && a.retry); o[p + 'Dash'] = !!(a && a.dash);
+    return o;
+  }
+  renderVals() {
+    var st = this.state || {}, self = this;
+    var dev = this.props.devTools ?? true;
+    var wizard = st.mode === 'create' && st.step !== 'done';
+    var e = st.errs || {};
+    var title = st.titleEdited ? st.title : this.suggestion();
+    var dateOk = !!st.date && !e.date;
+    var days = dateOk ? daysTo(st.date) : null;
+    var c = st.cover, hasFile = c.status !== 'none';
+    var p = st.partner;
+    var fld = function (key) { return 'field' + (e[key] ? ' bad' : ''); };
+    var famSent = st.fam.filter(function (f) { return f.status === 'sent'; });
+    var queue = st.fam.filter(function (f) { return f.status === 'unsent' || f.status === 'failed'; }).length;
+    var hasFailed = st.fam.some(function (f) { return f.status === 'failed'; });
+    var J = JOIN[st.jState];
+    var step = st.step;
+    var steps = STEP_NAMES.map(function (name, i) {
+      var n = i + 1, cur = step === n, skipped = !!st.skipped[n] && !cur;
+      var done = !cur && !skipped && (n === 1 ? st.created : n < st.maxStep || step === 'done');
+      var locked = st.busy || !st.created || n > st.maxStep || cur;
+      var meta = n === 1 ? 'Required' : skipped ? 'Skipped' : 'Optional';
+      return { n: String(n), name: name, meta: meta, done: done, notDone: !done, current: cur ? 'step' : undefined,
+        cls: 'st' + (cur ? ' cur' : '') + (done ? ' done' : '') + (skipped ? ' skip' : ''), locked: locked,
+        aria: 'Step ' + n + ': ' + name + (done ? ' (completed)' : skipped ? ' (skipped)' : cur ? ' (current step)' : '') + (n > 1 ? ', optional' : ''),
+        go: () => self.go(n) };
+    });
+    var summary = [
+      { text: c.status === 'done' ? 'Cover photo added' : 'No cover photo yet, using the arch design', ok: c.status === 'done', skip: c.status !== 'done' },
+      { text: p.status === 'sent' ? 'Partner invited as admin · awaiting acceptance' : 'Partner not invited yet', ok: p.status === 'sent', skip: p.status !== 'sent' },
+      { text: famSent.length ? famSent.length + (famSent.length === 1 ? ' family member invited as manager' : ' family members invited as managers') : 'No family invited yet', ok: famSent.length > 0, skip: !famSent.length }
+    ];
+    var o = {
+      homeHref: LINKS.home, dashHref: LINKS.dash, dashNewHref: LINKS.dashNew, loginHref: LINKS.login,
+      topLabel: st.mode === 'join' ? 'Organiser invitation' : 'Set up your wedding',
+      signedIn: st.mode === 'join' ? 'rohan@example.com' : ME,
+      canFinishLater: wizard && st.created, showSignOut: !(wizard && st.created),
+      isWizard: wizard, isDone: st.mode === 'create' && step === 'done', isJoin: st.mode === 'join',
+      steps: steps, stepNow: wizard ? 'Step ' + step + ' of 4 · ' + STEP_NAMES[step - 1] + (step > 1 ? ' (optional)' : '') : '',
+      step1: step === 1, step2: step === 2, step3: step === 3, step4: step === 4,
+      busy: !!st.busy, busyStr: st.busy ? 'true' : 'false',
+      submit1Label: st.busy ? (st.created ? 'Saving…' : 'Creating your wedding…') : st.created ? 'Save and continue' : 'Create wedding',
+      p1: st.p1, p2: st.p2, loc: st.loc, desc: st.desc, date: st.date, tz: st.tz,
+      fP1: fld('p1'), fP2: fld('p2'), fDate: fld('date'),
+      p1Err: !!e.p1, p1ErrT: e.p1 || '', p1Inv: e.p1 ? 'true' : 'false', p1Desc: e.p1 ? 'p1-err' : undefined,
+      p2Err: !!e.p2, p2ErrT: e.p2 || '', p2Inv: e.p2 ? 'true' : 'false', p2Desc: e.p2 ? 'p2-err' : undefined,
+      dateErr: !!e.date, dateErrT: e.date || '', dateInv: e.date ? 'true' : 'false', dateDesc: e.date ? 'date-err' : 'date-help', dateOk: !e.date,
+      minDate: todayStr(), maxDate: plusYears(5),
+      titleVal: title, canResetTitle: st.titleEdited && !!this.suggestion() && st.title !== this.suggestion(),
+      titleHelp: st.titleEdited ? 'Your own title. Shown across your workspace.' : 'Suggested from the names. Change it if you like.',
+      descCount: (st.desc || '').length + ' / 280',
+      onP1: (ev) => this.setState({ p1: ev.target.value, errs: Object.assign({}, this.state.errs, { p1: null }), preset: null }),
+      onP2: (ev) => this.setState({ p2: ev.target.value, errs: Object.assign({}, this.state.errs, { p2: null }), preset: null }),
+      onTitle: (ev) => this.setState({ title: ev.target.value, titleEdited: true, preset: null }),
+      resetTitle: () => this.setState({ titleEdited: false, title: '' }),
+      onDate: (ev) => this.setState({ date: ev.target.value, errs: Object.assign({}, this.state.errs, { date: null }), preset: null }),
+      onTz: (ev) => this.setState({ tz: ev.target.value }), onLoc: (ev) => this.setState({ loc: ev.target.value }), onDesc: (ev) => this.setState({ desc: ev.target.value.slice(0, 280) }),
+      submit1: (ev) => this.submit1(ev),
+      // step 2
+      coverEmpty: !hasFile, coverHasFile: hasFile, coverReal: hasFile && !!c.url && !c.sample, coverSample: hasFile && (c.sample || !c.url),
+      coverUrl: c.url || '', coverName: c.name || 'cover-photo.jpg',
+      coverMeta: c.status === 'uploading' ? 'Uploading… ' + c.progress + '%' : c.status === 'done' ? c.size + ' · uploaded' : c.status === 'failed' ? c.size + ' · upload didn’t finish' : '',
+      uploading: c.status === 'uploading', coverDone: c.status === 'done', coverDoneMsg: c.status === 'done',
+      progNum: String(c.progress), progPct: c.progress + '%',
+      coverErr: !!st.coverError, coverErrTitle: st.coverError ? st.coverError.title : '', coverErrBody: st.coverError ? st.coverError.body : '', coverRetry: !!(st.coverError && st.coverError.retry),
+      coverDesc: st.coverError ? 'cover-err' : undefined,
+      dropCls: 'drop' + (st.dragOver ? ' over' : '') + (st.coverError && !hasFile ? ' bad' : ''),
+      onFile: (ev) => { var f = ev.target.files && ev.target.files[0]; this.pickFile(f); try { ev.target.value = ''; } catch (x) {} },
+      onDragOver: (ev) => { ev.preventDefault(); if (!this.state.dragOver) this.setState({ dragOver: true }); },
+      onDragLeave: () => this.setState({ dragOver: false }),
+      onDrop: (ev) => { ev.preventDefault(); this.setState({ dragOver: false }); var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]; this.pickFile(f); },
+      retryUpload: () => this.retryUpload(), removeCover: () => this.removeCover(),
+      next: () => this.next(), skip: () => this.skip(), back: () => this.back(), finish: () => this.finish(),
+      // step 3
+      partnerEmail: p.email, partnerIni: initials(p.email), partnerBusy: p.status === 'sending',
+      partnerSent: p.status === 'sent', partnerNotSent: p.status !== 'sent', partnerForm: p.status !== 'sent',
+      partnerBtn: p.status === 'sending' ? 'Sending…' : 'Send invitation',
+      fPartner: 'field' + (p.err ? ' bad' : ''), partnerErr: !!p.err, partnerErrT: p.err, partnerInv: p.err ? 'true' : 'false', partnerDesc: p.err ? 'partner-err' : undefined,
+      onPartner: (ev) => this.setState({ partner: Object.assign({}, this.state.partner, { email: ev.target.value, err: '', status: this.state.partner.status === 'failed' ? 'idle' : this.state.partner.status }), pAlert: null, preset: null }),
+      sendPartner: (ev) => this.sendPartner(ev), resendPartner: () => this.sendPartner(),
+      // step 4
+      famInput: st.famInput, fFam: 'field' + (st.famErr ? ' bad' : ''), famErr: !!st.famErr, famErrT: st.famErr, famInv: st.famErr ? 'true' : 'false', famDesc: st.famErr ? 'fam-err' : undefined,
+      famBusy: !!st.famBusy, hasFam: st.fam.length > 0, noFam: !st.fam.length,
+      fam: st.fam.map(function (f) { return { email: f.email, ini: initials(f.email), unsent: f.status === 'unsent', sending: f.status === 'sending', sent: f.status === 'sent', failed: f.status === 'failed', dup: f.status === 'duplicate', removeAria: 'Remove ' + f.email, remove: () => self.setState({ fam: self.state.fam.filter(function (x) { return x.id !== f.id; }), fAlert: null }) }; }),
+      onFam: (ev) => this.setState({ famInput: ev.target.value, famErr: '' }),
+      addFamily: (ev) => this.addFamily(ev), sendFamily: () => this.sendFamily(),
+      showSendAll: queue > 0 || st.famBusy, sendLabel: st.famBusy ? 'Sending…' : hasFailed ? 'Retry failed (' + queue + ')' : queue === 1 ? 'Send 1 invitation' : 'Send ' + queue + ' invitations',
+      sendHint: hasFailed ? 'Only unsent and failed invitations are sent.' : 'You can add more before sending.',
+      noneSent: !famSent.length,
+      famSentList: famSent.map(function (f) { return { email: f.email, ini: initials(f.email) }; }),
+      // preview
+      pvP1: (st.p1 || '').trim() || 'Partner one', pvP2: (st.p2 || '').trim() || 'Partner two',
+      pvNameCls: 'idc-n' + ((st.p1 || st.p2) ? '' : ' ph'),
+      pvLine: (title || 'Your wedding title') + (dateOk ? ' · ' + fmtDate(st.date) : ''),
+      pvDays: days === null ? '—' : days === 0 ? 'Today' : String(days), pvDaysUnit: days === null ? 'Add a date to start the countdown' : days === 0 ? 'is the day' : days === 1 ? 'day to go' : 'days to go',
+      pvCdCls: 'idc-cd' + (days === null ? ' ph' : ''), pvHasLoc: !!(st.loc || '').trim(),
+      pvReal: c.status === 'done' && !!c.url && !c.sample, pvSample: c.status === 'done' && (c.sample || !c.url), pvArch: c.status !== 'done',
+      pvOrgs: step === 3 || step === 4,
+      asideNote: step === 1 ? 'This is how your wedding will appear at the top of your dashboard.' : step === 2 ? 'The cover shows only inside your workspace, not on the guest website.' : 'Invitations stay pending until each person accepts.',
+      summary: summary,
+      // join
+      jValid: st.mode === 'join' && (st.jState === 'valid' || st.jState === 'accepting' || st.jState === 'error'),
+      jBusy: st.jState === 'accepting', jErr: st.jState === 'error', acceptLabel: st.jState === 'accepting' ? 'Accepting…' : 'Accept invitation',
+      jRole: st.jRole, jRoleA: st.jRole === 'Admin' ? 'an admin' : 'a manager',
+      jRoleText: st.jRole === 'Admin' ? 'Admins can manage everything, including wedding settings and organisers.' : 'Managers help with events, tasks, expenses, guests and more. Only admins change wedding settings.',
+      jSuccess: st.mode === 'join' && st.jState === 'success',
+      jOther: st.mode === 'join' && !!J, jTitle: J ? J.title : '', jBody: J ? J.body : '', jIcCls: J ? J.ic : 'state-ic',
+      jDashBtn: !!(J && J.dash), jSwitchBtn: !!(J && J.sw), jHomeBtn: !!(J && J.home),
+      accept: () => this.accept(), signOut: () => {},
+      // dev
+      devPanel: dev && !!st.devOpen, devChip: dev && !st.devOpen, toggleDev: () => this.setState({ devOpen: !this.state.devOpen }),
+      presetsA: PRESETS_A.map(function (x) { return { label: x[1], cls: st.preset === x[0] ? 'dev-btn on' : 'dev-btn', pressed: st.preset === x[0] ? 'true' : 'false', pick: () => self.preset(x[0]) }; }),
+      presetsB: PRESETS_B.map(function (x) { return { label: x[1], cls: st.preset === x[0] ? 'dev-btn on' : 'dev-btn', pressed: st.preset === x[0] ? 'true' : 'false', pick: () => self.preset(x[0]) }; }),
+      rCreate: st.rCreate, rUpload: st.rUpload, rPartner: st.rPartner, delay: st.delay,
+      onRCreate: (ev) => this.setState({ rCreate: ev.target.value }), onRUpload: (ev) => this.setState({ rUpload: ev.target.value }),
+      onRPartner: (ev) => this.setState({ rPartner: ev.target.value }), onDelay: (ev) => this.setState({ delay: ev.target.value }),
+      reset: () => this.preset('default')
+    };
+    return Object.assign(o, this.alert('a1', st.a1), this.alert('p', st.pAlert), this.alert('f', st.fAlert));
+  }
+}
+</script>
+</body>
+</html>

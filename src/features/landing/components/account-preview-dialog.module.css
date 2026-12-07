@@ -1,0 +1,23 @@
+.dialog {
+  width: min(24rem, calc(100% - 2rem));
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--neutral);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 20px 60px rgb(48 45 46 / 25%);
+}
+
+.dialog::backdrop {
+  background: rgb(48 45 46 / 27%);
+}
+
+.dialog h2 {
+  font: 600 2rem/1.1 var(--display);
+}
+
+.dialog p {
+  margin-block: 0.65rem 1.1rem;
+  color: var(--muted-foreground);
+}
