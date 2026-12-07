@@ -13,9 +13,22 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000).
 
-The build and smoke tests run without credentials. When working on database-backed features, copy [.env.example](.env.example) to `.env.local` and set `MONGODB_URI` and `MONGODB_DB` for your Atlas Free development database. The connection opens on first use with a minimum pool size of 0 and a maximum of 5. Set `MONGODB_MAX_POOL_SIZE` to a positive integer to adjust the maximum. Integration variables are reserved for later features.
+The build and smoke tests run without credentials. When working on database-backed features, copy [.env.example](.env.example) to `.env.local` and set `MONGODB_URI` and `MONGODB_DB` for your Atlas Free development database. The connection opens on first use with a minimum pool size of 0 and a maximum of 5. Set `MONGODB_MAX_POOL_SIZE` to a positive integer to adjust the maximum. The auth API also needs:
+
+- `JWT_SECRET`: at least 32 random characters. Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`.
+- `APP_BASE_URL`: the app's own URL, such as `http://127.0.0.1:3000`. Auth requests must come from this origin, and emailed links point to it.
+- `RESEND_API_KEY`: from your Resend account. Without `EMAIL_FROM`, mail goes from Resend's test sender, which only delivers to the Resend account owner's address.
+
+Other integration variables are reserved for later features.
 
 ## Checks
+
+To check your Atlas connection, start the development server with
+`npm run dev -- --hostname 127.0.0.1` and open
+[the database health endpoint](http://127.0.0.1:3000/api/health/database).
+It uses `MONGODB_URI` and `MONGODB_DB` from the app's server configuration and
+sends a MongoDB ping. It returns HTTP 200 on success or HTTP 503 if the ping
+cannot complete. The endpoint is available in development.
 
 ```sh
 npm run lint
@@ -27,7 +40,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-`npm run format` applies Prettier. Vitest tests the database helper with a mocked client. Playwright starts the production build on port 3100 and tests the browser scaffold. GitHub Actions runs all checks on pull requests and pushes to `main`.
+`npm run format` applies Prettier. `npm test` runs two Vitest projects: `unit` (`tests/unit`) and `integration` (`tests/integration`). The integration project calls the auth route handlers against an in-memory MongoDB replica set from `mongodb-memory-server`, so it needs no credentials. Its first run downloads a MongoDB binary. Email sending is replaced by an in-test outbox. Run one project with `npx vitest run --project unit`. Playwright starts the production build on port 3100 and tests the browser scaffold. GitHub Actions runs all checks on pull requests and pushes to `main`.
 
 ## Project layout
 

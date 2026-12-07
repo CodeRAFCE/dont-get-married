@@ -86,7 +86,7 @@ The diagram highlights principal references, not every optional link. Each task 
 
 ## 3. MongoDB collections
 
-This section is the main reference. Each collection has a defined purpose, fields, indexes, business rules and an example document. In MongoDB, a **collection** contains **documents**. Mongoose models map to these exact collection names. There are 22 proposed collections; website, budget, reminder and gallery settings are embedded in `weddings`, and livestream metadata is embedded in `events`.
+This section is the main reference. Each collection has a defined purpose, fields, indexes, business rules and an example document. In MongoDB, a **collection** contains **documents**. Mongoose models map to these exact collection names. There are 23 proposed collections; website, budget, reminder and gallery settings are embedded in `weddings`, and livestream metadata is embedded in `events`.
 
 ### Collection index
 
@@ -114,6 +114,7 @@ This section is the main reference. Each collection has a defined purpose, field
 | 20 | [`albums`](#collection-albums) | Event and custom albums |
 | 21 | [`photos`](#collection-photos) | Gallery photographs |
 | 22 | [`albumUploadLinks`](#collection-albumuploadlinks) | QR album view/upload permissions |
+| 23 | [`rateLimits`](#collection-ratelimits) | Shared request counters for sensitive routes |
 
 ### How to read the examples
 
@@ -176,7 +177,7 @@ A small JWT revocation registry, not a separate session service. JWT contains mi
 
 **Indexes:** unique `{jtiHash:1}`; `{userId:1}`; TTL `{expiresAt:1}` with `expireAfterSeconds:0`.
 
-Sign JWTs with a server-managed key; validate claims, login record, expiry and current `authVersion`. Keep JWT in secure HTTP-only cookies. Logout revokes the login entry; password reset or account disabling invalidates existing tokens via version change. Exact token lifetime/renewal and hash algorithm remain open (Argon2id is recommended by the architecture).
+Sign JWTs with a server-managed key; validate claims, login record, expiry and current `authVersion`. Keep JWT in secure HTTP-only cookies. Logout revokes the login entry; password reset or account disabling invalidates existing tokens via version change. **Implemented (V0.1):** HS256 JWTs; 30-day lifetime that slides, renewed once the token is a day old by extending `expiresAt` and reissuing the token with the same `jti`; a revoked login is never renewed. Passwords use Argon2id (19 MiB memory, 2 iterations, 1 lane).
 
 OAuth state/nonce/PKCE can use short-lived protected server-side state or an encrypted cookie; do not retain Google access/refresh tokens for contact access. Add persistent state only if chosen implementation requires it.
 
@@ -212,7 +213,7 @@ Supports email verification and password recovery.
 
 **Indexes:** unique `{tokenHash:1}`; `{userId:1,purpose:1}`; TTL `{expiresAt:1}` with `expireAfterSeconds:0`.
 
-Generate random high-entropy email tokens; only hashes persist. Consume an unexpired token once using an atomic conditional update, in the same transaction as the verification or password update. Never log or return raw secrets except the intended email link. TTL only cleans up later: expiry must be checked at use.
+Generate random high-entropy email tokens; only hashes persist. Consume an unexpired token once using an atomic conditional update, in the same transaction as the verification or password update. Never log or return raw secrets except the intended email link. TTL only cleans up later: expiry must be checked at use. **Implemented (V0.1):** verification links last 24 hours and reset links 1 hour. Issuing a new link sets `consumedAt` on older unused links of the same purpose. A reset link is consumed on submit, never on open.
 
 **Example MongoDB document**
 
@@ -1020,6 +1021,35 @@ The global gallery switches are stored in `weddings.gallerySettings`.
 }
 ```
 
+### 3.23 Collection: `rateLimits`
+
+<a id="collection-ratelimits"></a>
+
+**Purpose:** Shared request counters for sensitive routes.
+
+Fixed-window counters, so limits hold across server processes without Redis (architecture §11). Added with the V0.1 auth backend.
+
+| Field | Type | Req. | Rule / default |
+|---|---|:---:|---|
+| `key` | String | R | `<bucket>:<sha256 of identifier>:<window start ms>`; never a raw email or IP |
+| `count` | Integer | R | Requests in the window; incremented atomically with an upsert |
+| `expiresAt` | Date | R | End of the window |
+
+**Indexes:** unique `{key:1}`; TTL `{expiresAt:1}` with `expireAfterSeconds:0`.
+
+Increment with a single `findOneAndUpdate` (`$inc`, upsert) so concurrent requests cannot slip past a limit. TTL removal is cleanup only.
+
+**Example MongoDB document**
+
+```json
+{
+  "_id": { "$oid": "000000000000000000000101" },
+  "key": "login:email-ip:<example SHA-256 digest>:1796656500000",
+  "count": 3,
+  "expiresAt": { "$date": "2026-12-07T15:30:00Z" }
+}
+```
+
 ## 4. Query and authorization rules
 
 Every database operation belongs to a specific actor and resource context. An ObjectId is an identifier, never proof of access.
@@ -1161,7 +1191,7 @@ This design deliberately does not finalize pending product decisions merely beca
 |---|---|---|
 | D-01: eligible wedding creators | Creator eligibility check; unique membership is already agreed | Account and wedding setup |
 | D-07a/b: remaining wedding lifecycle | Admin-only logical removal, no dual approval; determine restoration, purge and membership release | Before wedding removal shipping |
-| D-12: JWT lifetime/renewal, organizer invitation expiry, Google linking, reset/verification | Auth records and revocation support; exact expiry, linking and hash algorithm (Argon2id recommended) | Account and wedding setup |
+| D-12: organizer invitation expiry, Google linking | Auth records and revocation support. Settled in V0.1: 30-day sliding JWT, 24-hour verification and 1-hour reset links, Argon2id | Account and wedding setup |
 | D-15: timezone/overnight events and updates | UTC instants + IANA zone; India default proposed | Event and invitation design |
 | D-02: guest/expense export | No new collections needed; standard guest CSV import confirmed, export not approved | CSV import/export design |
 | D-06: Google Places storage terms and limits | Persist permitted Place ID and independent fields; provider selected | Vendor discovery |

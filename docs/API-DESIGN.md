@@ -138,16 +138,17 @@ Collections: `users`, `authLogins`, `authTokens`. JWT in a secure cookie; `authL
 
 | Method and path (under `/api`) | Access | Input | Result |
 |---|---|---|---|
-| `POST /auth/register` | P | `fullName`, `email`, `password` | 202 generic acknowledgement; verification email; no wedding membership |
-| `POST /auth/verify-email` | P | `token` | 200 verification result; single-use |
-| `POST /auth/resend-verification` | P | `email` | 202 generic acknowledgement, rate-limited |
-| `POST /auth/login` | P | `email`, `password` | 200 account context + secure session cookie |
+| `POST /auth/register` | P | `fullName`, `email`, `password` | 201 safe user + `verificationEmail` (`sent`/`failed`); 409 `ACCOUNT_CONFLICT` for an existing email; no cookie, no wedding membership |
+| `POST /auth/verify-email` | P | `token` | 200 `{status:"verified", nextPath:"/login"}`; single-use; 404 `TOKEN_INVALID`, 410 `TOKEN_EXPIRED`; does not sign in |
+| `POST /auth/resend-verification` | P | `email` | 202 generic acknowledgement, rate-limited; 503 `EMAIL_UNAVAILABLE` if a send to an unverified account fails |
+| `POST /auth/login` | P | `email`, `password` | 200 account context + secure session cookie; 401 `INVALID_CREDENTIALS`; 403 `EMAIL_NOT_VERIFIED` (no cookie) |
 | `GET /auth/google/start` | P | Optional safe return intent | 302/303 to Google, signed state/PKCE |
 | `GET /auth/google/callback` | P | Provider `code`, `state` or error | Validate identity, set cookie and redirect to local destination |
-| `GET /auth/me` | U | — | 200 safe user + membership/next action |
+| `GET /auth/me` | U | — | 200 safe user + membership/next action; renews a login older than one day |
 | `POST /auth/logout` | U | — | 204 revoke current login and clear cookie; repeat safely |
 | `POST /auth/forgot-password` | P | `email` | 202 generic acknowledgement |
-| `POST /auth/reset-password` | P | `token`, `password` | 204 consume token, update password, invalidate old logins |
+| `POST /auth/reset-password/check` | P | `token` | 200 `{status:"valid", email}` without consuming; 404 / 410 |
+| `POST /auth/reset-password` | P | `token`, `password` | 200 `{status:"passwordUpdated", nextPath:"/login"}`; consume token, update password, invalidate all logins; 404 / 410 / 422 |
 
 Login request:
 
@@ -171,6 +172,18 @@ Login / `/auth/me` response:
 ```
 
 If no membership, `membership:null`, `nextPath` is safe organizer-invitation acceptance or `/onboarding` when eligible. Unverified users must verify before wedding management. Never accept arbitrary external redirect URLs. Registration or a Google account alone does not grant access to a wedding. Password-reset and verification pages present a user action rather than consuming the token on an email scanner's GET. Store only hashes of email action secrets. Revoked/expired tokens fail even if TTL cleanup has not occurred. Verify JWT claims, `authVersion`, login validity and current membership for protected requests. Google linking of existing password accounts, token lifetimes and renewal are still D-12 decisions; do not auto-link on matching email alone. No refresh API until renewal is settled. Do not expose raw JWT, password hash, token hash or OAuth provider credentials.
+
+### 2.1 Implemented behavior (V0.1, December 2026)
+
+These choices were confirmed while building the auth backend. They follow the auth mockups where they differed from the earlier proposal above.
+
+- **Duplicate sign-up:** 409 `ACCOUNT_CONFLICT` with neutral wording ("We couldn't create an account with these details"), matching the PRD's AC-10-02. This reveals that an email is registered, so the route is rate-limited. Forgot-password stays neutral.
+- **Sessions:** HS256 JWT in the `mmm_session` cookie (HttpOnly, `SameSite=Lax`, `Secure` over HTTPS). Claims are `sub`, `jti`, `ver`, `iss`, `aud`, `iat` and `exp`. Lifetime is 30 days and slides: `/auth/me` and other authenticated route handlers reissue the token once it is a day old. A session is valid only while its `authLogins` record is unrevoked and unexpired and `ver` matches the user's `authVersion`.
+- **Email links:** 24 hours for verification, 1 hour for reset. Each is single-use, consumed atomically in the same transaction as its effect. Issuing a new link retires older unused links of the same purpose. The reset link is consumed on submit, never on open; `reset-password/check` lets the page validate it first. A successful reset also marks the email verified.
+- **Unverified sign-in:** 403 `EMAIL_NOT_VERIFIED` with no cookie; the screen offers a resend.
+- **CSRF:** every auth POST requires an `Origin` header matching `APP_BASE_URL`, and every POST with a body requires `Content-Type: application/json`. Dedicated CSRF tokens are deferred.
+- **Rate limits** (MongoDB fixed window, `rateLimits` collection): login 10 failures per 15 minutes per email and address, plus 50 attempts per 15 minutes per address; register 10 per hour per address; verification and reset emails 3 per 15 minutes per email and 20 per hour per address; token routes 20 per 15 minutes per address. A 429 carries `Retry-After`.
+- **Other error codes:** 400 `INVALID_JSON`, 413 `PAYLOAD_TOO_LARGE`, 415 `UNSUPPORTED_MEDIA_TYPE`, 403 `ORIGIN_REJECTED`, 401 `UNAUTHENTICATED`, 500 `SERVER_ERROR`.
 
 ## 3. Wedding and organizer management
 
