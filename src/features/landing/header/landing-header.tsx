@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ConnectedMark } from "@/components/brand/connected-mark";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import type { AccountState } from "../account-state";
 import { AccountAction } from "../components/account-action";
 import {
   BACK_TO_TOP_LABEL,
@@ -16,7 +17,7 @@ import shared from "../landing.module.css";
 import { MobileMenu } from "./mobile-menu";
 import styles from "./landing-header.module.css";
 
-export function LandingHeader() {
+export function LandingHeader({ account }: { account: AccountState }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const nav = useRef<HTMLElement>(null);
@@ -81,15 +82,25 @@ export function LandingHeader() {
         </ul>
 
         <div className={styles.headerActions}>
-          <AccountAction
-            intent="login"
-            variant="ghost"
-            className={styles.desktopLogin}
-          />
-          <AccountAction
-            intent="signup"
-            className={cn(shared.lift, styles.headerStart)}
-          />
+          {account === "signed-in" ? (
+            <AccountAction
+              intent="workspace"
+              variant="default"
+              className={cn(shared.lift, styles.headerStart)}
+            />
+          ) : (
+            <>
+              <AccountAction
+                intent="login"
+                variant="ghost"
+                className={styles.desktopLogin}
+              />
+              <AccountAction
+                intent="signup"
+                className={cn(shared.lift, styles.headerStart)}
+              />
+            </>
+          )}
           <Button
             ref={toggle}
             variant="outline"
@@ -108,7 +119,7 @@ export function LandingHeader() {
           </Button>
         </div>
 
-        <MobileMenu open={open} onNavigate={close} />
+        <MobileMenu account={account} open={open} onNavigate={close} />
       </nav>
     </header>
   );

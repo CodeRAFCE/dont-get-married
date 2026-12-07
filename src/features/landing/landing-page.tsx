@@ -1,4 +1,4 @@
-import { AccountPreviewDialog } from "./components/account-preview-dialog";
+import type { AccountState } from "./account-state";
 import { MAIN_CONTENT_ID, PAGE_TOP_ID } from "./constants";
 import { LandingFooter } from "./footer/landing-footer";
 import { LandingHeader } from "./header/landing-header";
@@ -12,14 +12,14 @@ import { SmoothScroll } from "./smooth-scroll";
 import styles from "./landing.module.css";
 
 /** Public marketing page. Composes the sections in reading order. */
-export function LandingPage() {
+export function LandingPage({ account }: { account: AccountState }) {
   return (
     <div id={PAGE_TOP_ID} className={styles.page}>
       <SmoothScroll />
       <a className={styles.skip} href={`#${MAIN_CONTENT_ID}`}>
         Skip to content
       </a>
-      <LandingHeader />
+      <LandingHeader account={account} />
 
       <main id={MAIN_CONTENT_ID} tabIndex={-1}>
         <HeroSection />
@@ -31,7 +31,6 @@ export function LandingPage() {
       </main>
 
       <LandingFooter />
-      <AccountPreviewDialog />
     </div>
   );
 }
