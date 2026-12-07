@@ -1,0 +1,30 @@
+.steps {
+  display: grid;
+  gap: 0.875rem;
+  margin-block: 1.75rem;
+  counter-reset: step;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  counter-increment: step;
+}
+
+.step::before {
+  display: grid;
+  width: 1.625rem;
+  height: 1.625rem;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--section-blush);
+  color: var(--primary);
+  content: counter(step);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}

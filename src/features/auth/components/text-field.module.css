@@ -1,0 +1,53 @@
+.labelRow {
+  display: flex;
+  min-height: 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.control {
+  position: relative;
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  left: 0.9375rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.icon[data-invalid] {
+  color: var(--error);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  color: var(--error);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.errorIcon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  margin-top: 1px;
+}
+
+/* Narrow phones: let "Forgot password?" wrap under the label. Matches 360px in auth-shell.module.css. */
+@media (max-width: 360px) {
+  .labelRow {
+    flex-wrap: wrap;
+    row-gap: 0.125rem;
+  }
+}
