@@ -1,0 +1,46 @@
+/* Feature tokens and primitives shared by the dashboard sections. */
+.dashboard {
+  --display: var(--font-display, "Cormorant Garamond Variable", Georgia, serif);
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* White rounded box used by the header, the setup card and the panels. */
+.card {
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.sectionTitle {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: rise 0.4s ease both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Container width of the workspace content area (see workspace-shell). */
+@container (max-width: 560px) {
+  .dashboard {
+    gap: 0.75rem;
+  }
+}

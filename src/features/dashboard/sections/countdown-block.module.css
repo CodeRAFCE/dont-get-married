@@ -1,0 +1,59 @@
+.countdown {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--hairline-faint);
+  text-align: right;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.number {
+  color: var(--primary);
+  font-size: 2.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.unit {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.words {
+  color: var(--primary);
+  font-family: var(--display);
+  font-size: 1.875rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.subline {
+  color: var(--muted-foreground);
+  font-size: 0.78125rem;
+}
+
+/* Narrow content: stacks under the names, divided from above. */
+@container (max-width: 560px) {
+  .countdown {
+    align-items: flex-start;
+    padding: 0.875rem 0 0;
+    border-top: 1px solid var(--hairline-faint);
+    border-left: 0;
+    text-align: left;
+  }
+
+  .number {
+    font-size: 2.125rem;
+  }
+}

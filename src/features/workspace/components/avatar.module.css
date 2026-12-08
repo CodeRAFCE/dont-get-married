@@ -1,0 +1,26 @@
+.avatar {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.71875rem;
+  font-weight: 700;
+}
+
+.avatar[data-size="md"] {
+  width: 2.375rem;
+  height: 2.375rem;
+  font-size: 0.78125rem;
+}
+
+.avatar[data-role="admin"] {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+.avatar[data-role="manager"] {
+  background: var(--foreground);
+  color: var(--surface);
+}

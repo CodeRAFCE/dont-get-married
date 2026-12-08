@@ -1,0 +1,8 @@
+/* Shared by the top bar's dropdown panels. */
+
+/* Phones: a full-width panel under the top bar. */
+@media (max-width: 640px) {
+  .panel {
+    width: calc(100vw - 1.5rem);
+  }
+}

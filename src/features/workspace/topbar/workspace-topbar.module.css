@@ -1,0 +1,56 @@
+.topbar {
+  position: sticky;
+  z-index: 25;
+  top: 0;
+  display: flex;
+  height: 4rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.75rem;
+  border-bottom: 1px solid var(--hairline);
+  backdrop-filter: blur(6px);
+  background: rgb(252 250 248 / 94%);
+}
+
+.menuToggle {
+  display: none;
+}
+
+.title {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Drawer below 1024px. Matches DRAWER_MEDIA in constants.ts. */
+@media (max-width: 1023px) {
+  .topbar {
+    padding: 0 1.25rem;
+  }
+
+  .menuToggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+  }
+
+  .title {
+    font-size: 1.0625rem;
+  }
+}

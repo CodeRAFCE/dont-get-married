@@ -1,0 +1,15 @@
+.trigger {
+  padding: 0 1rem;
+}
+
+/* Phones: icon only. */
+@media (max-width: 640px) {
+  .trigger {
+    width: 2.5rem;
+    padding: 0;
+  }
+
+  .label {
+    display: none;
+  }
+}
