@@ -1,10 +1,19 @@
-import { RESET_LINK_LIFETIME_MINUTES, type LoginNotice } from "./constants";
+import {
+  RESET_LINK_LIFETIME_MINUTES,
+  VERIFY_LINK_LIFETIME_HOURS,
+  type LoginNotice,
+} from "./constants";
 import type { AuthError } from "./client/auth-client";
 
 export type AuthScreen =
-  "login" | "register" | "forgotPassword" | "resetPassword";
+  "login" | "register" | "forgotPassword" | "resetPassword" | "verifyEmail";
 export type GoogleIntent = "login" | "register";
-export type GoogleResult = "cancelled" | "failed";
+export type GoogleResult = "cancelled" | "failed" | "account-exists";
+const GOOGLE_RESULTS: GoogleResult[] = [
+  "cancelled",
+  "failed",
+  "account-exists",
+];
 
 export type BrandStatement = {
   lead: string;
@@ -33,6 +42,11 @@ export const BRAND_STATEMENTS: Record<AuthScreen, BrandStatement> = {
     emphasis: "safely kept.",
     note: "Choose a new password to keep your wedding workspace private to your family.",
   },
+  verifyEmail: {
+    lead: "One last step,",
+    emphasis: "and you're in.",
+    note: "Confirming your email keeps your family's wedding workspace private.",
+  },
 };
 
 export const BRAND_TAGLINE = "Plan · Invite · Celebrate · Remember";
@@ -42,7 +56,8 @@ export const GUEST_NOTE =
   "Here for a wedding invitation? Just open your personal invitation link. Guests don't need an account.";
 
 export type AlertKind = "error" | "warning" | "info" | "success";
-export type AlertAction = "retry" | "resend" | "accountLinks";
+export type AlertAction =
+  "retry" | "resend" | "accountLinks" | "forgotPassword";
 
 export type AlertContent = {
   kind: AlertKind;
@@ -56,13 +71,11 @@ export type AlertContent = {
 /** One numbered instruction; `strong` names the button in the email. */
 export type EmailStep = { before: string; strong?: string; after?: string };
 
-export const VERIFY_EMAIL_STEPS: EmailStep[] = [
+/** Steps on the `/verify-email` waiting screen. */
+export const VERIFY_PAGE_STEPS: EmailStep[] = [
   { before: "Open the email from Make My Marriage." },
-  { before: "Select ", strong: "Verify email", after: " to confirm it's you." },
-  {
-    before:
-      "Then set up your wedding, or accept an invitation to help plan one.",
-  },
+  { before: "Select ", strong: "Verify email", after: "." },
+  { before: "Carry on in the page that opens." },
 ];
 
 export const RESET_EMAIL_STEPS: EmailStep[] = [
@@ -116,20 +129,13 @@ export const LOGIN_NOTICE_ALERTS: Record<LoginNotice, AlertContent> = {
   },
 };
 
-export function loginAlert(error: AuthError, email: string): AlertContent {
+export function loginAlert(error: AuthError): AlertContent {
   switch (error.code) {
     case "INVALID_CREDENTIALS":
       return {
         kind: "error",
         title: "That email and password don't match",
         body: "Check them and try again, or reset your password.",
-      };
-    case "EMAIL_NOT_VERIFIED":
-      return {
-        kind: "warning",
-        title: "Please verify your email first",
-        body: `We sent a verification link to ${email}. Open it to finish setting up your account.`,
-        action: "resend",
       };
     case "RATE_LIMITED":
       return rateLimitAlert(
@@ -146,14 +152,6 @@ export function loginAlert(error: AuthError, email: string): AlertContent {
         "Your details are still here, so you can try again.",
       );
   }
-}
-
-export function verificationResentAlert(email: string): AlertContent {
-  return {
-    kind: "success",
-    title: "Verification email sent",
-    body: `Check ${email}, including your spam or promotions folder.`,
-  };
 }
 
 export function registerAlert(error: AuthError): AlertContent {
@@ -180,28 +178,6 @@ export function registerAlert(error: AuthError): AlertContent {
         "Your details are still here, so you can try again.",
       );
   }
-}
-
-export function verificationResendAlert(
-  result: { ok: true } | { ok: false; error: AuthError },
-): AlertContent {
-  if (result.ok) {
-    return {
-      kind: "success",
-      title: "Verification email sent again",
-      body: "It can take a minute or two to arrive.",
-    };
-  }
-  if (result.error.code === "RATE_LIMITED") {
-    return rateLimitAlert(
-      "Wait a few minutes before asking for another email.",
-    );
-  }
-  return {
-    kind: "error",
-    title: "We couldn't send the verification email",
-    body: "Your account is ready, but the email didn't go out. Please send it again.",
-  };
 }
 
 export function forgotPasswordAlert(error: AuthError): AlertContent {
@@ -273,6 +249,14 @@ export function googleAlert(
     intent === "login"
       ? "log in with your email and password"
       : "create an account with your email";
+  if (result === "account-exists") {
+    return {
+      kind: "warning",
+      title: "This email is linked to another Google account",
+      body: "Log in with your email and password, or reset your password if you've forgotten it.",
+      action: "forgotPassword",
+    };
+  }
   if (result === "cancelled") {
     return {
       kind: "info",
@@ -291,5 +275,56 @@ export function googleAlert(
 }
 
 export function parseGoogleResult(value: unknown): GoogleResult | undefined {
-  return value === "cancelled" || value === "failed" ? value : undefined;
+  return GOOGLE_RESULTS.find((result) => result === value);
+}
+
+export const VERIFY_LINK_LIFETIME_NOTE = `Verification links work for ${VERIFY_LINK_LIFETIME_HOURS} hours.`;
+
+/** Outcome of asking for another verification link on `/verify-email`. */
+export function verifyLinkSendAlert(
+  result: { ok: true } | { ok: false; error: AuthError },
+): AlertContent {
+  if (result.ok) {
+    return {
+      kind: "success",
+      title: "A new link is on its way",
+      body: "Only the newest link works, so open the latest email.",
+    };
+  }
+  if (result.error.code === "RATE_LIMITED") {
+    return rateLimitAlert("Wait a few minutes before asking for another link.");
+  }
+  if (result.error.code === "NETWORK_ERROR") {
+    return networkAlert("Check your internet connection, then try again.");
+  }
+  return {
+    kind: "error",
+    title: "We couldn't send the email",
+    body: "Your account is safe. Please try sending it again in a moment.",
+  };
+}
+
+/** Result of "I've verified my email" when the check doesn't find it yet. */
+export function verificationStatusAlert(error?: AuthError): AlertContent {
+  if (!error) {
+    return {
+      kind: "warning",
+      title: "We haven't seen your confirmation yet",
+      body: "Open the link in the email we sent, then try again.",
+    };
+  }
+  if (error.code === "NETWORK_ERROR") {
+    return networkAlert("Check your internet connection, then try again.");
+  }
+  return serverAlert(
+    error,
+    "check your email status",
+    "If you've opened the link, you can still log in.",
+  );
+}
+
+export function verifyLinkCheckBody(error: AuthError) {
+  return error.code === "NETWORK_ERROR"
+    ? "We couldn't connect. Check your internet connection. Your link still works, so try again."
+    : "Something went wrong on our side. Your link still works, so try again in a moment.";
 }

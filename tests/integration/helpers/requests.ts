@@ -45,3 +45,10 @@ export function sessionCookieFrom(response: Response) {
 export async function body(response: Response) {
   return response.status === 204 ? null : response.json();
 }
+
+/** `mmm_verify_pending=<value>` from a response, for the next request. */
+export function pendingCookieFrom(response: Response) {
+  const header = response.headers.get("set-cookie") ?? "";
+  const match = header.match(/mmm_verify_pending=([^;]+)/);
+  return match ? `mmm_verify_pending=${match[1]}` : undefined;
+}

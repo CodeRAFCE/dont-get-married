@@ -16,6 +16,14 @@ export function maskEmail(email: string) {
   return shown + domain;
 }
 
+/** "Resend link", or "Resend link in 0:42" while a cooldown runs. */
+export function resendLabel(remaining: number) {
+  if (remaining === 0) return "Resend link";
+  const minutes = Math.floor(remaining / 60);
+  const seconds = String(remaining % 60).padStart(2, "0");
+  return `Resend link in ${minutes}:${seconds}`;
+}
+
 /**
  * Accepts only same-site paths from the server, so a response can never send
  * the browser to another origin.

@@ -17,20 +17,13 @@ import {
   resetLinkResendAlert,
   type AlertContent,
 } from "../copy";
-import { maskEmail } from "../format";
+import { maskEmail, resendLabel } from "../format";
 import { useCooldown } from "../hooks/use-cooldown";
 
 type ResetLinkSentProps = {
   email: string;
   onUseDifferentEmail: () => void;
 };
-
-function resendLabel(remaining: number) {
-  if (remaining === 0) return "Resend link";
-  const minutes = Math.floor(remaining / 60);
-  const seconds = String(remaining % 60).padStart(2, "0");
-  return `Resend link in ${minutes}:${seconds}`;
-}
 
 /** Neutral confirmation: it never says whether the account exists. */
 export function ResetLinkSent({
@@ -70,9 +63,9 @@ export function ResetLinkSent({
         onUseDifferentEmail={onUseDifferentEmail}
       />
       <GuestNote>
-        Can&apos;t find it? Check your spam or promotions folder. If you signed
-        up with Google, there&apos;s no password to reset: use{" "}
-        <b>Continue with Google</b> on the log-in page.
+        Can&apos;t find it? Check your spam or promotions folder. Signed up with
+        Google? You can keep using <b>Continue with Google</b>, or use this link
+        to add a password too.
       </GuestNote>
     </StatusPanel>
   );

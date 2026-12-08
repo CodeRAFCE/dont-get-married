@@ -9,6 +9,8 @@ import {
  * Request bodies for the auth API. Form rules come from `validation.ts` so the
  * screens and the server accept the same input.
  */
+import { forgotPasswordSchema as forgotPasswordSchemaBase } from "./validation";
+
 export {
   forgotPasswordSchema,
   loginSchema,
@@ -22,6 +24,16 @@ const tokenField = z
   .regex(/^[A-Za-z0-9_-]{20,128}$/, { error: "The link is not valid." });
 
 export const tokenSchema = z.object({ token: tokenField });
+
+/**
+ * Resend a verification link to a typed email, to the account behind an old
+ * link, or (empty body) to the account this browser is waiting on.
+ */
+export const resendVerificationSchema = z.union([
+  forgotPasswordSchemaBase,
+  tokenSchema,
+  z.object({}).strict(),
+]);
 
 export const resetPasswordRequestSchema = z.object({
   token: tokenField,

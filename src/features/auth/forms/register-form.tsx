@@ -28,7 +28,6 @@ import {
 import { useFormFields } from "../hooks/use-form-fields";
 import { registerSchema, validateForm } from "../validation";
 import { AccountCreated } from "./account-created";
-import { VerifyEmailSent } from "./verify-email-sent";
 
 const FIELDS = {
   fullName: FIELD_IDS.fullName,
@@ -42,18 +41,11 @@ export function RegisterForm({
 }: {
   googleResult?: GoogleResult;
 }) {
-  const {
-    values,
-    setValues,
-    setValue,
-    errors,
-    reportErrors,
-    reportServerErrors,
-  } = useFormFields({ fullName: "", email: "", password: "" }, FIELDS);
+  const { values, setValue, errors, reportErrors, reportServerErrors } =
+    useFormFields({ fullName: "", email: "", password: "" }, FIELDS);
   const [pending, setPending] = useState(false);
   const [showUnmet, setShowUnmet] = useState(false);
   const [alert, setAlert] = useState<AlertContent | null>(null);
-  const [sentTo, setSentTo] = useState<string | null>(null);
   const [createdEmail, setCreatedEmail] = useState<string | null>(null);
 
   async function submit() {
@@ -72,7 +64,10 @@ export function RegisterForm({
     if (result.ok) {
       if (result.data.verificationEmail === "skipped") {
         setCreatedEmail(parsed.data.email);
-      } else setSentTo(parsed.data.email);
+      } else {
+        // The server remembered the new account; the verify screen waits for it.
+        window.location.assign(ROUTES.verifyEmail);
+      }
       return;
     }
     const { error } = result;
@@ -87,19 +82,7 @@ export function RegisterForm({
     void submit();
   }
 
-  function useDifferentEmail() {
-    setValues((current) => ({ ...current, email: "" }));
-    setSentTo(null);
-    requestAnimationFrame(() => document.getElementById(FIELDS.email)?.focus());
-  }
-
   if (createdEmail) return <AccountCreated email={createdEmail} />;
-
-  if (sentTo) {
-    return (
-      <VerifyEmailSent email={sentTo} onUseDifferentEmail={useDifferentEmail} />
-    );
-  }
 
   return (
     <div className={shared.rise}>

@@ -137,8 +137,11 @@ describe("auth client", () => {
   });
 
   it("builds the Google start URL for each intent", () => {
-    expect(googleStartUrl("register")).toBe(
-      "/api/auth/google/start?intent=register",
+    expect(googleStartUrl("register", "popup")).toBe(
+      "/api/auth/google/start?intent=register&mode=popup",
+    );
+    expect(googleStartUrl("login", "redirect", "/onboarding")).toBe(
+      "/api/auth/google/start?intent=login&mode=redirect&next=%2Fonboarding",
     );
   });
 });

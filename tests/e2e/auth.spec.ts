@@ -98,26 +98,24 @@ test.describe("login", () => {
     await expect(password).toHaveValue("");
   });
 
-  test("offers to resend verification for an unverified email", async ({
-    page,
-  }) => {
+  test("sends an unverified account to the verify screen", async ({ page }) => {
     await reply(page, "login", 403, { error: { code: "EMAIL_NOT_VERIFIED" } });
-    await reply(page, "resend-verification", 202);
+    await reply(page, "verification-status", 200, {
+      data: { verified: false, maskedEmail: "p•••a@example.com" },
+    });
     await page.goto("/login");
     await page.getByLabel("Email address").fill("priya@example.com");
     await page.getByLabel("Password", { exact: true }).fill("secret123");
     await page.getByRole("button", { name: "Log in" }).click();
 
+    await expect(page).toHaveURL(/\/verify-email$/);
     await expect(
-      page.getByText("Please verify your email first"),
+      page.getByRole("heading", { level: 1, name: "Verify your email." }),
     ).toBeVisible();
-    await page
-      .getByRole("button", { name: "Resend verification email" })
-      .click();
-    await expect(page.getByText("Verification email sent")).toBeVisible();
   });
 
-  test("shows the server error before the API exists", async ({ page }) => {
+  test("shows a server error with a retry", async ({ page }) => {
+    await reply(page, "login", 500);
     await page.goto("/login");
     await page.getByLabel("Email address").fill("priya@example.com");
     await page.getByLabel("Password", { exact: true }).fill("secret123");
@@ -193,13 +191,16 @@ test.describe("register", () => {
     ).toHaveAttribute("href", "/forgot-password");
   });
 
-  test("confirms the account with a masked email", async ({ page }) => {
-    await reply(page, "register", 202);
+  test("sends the new account to the verify screen", async ({ page }) => {
+    await reply(page, "register", 201, {
+      data: { verificationEmail: "sent" },
+    });
+    await reply(page, "verification-status", 200, {
+      data: { verified: false, maskedEmail: "p•••a@example.com" },
+    });
     await page.goto("/register");
     await fillValid(page);
-    await expect(
-      page.getByRole("heading", { level: 1, name: "Check your inbox." }),
-    ).toBeFocused();
+    await expect(page).toHaveURL(/\/verify-email$/);
     await expect(page.getByText("p•••a@example.com")).toBeVisible();
   });
 
@@ -295,5 +296,127 @@ test.describe("reset password", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "This link can't be used." }),
     ).toBeVisible();
+  });
+});
+
+test.describe("verify email", () => {
+  const heading = (page: Page, name: string) =>
+    page.getByRole("heading", { level: 1, name });
+
+  test("opens a link once and removes the token from the address bar", async ({
+    page,
+  }) => {
+    let calls = 0;
+    await page.route("**/api/auth/verify-email", (route) => {
+      calls += 1;
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          data: { status: "verified", maskedEmail: "p•••a@example.com" },
+        }),
+      });
+    });
+    await page.goto("/verify-email?token=abc");
+    await expect(heading(page, "Email verified.")).toBeVisible();
+    await expect(page.getByText("p•••a@example.com")).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Set up your wedding" }),
+    ).toHaveAttribute("href", "/onboarding");
+    expect(new URL(page.url()).searchParams.has("token")).toBe(false);
+    expect(calls).toBe(1);
+  });
+
+  for (const { status, body, title } of [
+    {
+      status: 200,
+      body: { data: { status: "alreadyVerified" } },
+      title: "Already verified.",
+    },
+    {
+      status: 404,
+      body: { error: { code: "TOKEN_INVALID" } },
+      title: "This link can't be used.",
+    },
+    { status: 500, body: undefined, title: "We couldn't check your link." },
+  ]) {
+    test(`shows "${title}"`, async ({ page }) => {
+      await reply(page, "verify-email", status, body);
+      await page.goto("/verify-email?token=abc");
+      await expect(heading(page, title)).toBeVisible();
+    });
+  }
+
+  test("sends a fresh link from an expired one", async ({ page }) => {
+    await reply(page, "verify-email", 410, {
+      error: {
+        code: "TOKEN_EXPIRED",
+        details: { maskedEmail: "p•••a@example.com" },
+      },
+    });
+    let sent: unknown;
+    await page.route("**/api/auth/resend-verification", (route) => {
+      sent = route.request().postDataJSON();
+      return route.fulfill({ status: 202 });
+    });
+    await page.goto("/verify-email?token=old");
+    await expect(heading(page, "This link has expired.")).toBeVisible();
+    await expect(page.getByText("p•••a@example.com")).toBeVisible();
+
+    await page.getByRole("button", { name: "Send a new link" }).click();
+    await expect(heading(page, "Verify your email.")).toBeVisible();
+    await expect(page.getByText("A new link is on its way")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /Resend link in 0:5\d/ }),
+    ).toBeDisabled();
+    expect(sent).toEqual({ token: "old" });
+  });
+
+  test("waits for the new account, checks status and resends", async ({
+    page,
+  }) => {
+    let verified = false;
+    await page.route("**/api/auth/verification-status", (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          data: { verified, maskedEmail: "p•••a@example.com" },
+        }),
+      }),
+    );
+    await reply(page, "resend-verification", 429, {
+      error: { code: "RATE_LIMITED" },
+    });
+    await page.goto("/verify-email");
+    await expect(heading(page, "Verify your email.")).toBeVisible();
+    await expect(page.getByText("p•••a@example.com")).toBeVisible();
+
+    await page.getByRole("button", { name: "I've verified my email" }).click();
+    await expect(
+      page.getByText("We haven't seen your confirmation yet"),
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "Resend link" }).click();
+    await expect(page.getByText("Too many requests")).toBeVisible();
+
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+    }
+
+    verified = true;
+    await page.getByRole("button", { name: "I've verified my email" }).click();
+    await expect(heading(page, "Email verified.")).toBeVisible();
+  });
+
+  test("sends visitors with no account waiting to log in", async ({ page }) => {
+    await reply(page, "verification-status", 401, {
+      error: { code: "UNAUTHENTICATED" },
+    });
+    await page.goto("/verify-email");
+    await expect(page).toHaveURL(/\/login$/);
   });
 });

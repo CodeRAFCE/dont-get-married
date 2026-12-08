@@ -20,6 +20,7 @@ export type AuthErrorCode =
   | "RATE_LIMITED"
   | "TOKEN_EXPIRED"
   | "TOKEN_INVALID"
+  | "UNAUTHENTICATED"
   | "SERVER_ERROR"
   | "NETWORK_ERROR";
 
@@ -31,6 +32,8 @@ export type AuthError = {
   fields?: Record<string, string>;
   /** Seconds until a rate-limited request may be repeated (429 only). */
   retryAfterSeconds?: number;
+  /** Masked address of the account behind an expired email link (410). */
+  maskedEmail?: string;
 };
 
 export type AuthResult<Data> =
@@ -44,6 +47,7 @@ const KNOWN_CODES = new Set<string>([
   "RATE_LIMITED",
   "TOKEN_EXPIRED",
   "TOKEN_INVALID",
+  "UNAUTHENTICATED",
 ]);
 
 const STATUS_CODES: Record<number, AuthErrorCode> = {
@@ -63,7 +67,7 @@ type RequestOptions = {
 };
 
 type ErrorBody = {
-  error?: { code?: unknown; fields?: unknown };
+  error?: { code?: unknown; fields?: unknown; details?: unknown };
 };
 
 function retryAfterFrom(response: Response) {
@@ -78,6 +82,11 @@ function errorFrom(
 ): AuthError {
   const serverCode = body?.error?.code;
   const fields = body?.error?.fields;
+  const details = body?.error?.details;
+  const maskedEmail =
+    details && typeof details === "object" && "maskedEmail" in details
+      ? (details as { maskedEmail: unknown }).maskedEmail
+      : undefined;
   const code =
     typeof serverCode === "string" && KNOWN_CODES.has(serverCode)
       ? (serverCode as AuthErrorCode)
@@ -91,6 +100,7 @@ function errorFrom(
       code === "VALIDATION_ERROR" && fields && typeof fields === "object"
         ? (fields as Record<string, string>)
         : undefined,
+    ...(typeof maskedEmail === "string" ? { maskedEmail } : {}),
   };
 }
 
@@ -103,7 +113,7 @@ async function readJson(response: Response): Promise<unknown> {
   }
 }
 
-async function post<Data>(
+async function request<Data>(
   path: string,
   body: unknown,
   toData: (json: unknown) => Data,
@@ -112,12 +122,16 @@ async function post<Data>(
   let response: Response;
   try {
     response = await fetch(path, {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(body),
+      ...(body === undefined
+        ? { method: "GET", headers: { Accept: "application/json" } }
+        : {
+            method: "POST",
+            headers: {
+              Accept: "application/json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(body),
+          }),
       credentials: "same-origin",
       cache: "no-store",
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -139,6 +153,23 @@ async function post<Data>(
     };
   }
   return { ok: true, data: toData(json) };
+}
+
+function post<Data>(
+  path: string,
+  body: unknown,
+  toData: (json: unknown) => Data,
+  options?: RequestOptions,
+) {
+  return request(path, body, toData, options);
+}
+
+function get<Data>(
+  path: string,
+  toData: (json: unknown) => Data,
+  options?: RequestOptions,
+) {
+  return request(path, undefined, toData, options);
 }
 
 function dataField(json: unknown, key: string): unknown {
@@ -178,8 +209,56 @@ export function logout() {
   return post("/api/auth/logout", {}, noData);
 }
 
-export function resendVerification(input: ForgotPasswordInput) {
+/**
+ * Sends a fresh verification link, either to an email address or to the
+ * account behind an expired link (`token`), so the user need not type it.
+ */
+export function resendVerification(
+  input: ForgotPasswordInput | { token: string },
+) {
   return post("/api/auth/resend-verification", input, noData);
+}
+
+/** Resends to the account this browser just signed up or tried to log in with. */
+export function resendPendingVerification() {
+  return post("/api/auth/resend-verification", {}, noData);
+}
+
+function stringField(json: unknown, key: string) {
+  const value = dataField(json, key);
+  return typeof value === "string" ? value : "";
+}
+
+export type VerifyEmailStatus = "verified" | "alreadyVerified";
+
+/**
+ * Uses up a verification link. The page calls this from script after it
+ * opens, so an email scanner that only fetches the link cannot use it up.
+ */
+export function verifyEmail(input: { token: string }) {
+  return post(
+    "/api/auth/verify-email",
+    input,
+    (json) => ({
+      status: (dataField(json, "status") === "alreadyVerified"
+        ? "alreadyVerified"
+        : "verified") as VerifyEmailStatus,
+      maskedEmail: stringField(json, "maskedEmail"),
+    }),
+    { notFound: "TOKEN_INVALID" },
+  );
+}
+
+/**
+ * Whether the account that just signed up (or was refused login while
+ * unverified) has confirmed its email. 401 `UNAUTHENTICATED` when this
+ * browser has no account waiting.
+ */
+export function verificationStatus() {
+  return get("/api/auth/verification-status", (json) => ({
+    verified: dataField(json, "verified") === true,
+    maskedEmail: stringField(json, "maskedEmail"),
+  }));
 }
 
 /** 202: the same acknowledgement whether or not the account exists. */
@@ -210,7 +289,16 @@ export function resetPassword(input: { token: string; password: string }) {
   });
 }
 
-/** Full-page navigation target that starts the Google OAuth flow. */
-export function googleStartUrl(intent: GoogleIntent) {
-  return `/api/auth/google/start?${new URLSearchParams({ intent })}`;
+/**
+ * Where Google sign-in starts: in a popup, or as a full-page navigation when
+ * popups are blocked. `next` is a same-site page to open afterwards.
+ */
+export function googleStartUrl(
+  intent: GoogleIntent,
+  mode: "popup" | "redirect",
+  next?: string | null,
+) {
+  const params = new URLSearchParams({ intent, mode });
+  if (next) params.set("next", next);
+  return `/api/auth/google/start?${params}`;
 }

@@ -20,6 +20,17 @@ const invalidCredentials = () =>
     "The email or password is incorrect.",
   );
 
+/** 403 for a correct password on an unverified account; names the account. */
+export class EmailNotVerifiedError extends ApiError {
+  constructor(readonly userId: string) {
+    super(
+      403,
+      "EMAIL_NOT_VERIFIED",
+      "Please verify your email first. Open the link we sent to finish setting up your account.",
+    );
+  }
+}
+
 /**
  * Password sign-in (FR-AUTH-002). Unknown emails, disabled accounts and wrong
  * passwords give the same 401 in about the same time. A correct password on
@@ -42,11 +53,7 @@ export async function loginWithPassword(input: LoginInput, ip: string) {
   }
 
   if (isEmailVerificationRequired() && !user.emailVerifiedAt) {
-    throw new ApiError(
-      403,
-      "EMAIL_NOT_VERIFIED",
-      "Please verify your email first. Open the link we sent to finish setting up your account.",
-    );
+    throw new EmailNotVerifiedError(user._id.toString());
   }
 
   const session = await createLogin(user);

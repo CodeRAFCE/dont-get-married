@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
 import shared from "../auth.module.css";
-import { login, resendVerification } from "../client/auth-client";
+import { login } from "../client/auth-client";
 import { AlertActions } from "../components/alert-actions";
 import { EmailField } from "../components/email-field";
 import { FormAlert } from "../components/form-alert";
@@ -22,8 +22,6 @@ import {
   GUEST_NOTE,
   LOGIN_NOTICE_ALERTS,
   loginAlert,
-  verificationResendAlert,
-  verificationResentAlert,
   type AlertContent,
   type GoogleResult,
 } from "../copy";
@@ -55,7 +53,6 @@ export function LoginForm({
     notice ? LOGIN_NOTICE_ALERTS[notice] : null,
   );
   const lockout = useCooldown(0);
-  const [resending, setResending] = useState(false);
   const [nextPath, setNextPath] = useState<string | null>(null);
   useDelayedRedirect(nextPath);
 
@@ -89,23 +86,16 @@ export function LoginForm({
     if (error.code === "VALIDATION_ERROR" && reportServerErrors(error.fields)) {
       return;
     }
+    if (error.code === "EMAIL_NOT_VERIFIED") {
+      // The server remembered this account; the verify screen waits for it.
+      window.location.assign(ROUTES.verifyEmail);
+      return;
+    }
     if (error.code === "INVALID_CREDENTIALS") setValue("password", "");
     if (error.code === "RATE_LIMITED" && error.retryAfterSeconds) {
       lockout.start(error.retryAfterSeconds);
     }
-    setAlert(loginAlert(error, parsed.data.email));
-  }
-
-  async function resend() {
-    const email = values.email.trim();
-    setResending(true);
-    const result = await resendVerification({ email });
-    setResending(false);
-    setAlert(
-      result.ok
-        ? verificationResentAlert(email)
-        : verificationResendAlert(result),
-    );
+    setAlert(loginAlert(error));
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -131,12 +121,7 @@ export function LoginForm({
       </FormHeading>
 
       <FormAlert alert={alert} className="mt-7 empty:mt-0">
-        <AlertActions
-          action={alert?.action}
-          onRetry={() => void submit()}
-          onResend={() => void resend()}
-          resending={resending}
-        />
+        <AlertActions action={alert?.action} onRetry={() => void submit()} />
       </FormAlert>
 
       <form
@@ -180,7 +165,12 @@ export function LoginForm({
       </form>
 
       <OrDivider />
-      <GoogleButton intent="login" result={googleResult} disabled={pending} />
+      <GoogleButton
+        intent="login"
+        result={googleResult}
+        returnPath={returnPath}
+        disabled={pending}
+      />
       <SwitchPrompt
         prompt="New to Make My Marriage?"
         linkLabel="Create an account"

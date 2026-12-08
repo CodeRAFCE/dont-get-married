@@ -22,4 +22,6 @@ export const AUTH_RATE_LIMITS = {
   emailPerIp: { bucket: "email:ip", limit: 20, windowSeconds: HOUR },
   /** Verify, reset check and reset submissions. */
   tokenPerIp: { bucket: "token:ip", limit: 20, windowSeconds: 15 * MINUTE },
+  /** Google sign-in starts and callbacks from one address. */
+  googlePerIp: { bucket: "google:ip", limit: 30, windowSeconds: 15 * MINUTE },
 } satisfies Record<string, RateLimitRule>;

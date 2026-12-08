@@ -9,3 +9,11 @@ export const SESSION_RENEW_AFTER_SECONDS = 24 * 60 * 60;
 
 export const JWT_ISSUER = "make-my-marriage";
 export const JWT_AUDIENCE = "make-my-marriage:organizer";
+
+/**
+ * Remembers which account this browser just signed up, or was refused login
+ * for while unverified, so `/verify-email` can wait for it. Signed, HttpOnly.
+ */
+export const PENDING_VERIFICATION_COOKIE_NAME = "mmm_verify_pending";
+export const PENDING_VERIFICATION_AUDIENCE = "make-my-marriage:verify-pending";
+export const PENDING_VERIFICATION_LIFETIME_SECONDS = 24 * 60 * 60;

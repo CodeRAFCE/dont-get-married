@@ -3,6 +3,7 @@ import { registerSchema } from "@/features/auth/api-schemas";
 import { AUTH_RATE_LIMITS } from "@/features/auth/rate-limits";
 import { registerAccount } from "@/features/auth/services/register";
 import { assertSameOriginJson } from "@/lib/auth/origin";
+import { setPendingVerificationCookie } from "@/lib/auth/pending-verification";
 import { parseJsonBody } from "@/lib/http/parse-json";
 import { handleRoute, jsonData } from "@/lib/http/responses";
 import { clientIp, consumeRateLimit } from "@/lib/rate-limit/rate-limit";
@@ -15,6 +16,11 @@ export function POST(request: NextRequest) {
     assertSameOriginJson(request);
     await consumeRateLimit(AUTH_RATE_LIMITS.registerPerIp, clientIp(request));
     const input = await parseJsonBody(request, registerSchema);
-    return jsonData(await registerAccount(input), 201);
+    const result = await registerAccount(input);
+    const response = jsonData(result, 201);
+    if (result.verificationEmail !== "skipped") {
+      await setPendingVerificationCookie(response, result.user.id);
+    }
+    return response;
   });
 }

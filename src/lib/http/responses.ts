@@ -18,6 +18,8 @@ export class ApiError extends Error {
     readonly options: {
       fields?: FieldMessages;
       retryAfterSeconds?: number;
+      /** Safe extra facts for the screen, such as a masked email. */
+      details?: Record<string, unknown>;
     } = {},
   ) {
     super(message);
@@ -34,7 +36,7 @@ export function noContent() {
 }
 
 export function errorResponse(error: ApiError) {
-  const { fields, retryAfterSeconds } = error.options;
+  const { fields, retryAfterSeconds, details } = error.options;
   const headers: Record<string, string> = { ...NO_STORE_HEADERS };
   if (retryAfterSeconds !== undefined) {
     headers["Retry-After"] = String(retryAfterSeconds);
@@ -45,6 +47,7 @@ export function errorResponse(error: ApiError) {
         code: error.code,
         message: error.message,
         ...(fields ? { fields } : {}),
+        ...(details ? { details } : {}),
       },
     },
     { status: error.status, headers },
