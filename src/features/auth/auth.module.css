@@ -1,0 +1,134 @@
+/*
+ * Primitives shared by the account screens.
+ * Component-specific styles live next to their component.
+ * Breakpoints (1024px card, 600px phone, 360px narrow) mirror
+ * shell/auth-shell.module.css.
+ */
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 3vw, 2.875rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.description {
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.description strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.textLink {
+  display: inline-flex;
+  min-height: 1.5rem;
+  align-items: center;
+  border-radius: 0.375rem;
+  color: var(--primary);
+  font-size: 0.90625rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.textLink:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* A text-styled button, such as "Use a different email". */
+.linkButton {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 0.5rem;
+  padding-inline: 0.5rem;
+  color: var(--primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.linkButton:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.description + .actions {
+  margin-top: 1.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Short desktop windows. Matches the max-height query in shell/auth-shell.module.css. */
+@media (min-width: 1025px) and (max-height: 920px) {
+  .title {
+    font-size: 2.25rem;
+  }
+
+  .form {
+    gap: 0.75rem;
+    margin-top: 1.125rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .title {
+    font-size: 2.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .form {
+    margin-top: 1.75rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .title {
+    font-size: 2.25rem;
+  }
+}

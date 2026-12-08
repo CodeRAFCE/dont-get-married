@@ -1,0 +1,29 @@
+.action {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid currentcolor;
+  border-radius: 0.5625rem;
+  padding-inline: 0.875rem;
+  background: var(--surface);
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.action:hover:not(:disabled) {
+  background: var(--background);
+}
+
+.action:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.icon {
+  width: 0.9375rem;
+  height: 0.9375rem;
+}

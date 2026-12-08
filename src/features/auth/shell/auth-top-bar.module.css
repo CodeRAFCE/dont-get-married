@@ -1,0 +1,59 @@
+.topBar {
+  position: relative;
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.back {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: -0.25rem;
+  border-radius: 0.625rem;
+  padding: 0 0.5rem 0 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.90625rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .back {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+}
+
+.back:hover {
+  background: var(--section-warm);
+  color: var(--primary);
+}
+
+.miniLogo {
+  display: none;
+}
+
+.miniMark {
+  width: 2.25rem;
+  color: var(--primary);
+}
+
+/* Matches the 600px phone layout in auth-shell.module.css. */
+@media (max-width: 600px) {
+  .topBar {
+    flex-direction: row-reverse;
+  }
+
+  .miniLogo {
+    display: inline-flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    margin-right: -0.375rem;
+  }
+}

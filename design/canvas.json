@@ -294,6 +294,39 @@
       "expand": "fill",
       "page": "reset",
       "is_interactive": true
+    },
+    {
+      "file": "VerifyEmail.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Verify email · Desktop 1440",
+      "expand": "fill",
+      "page": "verify",
+      "is_interactive": true
+    },
+    {
+      "file": "VerifyEmailTablet.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 768,
+      "h": 1024,
+      "title": "Verify email · Tablet 768",
+      "expand": "fill",
+      "page": "verify",
+      "is_interactive": true
+    },
+    {
+      "file": "VerifyEmailMobile.dc.html",
+      "x": 2368,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Verify email · Mobile 390",
+      "expand": "fill",
+      "page": "verify",
+      "is_interactive": true
     }
   ],
   "annotations": [
@@ -436,6 +469,26 @@
       "size": 24,
       "fill": "gray",
       "page": "reset"
+    },
+    {
+      "id": "verifyTitle",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2758,
+      "text": "Verify email — interactive prototype",
+      "kind": "title1",
+      "page": "verify"
+    },
+    {
+      "id": "verifyHandoff",
+      "x": 0,
+      "y": 1020,
+      "w": 620,
+      "text": "Verify email · handoff notes\n• Two entry points. Waiting: an unverified account that signs up with email or logs in before verifying. Landing: the page the verification link opens.\n• Waiting (“Verify your email.”): masked email, three steps, “I've verified my email” (checks status; if not yet, a gentle warning), Resend link with a 60-second cooldown, and “Wrong email? Sign up again”.\n• Landing: “One moment.” while the link is checked, then one of:\n  – Email verified → Set up your wedding (onboarding).\n  – Email verified with an organiser invitation waiting → View invitation.\n  – Already verified → Log in.\n  – Expired (410) → Send a new link to the same address, returning to the waiting screen with a confirmation.\n  – Invalid or replaced (404) → Log in, where the unverified-account banner offers a new link. No account details are shown.\n  – Server error (500) → Try again; the link still works.\n• Send errors: 429 too many requests, and email not delivered. Only the newest link works.\n• To confirm with engineering: link lifetime (shown as 24 hours), resend cooldown (60 s) and the rate limit.\n• Sign up's inline “Check your inbox” step and Log in's “Please verify your email first” banner stay as they are; this page is the standalone version and the link destination.\n• “Review · States” previews 13 states, sets the link check, status check and send responses, and opens the emailed link. Development only, never in production.\n• Tablet and Mobile are copies of Desktop: edit Desktop, then ask Claude to resync them.",
+      "size": 24,
+      "fill": "gray",
+      "page": "verify"
     }
   ],
   "launch": {
@@ -457,6 +510,10 @@
     {
       "id": "reset",
       "name": "Reset password"
+    },
+    {
+      "id": "verify",
+      "name": "Verify email"
     },
     {
       "id": "signup",

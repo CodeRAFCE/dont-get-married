@@ -1,0 +1,29 @@
+.badge {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+}
+
+.badge[data-tone="success"] {
+  background: var(--success-background);
+  color: var(--success);
+}
+
+.badge[data-tone="mail"],
+.badge[data-tone="busy"] {
+  background: var(--section-blush);
+  color: var(--primary);
+}
+
+.badge[data-tone="warning"] {
+  background: var(--warning-background);
+  color: var(--warning);
+}
+
+.badgeIcon {
+  width: 1.625rem;
+  height: 1.625rem;
+}

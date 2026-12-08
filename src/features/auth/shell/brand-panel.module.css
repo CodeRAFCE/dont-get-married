@@ -1,0 +1,96 @@
+.brandPanel {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  overflow: hidden;
+  padding: 3rem 3.5rem 6.5rem;
+  background: var(--section-warm);
+}
+
+.art {
+  position: absolute;
+  right: -18%;
+  bottom: -14%;
+  width: 88%;
+  max-width: 45rem;
+  color: var(--neutral);
+  pointer-events: none;
+}
+
+.crest {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: flex-start;
+  gap: 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.crestMark {
+  width: 2.75rem;
+  color: var(--primary);
+}
+
+.crestName {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.crestTag {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--muted-foreground);
+  font-size: 0.71875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.crestTag::before {
+  width: 1.25rem;
+  height: 1px;
+  flex: none;
+  background: var(--primary);
+  content: "";
+}
+
+.statement {
+  position: relative;
+  max-width: 28.75rem;
+}
+
+.statementText {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 3.6vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.statementText em {
+  color: var(--primary);
+}
+
+.note {
+  margin-top: 1.125rem;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Matches the 1024px card layout in auth-shell.module.css. */
+@media (max-width: 1024px) {
+  .brandPanel {
+    display: none;
+  }
+}

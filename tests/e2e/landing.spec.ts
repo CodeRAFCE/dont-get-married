@@ -38,7 +38,7 @@ test("serves the landing page with local fonts and no horizontal overflow", asyn
   await expect(page.getByRole("contentinfo")).toBeVisible();
 });
 
-test("navigates the landing page from the mobile menu and explains account availability", async ({
+test("navigates the landing page from the mobile menu and links to the account pages", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 800 });
@@ -64,15 +64,16 @@ test("navigates the landing page from the mobile menu and explains account avail
     page.getByRole("img", { name: /Illustrative Memories gallery/ }),
   ).toBeInViewport();
 
-  const login = page
-    .getByRole("contentinfo")
-    .getByRole("button", { name: "Log in" });
-  await login.click();
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByRole("link", { name: "Log in" })).toHaveAttribute(
+    "href",
+    "/login",
+  );
+  await footer.getByRole("link", { name: "Start planning" }).click();
+  await expect(page).toHaveURL(/\/register$/);
   await expect(
-    page.getByRole("dialog", { name: "Accounts are coming" }),
+    page.getByRole("heading", { level: 1, name: "Your beautiful beginning." }),
   ).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toBeHidden();
 });
 
 test("offers full-card links and honors reduced motion on hover", async ({
