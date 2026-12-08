@@ -51,6 +51,21 @@ Anything left out is listed below.
 - `DashboardNew.dc.html` — After setup · Dashboard 1440 (new wedding)
 - `DashboardNewMobile.dc.html` — After setup · Dashboard 390 (new wedding)
 
+### Join a wedding
+
+- `JoinWedding.dc.html` — No invitations yet · Desktop 1440
+- `JoinWeddingInvite.dc.html` — Invitation, no current wedding · Desktop 1440
+- `JoinWeddingSettings.dc.html` — From Account settings · Desktop 1440
+- `JoinWeddingSwitch.dc.html` — Invitation while in a wedding · Desktop 1440
+- `JoinWeddingTablet.dc.html` — Two invitations · Tablet 768
+- `JoinWeddingInviteTablet.dc.html` — Invitation · Tablet 768
+- `JoinWeddingMobile.dc.html` — No invitations yet · Mobile 390
+- `JoinWeddingInviteMobile.dc.html` — Invitation · Mobile 390
+- `JoinWeddingSettingsMobile.dc.html` — From Account settings · Mobile 390
+- `JoinWeddingSwitchMobile.dc.html` — Invitation while in a wedding · Mobile 390
+- `JoinWeddingResumeMobile.dc.html` — Ready to join after leaving · Mobile 390
+- `JoinWeddingResume.dc.html` — Ready to join after leaving · Desktop 1440
+
 ### Dashboard
 
 - `Dashboard.dc.html` — Dashboard · Desktop 1440
@@ -58,6 +73,22 @@ Anything left out is listed below.
 - `DashboardLaptop.dc.html` — Dashboard · Laptop 1280
 - `DashboardTablet.dc.html` — Dashboard · Tablet 768
 - `DashboardMobile.dc.html` — Dashboard · Mobile 390
+
+### Events
+
+- `Events.dc.html` — Events · Desktop 1440
+- `EventsTablet.dc.html` — Events · Tablet 768
+- `EventsMobile.dc.html` — Events · Mobile 390
+- `EventDetails.dc.html` — Event details · Desktop 1440
+- `EventDetailsMobile.dc.html` — Event details · Mobile 390
+- `EventForm.dc.html` — Add event drawer · Desktop 1440
+- `EventFormMobile.dc.html` — Add event full screen · Mobile 390
+
+### Account settings
+
+- `AccountSettings.dc.html` — Account settings · Desktop 1440
+- `AccountSettingsTablet.dc.html` — Account settings · Tablet 768
+- `AccountSettingsMobile.dc.html` — Account settings · Mobile 390
 
 ### Other files
 

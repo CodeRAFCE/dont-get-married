@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make My Marriage — Account settings (mobile)</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FCFAF8;color:#302D2E;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#794457}a:hover{color:#5E3343}
+:focus-visible{outline:2px solid #794457;outline-offset:2px}
+button{font-family:inherit}
+.ic{width:18px;height:18px;flex:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.app{display:grid;grid-template-columns:auto minmax(0,1fr);min-height:100vh;background:#FCFAF8}
+/* sidebar */
+.side{position:sticky;top:0;height:100vh;width:256px;display:flex;flex-direction:column;background:#fff;border-right:1px solid #EAE3DC;transition:width .2s ease;z-index:30}
+.side-head{display:flex;align-items:center;gap:12px;padding:20px 18px 16px;min-height:76px}
+.side-logo{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#F5EAED;flex:none}
+.ws{min-width:0}
+.ws-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:600;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-sub{font-size:12.5px;color:#6B6265;margin-top:2px;white-space:nowrap}
+.icon-btn.side-close{display:none;margin-left:auto}
+.nav{flex:1;overflow-y:auto;padding:4px 12px 12px}
+.nav-g{padding-top:14px}
+.nav-l{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B6265;padding:0 12px 6px}
+.nav-i{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 12px;border-radius:9px;border:0;background:transparent;color:#4A4447;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;text-align:left;transition:background-color .15s ease,color .15s ease}
+.nav-i:hover{background:#F6F2EE;color:#302D2E}
+.nav-i.on{background:#F5EAED;color:#794457;font-weight:700}
+.nav-i .ic{width:18px;height:18px}
+.nav-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-foot{padding:12px;border-top:1px solid #EFE8E2;display:grid;gap:4px}
+.me{display:flex;align-items:center;gap:10px;padding:8px 6px 4px 8px}
+.me-t{min-width:0;flex:1}
+.me-n{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-r{font-size:12px;color:#6B6265}
+.side.collapsed{width:76px}
+.side.collapsed .ws,.side.collapsed .nav-t,.side.collapsed .me-t,.side.collapsed .me .icon-btn{display:none}
+.side.collapsed .nav-l{font-size:0;padding:0;margin:4px 14px 8px;height:1px;background:#EFE8E2}
+.side.collapsed .nav-i{justify-content:center;padding:0}
+.side.collapsed .side-head{justify-content:center;padding-left:0;padding-right:0}
+.side.collapsed .me{justify-content:center;padding:8px 0 4px}
+.backdrop{display:none}
+/* avatars */
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:none}
+.a1{background:#EBD8DB;color:#794457}.a2{background:#DED5CD;color:#302D2E}.a3{background:#794457;color:#fff}.a4{background:#302D2E;color:#fff}.a5{background:#F2EDE8;color:#4A4447;border:1px solid #DED5CD}
+/* header */
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:25;height:64px;display:flex;align-items:center;gap:12px;padding:0 28px;background:rgba(252,250,248,.94);border-bottom:1px solid #EAE3DC;backdrop-filter:blur(6px)}
+.icon-btn.menu-toggle{display:none}
+.top-title{flex:1;min-width:0}
+.top-title h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{position:relative;width:40px;height:40px;border-radius:10px;border:1px solid #DED5CD;background:#fff;color:#4A4447;display:grid;place-items:center;cursor:pointer;flex:none;transition:background-color .15s ease,border-color .15s ease}
+.icon-btn:hover{background:#F6F2EE;border-color:#C9BEB6}
+.icon-btn.sm{width:34px;height:34px;border-radius:9px}
+.icon-btn.sm .ic{width:16px;height:16px}
+.badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#794457;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #FCFAF8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid transparent;font:600 14px/1 Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.btn .ic{width:16px;height:16px}
+.btn-primary{background:#794457;color:#fff}
+.btn-primary:hover{background:#673848;color:#fff}
+.btn-primary:active{background:#5E3343}
+.btn-primary:disabled{cursor:progress;opacity:.85}
+.btn-outline{background:#fff;color:#302D2E;border-color:#8C7F84}
+.btn-outline:hover{border-color:#302D2E;color:#302D2E}
+.btn-sm{min-height:34px;padding:0 12px;font-size:13px;border-radius:9px}
+.av-btn{border:0;background:transparent;padding:0;border-radius:50%;cursor:pointer}
+.av-btn .av{width:38px;height:38px;font-size:12.5px}
+.pop-wrap{position:relative}
+.pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:300px;max-width:calc(100vw - 24px);background:#fff;border:1px solid #E6DED6;border-radius:12px;box-shadow:0 24px 48px -24px rgba(48,45,46,.4);padding:6px;animation:pop .16s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pop-h{padding:10px 12px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B6265;display:flex;justify-content:space-between;align-items:center}
+.mi{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 12px;border:0;background:transparent;border-radius:8px;font-size:14px;font-weight:500;color:#302D2E;cursor:pointer;text-align:left;text-decoration:none}
+.mi:hover,.mi:focus-visible{background:#F6F2EE}
+.mi .ic{width:17px;height:17px;color:#6B6265}
+.mi-sep{height:1px;background:#EFE8E2;margin:6px 4px}
+.who-box{display:flex;gap:12px;align-items:center;padding:10px 12px}
+.who-box b{display:block;font-size:14px}
+.who-box .em{display:block;font-size:12.5px;color:#6B6265}
+.role{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;color:#794457;background:#F5EAED;border-radius:6px;padding:2px 7px;margin-top:3px}
+.notif{list-style:none;margin:0;padding:0}
+.notif li{display:flex;gap:10px;padding:10px 12px;border-radius:8px}
+.notif .dot{width:8px;height:8px;border-radius:50%;background:#794457;margin-top:6px;flex:none}
+.notif .dot.read{background:#DED5CD}
+.notif b{display:block;font-size:13.5px;font-weight:600;line-height:1.4}
+.notif .ns{font-size:12.5px;color:#6B6265}
+.text-btn{border:0;background:none;padding:4px 6px;border-radius:6px;font:600 12.5px Manrope,system-ui,sans-serif;color:#794457;cursor:pointer;text-transform:none;letter-spacing:0}
+.text-btn:hover{text-decoration:underline}
+.pop-empty{padding:16px 12px;font-size:13.5px;color:#6B6265}
+/* content */
+.content{padding:24px 28px 48px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.card{position:relative;background:#fff;border:1px solid #EAE3DC;border-radius:12px;padding:20px;min-width:0;display:flex;flex-direction:column;animation:rise .4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;min-height:34px}
+.card-t{margin:0;font-size:15px;font-weight:700;letter-spacing:-.005em}
+.card-a{display:flex;align-items:center;gap:6px}
+.link{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 4px;border-radius:6px;font-size:13.5px;font-weight:600;color:#794457;text-decoration:none;white-space:nowrap}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+.link .ic{width:15px;height:15px}
+.muted{color:#6B6265}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.chip-next{background:#F5EAED;color:#794457}
+.chip-today{background:#E6F0EA;color:#2F6B4F}
+.chip-tag{background:#F2EDE8;color:#4A4447}
+.chip-ev{display:inline-flex;align-items:center;font-size:12px;font-weight:600;color:#4A4447;background:#F2EDE8;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.bar{height:6px;border-radius:6px;background:#F0EAE4;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:6px;background:#794457}
+.bar.over span{background:#B42318}
+.empty{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:8px 0}
+.empty-ic{width:40px;height:40px;border-radius:10px;background:#F2EDE8;color:#794457;display:grid;place-items:center;margin-bottom:6px}
+.empty-ic .ic{width:19px;height:19px}
+.empty b{font-size:15px}
+.empty p{margin:0 0 8px;font-size:13.5px;line-height:1.55;color:#6B6265;max-width:46ch}
+/* skeleton */
+.skel{display:grid;gap:12px;flex:1;align-content:start}
+.sk{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#F2EDE8 25%,#F8F5F2 50%,#F2EDE8 75%);background-size:200% 100%;animation:shimmer 1.4s ease-in-out infinite}
+.sk.t{height:14px;width:40%}.sk.w80{width:80%}.sk.w60{width:60%}.sk.w40{width:40%}.sk.big{height:120px;border-radius:10px}.sk.mid{height:64px;border-radius:10px}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+/* error inside a card */
+.c-err{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+.c-err .e-ic{width:40px;height:40px;border-radius:10px;background:#FEF3F2;color:#B42318;display:grid;place-items:center;margin-bottom:6px}
+.c-err b{font-size:15px}
+.c-err p{margin:0 0 8px;font-size:13.5px;color:#6B6265;line-height:1.5}
+.spin{width:16px;height:16px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* page states */
+.page-err{display:flex;justify-content:center;padding:64px 0}
+.pe{max-width:440px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pe .e-ic{width:52px;height:52px;border-radius:14px;background:#FEF3F2;color:#B42318;display:grid;place-items:center;margin-bottom:8px}
+.pe h2{margin:0;font-size:20px}
+.pe p{margin:0 0 12px;font-size:14.5px;color:#6B6265;line-height:1.55}
+.pe code{font-family:inherit;font-size:12.5px;color:#6B6265;margin-bottom:8px}
+.banner{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:12px;border:1px solid #F0D3A1;background:#FFF7E8;color:#8A5A12;margin-bottom:20px}
+.banner .ic{margin-top:2px}
+.banner b{display:block;font-size:14px}
+.banner .bt{font-size:13.5px;color:#4A4447;line-height:1.5}
+.banner .btn{margin-left:auto;background:#fff;border-color:currentColor;color:inherit}
+.revoked{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#F2EDE8}
+.rv{max-width:460px;background:#fff;border:1px solid #E6DED6;border-radius:12px;padding:40px;box-shadow:0 30px 60px -36px rgba(73,44,55,.3)}
+.rv h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:36px;line-height:1.05;margin:20px 0 10px}
+.rv p{margin:0 0 24px;font-size:15px;line-height:1.6;color:#6B6265}
+.rv-actions{display:flex;gap:10px;flex-wrap:wrap}
+/* modal + toast */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(48,45,46,.35);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{width:100%;max-width:420px;background:#fff;border-radius:12px;border:1px solid #E6DED6;box-shadow:0 30px 60px -20px rgba(48,45,46,.45);padding:24px;animation:pop .18s ease both}
+.modal h2{margin:0;font-size:18px}
+.modal p{margin:6px 0 16px;font-size:14px;color:#6B6265;line-height:1.5}
+.ev-pick{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:6px}
+.ev-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;padding:0 14px;border:1px solid #DED5CD;border-radius:10px;background:#fff;font:600 14px Manrope,system-ui,sans-serif;color:#302D2E;cursor:pointer;text-align:left}
+.ev-opt:hover{border-color:#8C7F84}
+.ev-opt.on{border-color:#794457;box-shadow:0 0 0 1px #794457;background:#FCF7F8}
+.ev-opt small{font-weight:500;color:#6B6265}
+.modal-a{display:flex;justify-content:flex-end;gap:8px}
+.toast{position:fixed;right:20px;bottom:20px;z-index:80;display:flex;align-items:center;gap:10px;max-width:360px;padding:12px 16px;border-radius:12px;background:#302D2E;color:#fff;font-size:14px;font-weight:500;box-shadow:0 20px 40px -16px rgba(0,0,0,.45);animation:pop .2s ease both}
+.toast .ic{width:16px;height:16px;color:#EBD8DB}
+/* dev panel (design review only) */
+.dev{position:fixed;left:16px;bottom:16px;z-index:100;width:360px;max-width:calc(100vw - 32px);background:#1F1D1E;color:#EFE8E2;border:1px dashed rgba(235,216,219,.45);border-radius:12px;box-shadow:0 24px 48px -20px rgba(0,0,0,.5);font:500 13px/1.4 Manrope,system-ui,sans-serif}
+.dev-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 14px}
+.dev-tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#F5EAED}
+.dev-tag i,.dev-chip i{display:block;width:8px;height:8px;border-radius:2px;background:#E8A33D}
+.dev-x{min-width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#EFE8E2;display:grid;place-items:center;cursor:pointer}
+.dev-body{max-height:min(66vh,620px);overflow:auto;padding:4px 14px 14px;border-top:1px solid rgba(255,255,255,.1)}
+.dev-h{margin:14px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C9BEB6}
+.dev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.dev-btn{min-height:32px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#EFE8E2;font:600 12.5px/1.25 Manrope,system-ui,sans-serif;text-align:left;cursor:pointer}
+.dev-btn:hover{background:rgba(255,255,255,.1)}
+.dev-btn.on{background:#F5EAED;border-color:#F5EAED;color:#302D2E}
+.dev-row{display:grid;gap:4px;margin-top:8px}
+.dev-row label{font-size:12px;color:#C9BEB6}
+.dev select{width:100%;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#2B2829;color:#EFE8E2;font:500 13px Manrope,system-ui,sans-serif;padding:0 8px}
+.dev-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:#C9BEB6}
+.dev-chip{position:fixed;left:16px;bottom:16px;z-index:100;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px dashed rgba(235,216,219,.5);background:#1F1D1E;color:#F5EAED;font:700 12px/1 Manrope,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 24px -12px rgba(0,0,0,.5)}
+
+/* account settings */
+.content{padding:28px 28px 64px}
+.ac{max-width:820px}
+.ac-title{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;font-weight:500;line-height:1.05;letter-spacing:-.01em}
+.ac-sub{margin:6px 0 0;}
+.ac-lead{margin:0;font-size:15px;color:#4A4447;line-height:1.5;max-width:640px}
+.ac-x{font-size:14.5px;color:#6B6265;line-height:1.5}
+.ac-card{margin-top:24px;background:#fff;border:1px solid #EAE3DC;border-radius:14px;animation:rise .4s ease both}
+.ac-h{padding:20px 24px 16px;border-bottom:1px solid #F1EBE5}
+.ac-h h2{margin:0;font-size:17px;font-weight:700}
+.ac-h p{margin:4px 0 0;font-size:14px;color:#6B6265}
+.ac-sec{padding:20px 24px}
+.ac-sec + .ac-sec{border-top:1px solid #F1EBE5}
+.ac-k{margin:0 0 12px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B6265}
+.cur{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center}
+.cur-arch{width:56px;height:56px;border-radius:12px;background:#F5EAED;display:grid;place-items:center}
+.cur-n{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:500;line-height:1.1}
+.cur-m{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:4px;font-size:13.5px;color:#4A4447}
+.cur-m span{display:inline-flex;align-items:center;gap:6px}
+.cur-m .ic{width:14px;height:14px;color:#6B6265}
+.cur-r{text-align:right}
+.cur-r small{display:block;margin-top:6px;font-size:12.5px;color:#6B6265}
+.role{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;background:#F5EAED;color:#794457}
+.role .ic{width:12px;height:12px}
+.role.admin{background:#302D2E;color:#fff}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.fact{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:#FCFAF8;border:1px solid #F1EBE5;font-size:13.5px;line-height:1.5;color:#4A4447}
+.fact > .ic{width:16px;height:16px;color:#794457;margin-top:2px}
+.fact b{display:block;color:#302D2E;font-size:14px}
+.invs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.inv{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border:1px solid #EAE3DC;border-radius:12px}
+.inv-arch{width:44px;height:44px;border-radius:10px;background:#F5EAED;display:grid;place-items:center}
+.inv-n{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:500;line-height:1.1}
+.inv-m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px;font-size:13px;color:#6B6265}
+.inv-m b{color:#302D2E;font-weight:600}
+.inv-empty{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:10px;border:1px dashed #DCCFC6;font-size:14px;line-height:1.5;color:#6B6265}
+.inv-empty .ic{color:#6B6265;margin-top:2px}
+.inv-empty b{color:#302D2E}
+.join-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.join-row > div{flex:1;min-width:240px}
+.join-row b{display:block;font-size:15px}
+.join-row span{display:block;margin-top:2px;font-size:13.5px;color:#6B6265;line-height:1.5}
+.ws-note{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border-radius:12px;background:#F2EDE8;font-size:13.5px;line-height:1.5;color:#4A4447}
+.ws-note .ic{color:#794457;margin-top:2px}
+.ws-note b{color:#302D2E}
+.ws-note button{border:0;background:none;padding:0;font:700 13.5px Manrope,system-ui,sans-serif;color:#794457;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.btn-outline .ic{width:16px;height:16px}
+.btn .ic{width:16px;height:16px}
+.btn-danger{background:#B42318;color:#fff;border-color:#B42318}
+.btn-danger:hover{background:#912018;border-color:#912018}
+.btn-danger:disabled{opacity:.45;cursor:not-allowed}
+.btn-danger-o{background:#fff;color:#B42318;border-color:#E7B4AE}
+.btn-danger-o:hover{border-color:#B42318;background:#FEF3F2}
+.btn-outline:disabled,.btn-danger-o:disabled{opacity:.5;cursor:not-allowed;background:#fff}
+.btn-ghost{background:transparent;color:#302D2E}
+.btn-ghost:hover{background:#F2EDE8}
+.spin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.al{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;border:1px solid;font-size:13.5px;line-height:1.5}
+.al > .ic{width:18px;height:18px;flex:none;margin-top:1px}
+.al b{display:block;font-size:14px}
+.al-warn{background:#FFF7E8;border-color:#F0D3A1;color:#8A5A12}
+.al-warn p,.al-err p{margin:2px 0 0;color:#4A4447}
+.al-err{background:#FEF3F2;border-color:#F4C7C2;color:#B42318}
+.al-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.al-acts button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:9px;border:1px solid #DCC59A;background:#fff;font:600 13px Manrope,system-ui,sans-serif;color:#302D2E;cursor:pointer}
+.al-acts button .ic{width:15px;height:15px}
+.mem-act + .al{margin-top:14px}
+.dlg-bg{position:fixed;inset:0;z-index:90;background:rgba(48,45,46,.48);display:grid;place-items:center;padding:20px;animation:fade .2s ease both}
+@keyframes fade{from{opacity:0}}
+.dlg{width:100%;max-width:520px;max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 30px 70px -30px rgba(48,45,46,.6);padding:26px;animation:rise .25s ease both}
+.dlg-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px}
+.dlg-ic .ic{width:22px;height:22px}
+.dlg-ic.leave{background:#F2EDE8;color:#302D2E}
+.dlg-ic.danger{background:#FEF3F2;color:#B42318}
+.dlg-ic.ok{background:#E6F0EA;color:#2F6B4F}
+.dlg h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:600;line-height:1.1}
+.dlg-lead{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:#4A4447}
+.pts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.pts li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:#302D2E}
+.pts li > .ic{width:16px;height:16px;flex:none;margin-top:3px;color:#794457}
+.al .pts{margin-top:8px;gap:6px}
+.al .pts li{color:#4A4447;font-size:13.5px}
+.al .pts li > .ic{color:#B42318;margin-top:2px}
+.ack{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:12px 14px;border:1px solid #DED5CD;border-radius:10px;cursor:pointer;font-size:14px;line-height:1.5}
+.ack input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#B42318}
+.dlg .al{margin-top:16px}
+.dlg-acts{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.dlg-acts .btn{min-height:44px;padding:0 20px}
+.dlg-note{margin:14px 0 0;font-size:12.5px;color:#6B6265}
+.dlg-done .dlg-acts{flex-direction:column;align-items:stretch}
+@media (max-width:640px){
+.content{padding:20px 12px 88px}
+.ac-title{font-size:30px}
+.ac-h,.ac-sec{padding:16px}
+.cur{grid-template-columns:44px minmax(0,1fr)}
+.cur-arch{width:44px;height:44px}
+.cur-n{font-size:22px}
+.cur-r{grid-column:1 / -1;text-align:left;display:flex;align-items:center;gap:10px}
+.cur-r small{margin:0}
+.facts{grid-template-columns:minmax(0,1fr)}
+.inv{grid-template-columns:44px minmax(0,1fr)}
+.inv .btn{grid-column:1 / -1;width:100%}
+.inv-m .sep{display:none}
+.inv-m > span:first-child{flex-basis:100%}
+.join-row .btn{width:100%}
+.dlg-bg{place-items:end center;padding:0}
+.dlg{max-width:none;border-radius:18px 18px 0 0;max-height:92vh;padding:22px 18px 24px}
+.dlg-acts{flex-direction:column-reverse;align-items:stretch}
+.dlg-done .dlg-acts{flex-direction:column}
+}
+
+/* tablet: drawer navigation */
+@media (max-width:1023px){
+.app{grid-template-columns:minmax(0,1fr)}
+.side,.side.collapsed{position:fixed;left:0;top:0;bottom:0;width:288px;max-width:86vw;transform:translateX(-102%);transition:transform .25s ease;box-shadow:0 0 0 rgba(0,0,0,0)}
+.side.open{transform:none;box-shadow:24px 0 48px -24px rgba(0,0,0,.35)}
+.side.collapsed .ws,.side.collapsed .nav-t,.side.collapsed .me-t,.side.collapsed .me .icon-btn{display:revert}
+.side.collapsed .nav-l{font-size:11.5px;padding:0 12px 6px;margin:0;height:auto;background:none}
+.side.collapsed .nav-i{justify-content:flex-start;padding:0 12px}
+.side.collapsed .side-head{justify-content:flex-start;padding:20px 18px 16px}
+.icon-btn.side-close{display:grid}
+.nav-i.collapse-btn{display:none}
+.backdrop{display:block;position:fixed;inset:0;z-index:28;background:rgba(48,45,46,.35)}
+.icon-btn.menu-toggle{display:grid}
+.top{padding:0 20px}
+.content{padding:20px}
+}
+/* mobile */
+@media (max-width:640px){
+.top{padding:0 12px;gap:8px}
+.top-title h1{font-size:17px}
+.btn-new span{display:none}
+.btn-new{padding:0;width:40px}
+.content{padding:16px 12px 88px}
+.toast{left:12px;right:12px;bottom:76px;max-width:none}
+.dev{left:8px;right:8px;bottom:8px;width:auto;max-width:none}
+.dev-chip{left:12px;bottom:12px}
+.pop{position:fixed;left:12px;right:12px;top:64px;width:auto;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none !important;transition:none !important}
+.sk{background:#F2EDE8}
+}
+</style>
+</helmet>
+<div class="app" onKeyDown="{{onKey}}">
+<sc-if value="{{drawer}}" hint-placeholder-val="{{ false }}"><div class="backdrop" aria-hidden="true" onClick="{{closeDrawer}}"></div></sc-if>
+<aside class="{{sideCls}}" id="app-nav" aria-label="Wedding workspace">
+<div class="side-head">
+<span class="side-logo"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="#794457" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36V22a9 9 0 0 1 18 0v14"></path><path d="M15 36V22a9 9 0 0 1 18 0v14"></path><path d="M24 36V22a9 9 0 0 1 18 0v14"></path></g></svg></span>
+<div class="ws"><div class="ws-name">Priya &amp; Rahul</div><div class="ws-sub">6 Mar 2027 · Jaipur</div></div>
+<button class="icon-btn sm side-close" type="button" aria-label="Close navigation" onClick="{{closeDrawer}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+<nav class="nav" aria-label="Main">
+<div class="nav-g"><div class="nav-l">Overview</div>
+<a class="nav-i" href="DashboardMobile.dc.html" title="Dashboard"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg><span class="nav-t">Dashboard</span></a>
+</div>
+<div class="nav-g"><div class="nav-l">Wedding planning</div>
+<a class="nav-i" href="#events" title="Events"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><span class="nav-t">Events</span></a>
+<sc-if value="{{m2}}" hint-placeholder-val="{{ true }}">
+<a class="nav-i" href="#tasks" title="Tasks"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg><span class="nav-t">Tasks</span></a>
+<a class="nav-i" href="#expenses" title="Expenses &amp; Budget"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg><span class="nav-t">Expenses &amp; Budget</span></a>
+<a class="nav-i" href="#vendors" title="Vendors"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span class="nav-t">Vendors</span></a>
+</sc-if>
+</div>
+<sc-if value="{{m3}}" hint-placeholder-val="{{ true }}">
+<div class="nav-g"><div class="nav-l">Guest management</div>
+<a class="nav-i" href="#guests" title="Guests"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span class="nav-t">Guests</span></a>
+<a class="nav-i" href="#invitations" title="Invitations"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span class="nav-t">Invitations</span></a>
+<a class="nav-i" href="#rsvp" title="RSVP"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg><span class="nav-t">RSVP</span></a>
+</div>
+<div class="nav-g"><div class="nav-l">Wedding experience</div>
+<a class="nav-i" href="#website" title="Wedding Website"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><span class="nav-t">Wedding Website</span></a>
+<sc-if value="{{m5}}" hint-placeholder-val="{{ true }}"><a class="nav-i" href="#gallery" title="Photo Gallery"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"></path></svg><span class="nav-t">Photo Gallery</span></a></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{adminGroup}}" hint-placeholder-val="{{ true }}">
+<div class="nav-g"><div class="nav-l">Administration</div>
+<sc-if value="{{m2}}" hint-placeholder-val="{{ true }}"><a class="nav-i" href="#activity" title="Activity Logs"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg><span class="nav-t">Activity Logs</span></a></sc-if>
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{ true }}">
+<a class="nav-i" href="#organizers" title="Organizers"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg><span class="nav-t">Organizers</span></a>
+<a class="nav-i" href="#settings" title="Wedding Settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="nav-t">Wedding Settings</span></a>
+</sc-if>
+</div>
+</sc-if>
+</nav>
+<div class="side-foot">
+<button class="nav-i collapse-btn" type="button" onClick="{{toggleCollapse}}" aria-label="{{collapseLabel}}" aria-controls="app-nav" aria-expanded="{{sideExpanded}}" title="{{collapseLabel}}"><sc-if value="{{sideExpandedBool}}" hint-placeholder-val="{{ true }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18"></path><path d="m16 15-3-3 3-3"></path></svg></sc-if><sc-if value="{{collapsedBool}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18"></path><path d="m14 9 3 3-3 3"></path></svg></sc-if><span class="nav-t">{{collapseText}}</span></button>
+<div class="me"><span class="{{meAvCls}}">{{meInitials}}</span><div class="me-t"><div class="me-n">{{meName}}</div><div class="me-r">{{meRole}}</div></div><button class="icon-btn sm" type="button" aria-label="Sign out" title="Sign out" onClick="{{signOut}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path></svg></button></div>
+</div>
+</aside>
+
+<div class="main">
+<header class="top">
+<button class="icon-btn menu-toggle" type="button" aria-label="Open navigation" aria-controls="app-nav" aria-expanded="{{drawerExpanded}}" onClick="{{openDrawer}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+<div class="top-title"><h1>Account settings</h1></div>
+<div class="top-actions">
+<div class="pop-wrap">
+<button class="btn btn-primary btn-new" type="button" aria-haspopup="menu" aria-expanded="{{quickOpen}}" aria-label="Quick actions" onClick="{{toggleQuick}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg><span>New</span></button>
+<sc-if value="{{menuQuick}}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="menu" aria-label="Quick actions">
+<button class="mi" role="menuitem" type="button" onClick="{{qa.event}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Add event</button>
+<sc-if value="{{m2}}" hint-placeholder-val="{{ true }}">
+<button class="mi" role="menuitem" type="button" onClick="{{qa.task}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg>Add task…</button>
+<button class="mi" role="menuitem" type="button" onClick="{{qa.expense}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a6 6 0 0 0 0-10"></path></svg>Add expense</button>
+</sc-if>
+<sc-if value="{{m3}}" hint-placeholder-val="{{ true }}">
+<button class="mi" role="menuitem" type="button" onClick="{{qa.guest}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg>Add guest</button>
+<button class="mi" role="menuitem" type="button" onClick="{{qa.invites}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Manage invitations</button>
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{ true }}"><button class="mi" role="menuitem" type="button" onClick="{{qa.website}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>Wedding website settings</button></sc-if>
+</sc-if>
+<sc-if value="{{m5}}" hint-placeholder-val="{{ true }}"><button class="mi" role="menuitem" type="button" onClick="{{qa.photos}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m17 8-5-5-5 5"></path><path d="M12 3v12"></path></svg>Upload photos</button></sc-if>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{m3}}" hint-placeholder-val="{{ true }}">
+<div class="pop-wrap">
+<button class="icon-btn" type="button" aria-haspopup="dialog" aria-expanded="{{notifOpen}}" aria-label="{{bellLabel}}" onClick="{{toggleNotif}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"></path><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"></path></svg><sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><span class="badge" aria-hidden="true">{{unread}}</span></sc-if></button>
+<sc-if value="{{menuNotif}}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="dialog" aria-label="Notifications">
+<div class="pop-h"><span>Notifications</span><sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><button class="text-btn" type="button" onClick="{{markRead}}">Mark all as read</button></sc-if></div>
+<sc-if value="{{hasNotifs}}" hint-placeholder-val="{{ true }}">
+<ul class="notif"><sc-for list="{{notifs}}" as="n" hint-placeholder-count="3"><li><span class="{{n.dot}}" aria-hidden="true"></span><div><b>{{n.t}}</b><span class="ns">{{n.s}}</span></div></li></sc-for></ul>
+</sc-if>
+<sc-if value="{{noNotifs}}" hint-placeholder-val="{{ false }}"><div class="pop-empty">You're all caught up.</div></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<div class="pop-wrap">
+<button class="av-btn" type="button" aria-haspopup="menu" aria-expanded="{{profileOpen}}" aria-label="Account menu" onClick="{{toggleProfile}}"><span class="{{meAvCls}}">{{meInitials}}</span></button>
+<sc-if value="{{menuProfile}}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="menu" aria-label="Account" style="width: 260px">
+<div class="who-box"><span class="{{meAvCls}}">{{meInitials}}</span><div><b>{{meName}}</b><span class="em">{{meEmail}}</span><div><span class="role">{{meRole}}</span></div></div></div>
+<div class="mi-sep"></div>
+<a class="mi" role="menuitem" href="AccountSettingsMobile.dc.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Account settings</a>
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{ true }}"><button class="mi" role="menuitem" type="button" onClick="{{qa.settings}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>Wedding settings</button></sc-if>
+<div class="mi-sep"></div>
+<button class="mi" role="menuitem" type="button" onClick="{{signOut}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path></svg>Sign out</button>
+</div>
+</sc-if>
+</div>
+</div>
+</header>
+<main class="content" id="main">
+<div class="ac">
+<p class="ac-sub ac-lead">Settings for your own account, {{meName}}. They stay with you, whichever wedding you belong to.</p>
+<section class="ac-card" aria-labelledby="h-mem">
+<div class="ac-h"><h2 id="h-mem">Wedding membership</h2><p>Your account belongs to one wedding at a time.</p></div>
+<div class="ac-sec">
+<h3 class="ac-k">Current wedding</h3>
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><div class="skel" aria-hidden="true"><span class="sk w60" style="height: 22px"></span><span class="sk w80"></span><span class="sk w40"></span></div><span class="sr-only" role="status">Loading your membership</span></sc-if>
+<sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
+<div class="cur"><span class="cur-arch"><svg width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="#794457" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36V22a9 9 0 0 1 18 0v14"></path><path d="M15 36V22a9 9 0 0 1 18 0v14"></path><path d="M24 36V22a9 9 0 0 1 18 0v14"></path></g></svg></span>
+<div><div class="cur-n">Priya &amp; Rahul</div><div class="cur-m"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Saturday, 6 March 2027</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Jaipur</span></div></div>
+<div class="cur-r"><span class="{{roleCls}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>{{role}}</span><small>{{joined}}</small></div></div>
+<div class="facts">
+<div class="fact"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg><div><b>Your role: {{role}}</b>{{roleText}}</div></div>
+<div class="fact"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><div><b>{{orgLine}}</b>{{orgText}}</div></div>
+</div>
+</sc-if>
+</div>
+<div class="ac-sec">
+<h3 class="ac-k">Pending invitations</h3>
+<sc-if value="{{hasInvites}}" hint-placeholder-val="{{ true }}">
+<ul class="invs"><sc-for list="{{invs}}" as="v" hint-placeholder-count="1">
+<li class="inv"><span class="inv-arch"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="#794457" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36V22a9 9 0 0 1 18 0v14"></path><path d="M15 36V22a9 9 0 0 1 18 0v14"></path><path d="M24 36V22a9 9 0 0 1 18 0v14"></path></g></svg></span><div><div class="inv-n">{{v.names}}</div><div class="inv-m"><span>{{v.date}}</span><span class="sep" aria-hidden="true">·</span><span>Invited by <b>{{v.by}}</b></span><span class="{{v.roleCls}}">{{v.role}}</span></div></div>
+<a class="btn btn-outline btn-sm" href="{{v.href}}" aria-label="{{v.aria}}">View invitation</a></li>
+</sc-for></ul>
+</sc-if>
+<sc-if value="{{noInvites}}" hint-placeholder-val="{{ false }}"><div class="inv-empty"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span><b>No pending invitations.</b> When an admin of another wedding invites priya@example.com, it shows here.</span></div></sc-if>
+</div>
+<div class="ac-sec">
+<h3 class="ac-k">Leave or remove</h3>
+<sc-if value="{{canLeave}}" hint-placeholder-val="{{ false }}">
+<div class="join-row mem-act"><div><b>Leave this wedding</b><span>Only your membership ends. Priya &amp; Rahul's wedding and its records stay with {{othersNames}}.</span></div>
+<button class="btn btn-danger-o" type="button" onClick="{{openLeave}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5M21 12H9M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg>Leave wedding</button></div>
+</sc-if>
+<sc-if value="{{canRemove}}" hint-placeholder-val="{{ true }}">
+<div class="join-row mem-act"><div><b>Remove this wedding</b><span>You're its only organiser, so there's no one to leave it to. To join another wedding, remove this one first.</span></div>
+<button class="btn btn-danger-o" type="button" onClick="{{openRemove}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Remove wedding</button></div>
+</sc-if>
+<sc-if value="{{blocked}}" hint-placeholder-val="{{ false }}">
+<div class="join-row mem-act"><div><b>Leave this wedding</b><span>Not available while you're the only admin.</span></div>
+<button class="btn btn-danger-o" type="button" disabled aria-describedby="blk"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5M21 12H9M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg>Leave wedding</button></div>
+<div class="al al-warn" id="blk" role="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><div><b>Another admin is needed before you can leave</b><p>You're the only admin, and Rahul Malhotra and Neha Kapoor still plan this wedding as managers. Another eligible admin must be in place before you can leave. Nothing is changed or deleted automatically.</p>
+<div class="al-acts"><button type="button" onClick="{{qa.organizers}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Manage organisers</button><button type="button" onClick="{{qa.settings}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>Wedding Settings</button></div></div></div>
+</sc-if>
+</div>
+<div class="ac-sec">
+<div class="join-row"><div><b>Join another wedding</b><span>An account belongs to one wedding at a time. To accept an invitation, first leave or remove Priya &amp; Rahul's wedding. Joining is a separate step afterwards.</span></div>
+<a class="btn btn-outline" href="{{joinHref}}">Join another wedding</a></div>
+</div>
+</section>
+<div class="ws-note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><span><b>Looking for Wedding Settings?</b> They apply to the whole wedding, so only admins can change them. <sc-if value="{{isAdmin}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{qa.settings}}">Open Wedding Settings</button></sc-if></span></div>
+</div>
+<sc-if value="{{dlgOpen}}" hint-placeholder-val="{{ false }}">
+<div class="dlg-bg" onClick="{{bgClick}}">
+<div class="dlg" role="{{dlgRole}}" aria-modal="true" aria-labelledby="dlg-h" aria-describedby="dlg-d" onClick="{{stop}}">
+<sc-if value="{{phaseAsk}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{isLeave}}" hint-placeholder-val="{{ true }}">
+<span class="dlg-ic leave"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5M21 12H9M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg></span>
+<h2 id="dlg-h">Leave Priya &amp; Rahul's wedding?</h2>
+<p class="dlg-lead" id="dlg-d">Here's what happens when you leave:</p>
+<ul class="pts">
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>Only your membership is removed. The wedding isn't deleted.</span></li>
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>You'll lose access to the wedding.</span></li>
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>Its planning records stay available to the remaining organisers, {{othersNames}}.</span></li>
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>Afterwards, you can accept another invitation. That's a separate step.</span></li>
+</ul>
+</sc-if>
+<sc-if value="{{isRemove}}" hint-placeholder-val="{{ false }}">
+<span class="dlg-ic danger"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
+<h2 id="dlg-h">Remove Priya &amp; Rahul's wedding?</h2>
+<p class="dlg-lead" id="dlg-d">You're its only organiser. Removing it is permanent.</p>
+<div class="al al-err" role="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4M12 17h.01"></path></svg><div><b>This can't be undone</b><ul class="pts">
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg><span>The wedding will be removed.</span></li>
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg><span>Its existing records will no longer be accessible.</span></li>
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg><span>Planning data won't transfer to another wedding.</span></li>
+<li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg><span>The wedding can't be restored through the app.</span></li></ul></div></div>
+<label class="ack"><input type="checkbox" checked="{{ack}}" onChange="{{onAck}}" disabled="{{busy}}"><span>I understand that Priya &amp; Rahul's wedding will be removed permanently.</span></label>
+</sc-if>
+<div aria-live="polite"><sc-if value="{{failed}}" hint-placeholder-val="{{ false }}"><div class="al al-err" role="alert"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><div><b>{{failTitle}}</b><p>{{failBody}}</p></div></div></sc-if></div>
+<div class="dlg-acts">
+<button class="btn btn-ghost" type="button" onClick="{{cancel}}" disabled="{{busy}}">Cancel</button>
+<button class="{{goCls}}" type="button" onClick="{{go}}" disabled="{{goDisabled}}" aria-busy="{{busyStr}}"><sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><span class="spin" aria-hidden="true"></span></sc-if><span>{{goLabel}}</span></button>
+</div>
+</sc-if>
+<sc-if value="{{phaseDone}}" hint-placeholder-val="{{ false }}">
+<div class="dlg-done" role="status">
+<span class="dlg-ic ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<h2 id="dlg-h">{{doneTitle}}</h2>
+<p class="dlg-lead" id="dlg-d">You no longer belong to a wedding. {{doneNext}}</p>
+<div class="dlg-acts">
+<sc-if value="{{hasInvites}}" hint-placeholder-val="{{ true }}"><a class="btn btn-primary" href="{{resumeHref}}">Continue to your invitation</a></sc-if>
+<sc-if value="{{noInvites}}" hint-placeholder-val="{{ false }}"><a class="btn btn-primary" href="{{waitHref}}">Wait for an invitation</a><a class="btn btn-ghost" href="{{setupHref}}">Set up a new wedding</a></sc-if>
+</div>
+<p class="dlg-note">In the app, this step leads straight on.</p>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+</main>
+</div>
+</div>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>{{toast}}</span></div></sc-if>
+<sc-if value="{{devPanel}}" hint-placeholder-val="{{ false }}">
+<aside class="dev" aria-label="Design-review state controls, not part of the product">
+<div class="dev-head"><span class="dev-tag"><i></i>Design review · Account settings</span><button class="dev-x" type="button" aria-label="Collapse state controls" aria-expanded="true" onClick="{{toggleDev}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div>
+<div class="dev-body">
+<div class="dev-row"><label for="d-mem">Your membership</label><select id="d-mem" value="{{mem}}" onChange="{{onMem}}"><option value="soleData">Admin · only organiser</option><option value="adminOthers">Admin · with another admin</option><option value="soleAdmin">Admin · only admin, with managers</option><option value="manager">Manager</option></select></div>
+<div class="dev-row"><label for="d-inv">Pending invitations</label><select id="d-inv" value="{{inv}}" onChange="{{onInv}}"><option value="one">One</option><option value="two">Two</option><option value="none">None</option></select></div>
+<div class="dev-row"><label for="d-dlg">Leave / remove</label><select id="d-dlg" value="{{dlgPreset}}" onChange="{{onDlgPreset}}"><option value="">No dialog</option><option value="leave">Leave · confirm</option><option value="leaveBusy">Leave · leaving</option><option value="leaveFail">Leave · failed</option><option value="leaveDone">Leave · done</option><option value="remove">Remove · confirm</option><option value="removeBusy">Remove · removing</option><option value="removeFail">Remove · failed</option><option value="removeDone">Remove · done</option></select></div>
+<div class="dev-row"><label for="d-res">Next leave / remove result</label><select id="d-res" value="{{nextResult}}" onChange="{{onNext}}"><option value="ok">Succeeds</option><option value="fail">Fails</option></select></div>
+<div class="dev-row"><label for="d-load">Loading</label><select id="d-load" value="{{loadStr}}" onChange="{{onLoad}}"><option value="no">Loaded</option><option value="yes">Loading skeleton</option></select></div>
+<p style="margin: 10px 0 0; font-size: 12px; color: #C9BEB6">View invitation opens it in the Join a wedding flow, which asks you to leave or remove this wedding first. After leaving or removing, “Continue to your invitation” opens it ready to accept; with no invitations, the waiting state or wedding setup. Cancel shows a “nothing changed” toast.</p>
+<div class="dev-foot"><span>Never rendered in production builds.</span></div>
+</div>
+</aside>
+</sc-if>
+<sc-if value="{{devChip}}" hint-placeholder-val="{{ false }}"><button class="dev-chip" type="button" aria-expanded="false" aria-label="Open design-review state controls" onClick="{{toggleDev}}"><i></i>Review · States</button></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"devTools":{"editor":"boolean","default":true,"section":"Design review"},"devPanelOpen":{"editor":"boolean","default":false,"section":"Design review"},"startCollapsed":{"editor":"boolean","default":false,"section":"Design review"},"$preview":{"width":390,"height":1360}}'>
+var LINKS = {"join": "JoinWeddingSettingsMobile.dc.html", "switch": "JoinWeddingSwitchMobile.dc.html", "resume": "JoinWeddingResumeMobile.dc.html", "wait": "JoinWeddingMobile.dc.html", "setup": "OnboardingMobile.dc.html"};
+var INV = {
+  ak: { names: 'Ananya & Kabir', date: '14 Feb 2027 · Udaipur', by: 'Ananya Sharma', role: 'Manager' },
+  md: { names: 'Meera & Dev', date: '20 Nov 2027', by: 'Dev Khanna', role: 'Admin' }
+};
+var SETS = { none: [], one: ['ak'], two: ['ak', 'md'] };
+var MEM = {
+  soleData: { role: 'Admin', org: 'Only you', orgText: 'No one else organises this wedding yet.', elig: 'remove' },
+  adminOthers: { role: 'Admin', org: 'You and 2 others', orgText: 'Rahul Malhotra (admin) and Neha Kapoor (manager).', elig: 'leave' },
+  soleAdmin: { role: 'Admin', org: 'You and 2 managers', orgText: 'Rahul Malhotra and Neha Kapoor. You are the only admin.', elig: 'blocked' },
+  manager: { role: 'Manager', org: 'You and 2 others', orgText: 'Rahul Malhotra (admin) and Neha Kapoor (manager).', elig: 'leave' }
+};
+var ROLE_TEXT = { Admin: 'You can do everything, including organisers and wedding settings.', Manager: 'You plan events, tasks, expenses, guests and vendors. Admins manage organisers and settings.' };
+var NOTIFS = [{ t: 'Rahul added the Mehendi venue', s: '1h ago' }, { t: 'Task due in 3 days: Book the photographer', s: 'Yesterday' }];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mem: 'soleData', inv: 'one', loading: false, dlg: null, phase: 'ask', ack: false, failed: false, busy: false, nextResult: 'ok', dlgPreset: '', devOpen: (props && props.devPanelOpen) ?? false, collapsed: (props && props.startCollapsed) ?? false, menu: null, toast: '' };
+  }
+  componentWillUnmount() { if (this._toast) clearTimeout(this._toast); if (this._t) clearTimeout(this._t); }
+  openDlg(kind) { this.setState({ dlg: kind, phase: 'ask', ack: false, failed: false, busy: false, menu: null, dlgPreset: kind }); }
+  cancel() { if (this.state.busy) return; this.setState({ dlg: null, dlgPreset: '' }); this.say("Nothing changed. You're still in Priya & Rahul's wedding."); }
+  go() {
+    var st = this.state;
+    if (st.busy || (st.dlg === 'remove' && !st.ack)) return;
+    this.setState({ busy: true, failed: false });
+    if (this._t) clearTimeout(this._t);
+    this._t = setTimeout(() => {
+      this._t = null;
+      if (this.state.nextResult === 'fail') this.setState({ busy: false, failed: true });
+      else this.setState({ busy: false, phase: 'done' });
+    }, 1200);
+  }
+  dlgPreset(v) {
+    if (this._t) { clearTimeout(this._t); this._t = null; }
+    if (!v) { this.setState({ dlg: null, dlgPreset: '' }); return; }
+    var kind = v.indexOf('remove') === 0 ? 'remove' : 'leave';
+    var mem = kind === 'remove' ? 'soleData' : (this.state.mem === 'manager' ? 'manager' : 'adminOthers');
+    this.setState({ dlgPreset: v, mem: mem, dlg: kind, phase: /Done$/.test(v) ? 'done' : 'ask', busy: /Busy$/.test(v), failed: /Fail$/.test(v), ack: kind === 'remove' && v !== 'remove' });
+  }
+  say(t) { if (this._toast) clearTimeout(this._toast); this.setState({ toast: t, menu: null }); this._toast = setTimeout(() => this.setState({ toast: '' }), 3000); }
+  renderVals() {
+    var st = this.state || {}, m = MEM[st.mem] || MEM.soleData, menu = st.menu, admin = m.role === 'Admin', leave = st.dlg === 'leave', ask = st.phase !== 'done';
+    var go = (t) => () => this.say(t);
+    var list = SETS[st.inv] || [];
+    var unread = st.notifRead ? 0 : NOTIFS.length;
+    return {
+      sideCls: 'side' + (st.collapsed ? ' collapsed' : '') + (st.drawer ? ' open' : ''), drawer: !!st.drawer, drawerExpanded: st.drawer ? 'true' : 'false',
+      openDrawer: () => this.setState({ drawer: true, menu: null }), closeDrawer: () => this.setState({ drawer: false }),
+      toggleCollapse: () => this.setState({ collapsed: !this.state.collapsed }), collapseLabel: st.collapsed ? 'Expand sidebar' : 'Collapse sidebar', collapseText: st.collapsed ? 'Expand' : 'Collapse sidebar',
+      sideExpanded: st.collapsed ? 'false' : 'true', sideExpandedBool: !st.collapsed, collapsedBool: !!st.collapsed,
+      meName: 'Priya Malhotra', meInitials: 'PM', meEmail: 'priya@example.com', meRole: m.role, meAvCls: 'av a2',
+      m2: true, m3: true, m5: true, isAdmin: admin, adminGroup: true,
+      menuQuick: menu === 'quick', menuNotif: menu === 'notif', menuProfile: menu === 'profile',
+      quickOpen: menu === 'quick' ? 'true' : 'false', notifOpen: menu === 'notif' ? 'true' : 'false', profileOpen: menu === 'profile' ? 'true' : 'false',
+      toggleQuick: () => this.setState({ menu: this.state.menu === 'quick' ? null : 'quick' }), toggleNotif: () => this.setState({ menu: this.state.menu === 'notif' ? null : 'notif' }), toggleProfile: () => this.setState({ menu: this.state.menu === 'profile' ? null : 'profile' }),
+      unread: String(unread), hasUnread: unread > 0, bellLabel: unread ? 'Notifications, ' + unread + ' unread' : 'Notifications',
+      notifs: NOTIFS.map(function (n) { return { t: n.t, s: n.s, dot: 'dot' + (st.notifRead ? ' read' : '') }; }), hasNotifs: true, noNotifs: false, markRead: () => this.setState({ notifRead: true }),
+      signOut: go('Signing you out…'),
+      qa: { event: go('Opening “Add event”…'), task: go('Opening “Add task”…'), expense: go('Opening “Add expense”…'), guest: go('Opening “Add guest”…'), invites: go('Opening invitations…'), website: go('Opening website settings…'), photos: go('Opening photo upload…'), profile: go(''), settings: go('Opening Wedding Settings…'), organizers: go('Opening Organizers…') },
+      onKey: (e) => { if (!e || e.key !== 'Escape') return; if (this.state.dlg) { if (this.state.phase === 'ask') this.cancel(); return; } this.setState({ menu: null, drawer: false }); },
+      loading: !!st.loading, ready: !st.loading,
+      role: m.role, roleCls: 'role' + (admin ? ' admin' : ''), roleText: ROLE_TEXT[m.role], joined: 'Joined 18 Nov 2026', orgLine: 'Organisers: ' + m.org, orgText: m.orgText,
+      hasInvites: list.length > 0, noInvites: !list.length,
+      invs: list.map(function (k) { var x = INV[k]; return { names: x.names, date: x.date, by: x.by, role: x.role, roleCls: 'role' + (x.role === 'Admin' ? ' admin' : ''), href: LINKS.switch, aria: 'View invitation to ' + x.names + "'s wedding" }; }),
+      joinHref: LINKS.join, resumeHref: LINKS.resume, waitHref: LINKS.wait, setupHref: LINKS.setup,
+      canLeave: m.elig === 'leave', canRemove: m.elig === 'remove', blocked: m.elig === 'blocked',
+      othersNames: 'Rahul Malhotra and Neha Kapoor',
+      openLeave: () => this.openDlg('leave'), openRemove: () => this.openDlg('remove'),
+      dlgOpen: !!st.dlg, dlgRole: ask ? 'alertdialog' : 'dialog', isLeave: leave, isRemove: st.dlg === 'remove', phaseAsk: ask, phaseDone: !ask,
+      bgClick: () => { if (this.state.phase === 'ask') this.cancel(); }, stop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+      ack: !!st.ack, onAck: () => this.setState({ ack: !this.state.ack }), busy: !!st.busy, busyStr: st.busy ? 'true' : 'false', failed: !!st.failed && !st.busy,
+      failTitle: leave ? "We couldn't remove your membership" : "We couldn't remove the wedding",
+      failBody: leave ? "You're still in Priya & Rahul's wedding and nothing changed. Please try again." : "Nothing changed. Priya & Rahul's wedding and its records are still here. Please try again.",
+      cancel: () => this.cancel(), go: () => this.go(), goDisabled: !!st.busy || (st.dlg === 'remove' && !st.ack),
+      goCls: 'btn btn-danger' + (st.busy ? ' is-busy' : ''), goLabel: leave ? (st.busy ? 'Leaving…' : 'Leave wedding') : (st.busy ? 'Removing…' : 'Remove wedding'),
+      doneTitle: leave ? "You've left Priya & Rahul's wedding." : "Priya & Rahul's wedding has been removed.",
+      doneNext: list.length ? (list.length > 1 ? 'Your invitations are still waiting. Accepting one is a separate step.' : "Ananya Sharma's invitation to Ananya & Kabir's wedding is still waiting. Accepting it is a separate step.") : 'When an admin of another wedding invites priya@example.com, you can accept it then. Or set up a new wedding of your own.',
+      dlgPreset: st.dlgPreset, nextResult: st.nextResult, onDlgPreset: (e) => this.dlgPreset(e.target.value), onNext: (e) => this.setState({ nextResult: e.target.value }),
+      hasToast: !!st.toast, toast: st.toast,
+      devPanel: (this.props.devTools ?? true) && !!st.devOpen, devChip: (this.props.devTools ?? true) && !st.devOpen, toggleDev: () => this.setState({ devOpen: !this.state.devOpen }),
+      mem: st.mem, inv: st.inv, loadStr: st.loading ? 'yes' : 'no',
+      onMem: (e) => this.setState({ mem: e.target.value, dlg: null, dlgPreset: '' }), onInv: (e) => this.setState({ inv: e.target.value }), onLoad: (e) => this.setState({ loading: e.target.value === 'yes' })
+    };
+  }
+}
+</script>
+</body>
+</html>

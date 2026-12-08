@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make My Marriage — Add event (desktop)</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FCFAF8;color:#302D2E;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#794457}a:hover{color:#5E3343}
+:focus-visible{outline:2px solid #794457;outline-offset:2px}
+button{font-family:inherit}
+.ic{width:18px;height:18px;flex:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.app{display:grid;grid-template-columns:auto minmax(0,1fr);min-height:100vh;background:#FCFAF8}
+/* sidebar */
+.side{position:sticky;top:0;height:100vh;width:256px;display:flex;flex-direction:column;background:#fff;border-right:1px solid #EAE3DC;transition:width .2s ease;z-index:30}
+.side-head{display:flex;align-items:center;gap:12px;padding:20px 18px 16px;min-height:76px}
+.side-logo{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#F5EAED;flex:none}
+.ws{min-width:0}
+.ws-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:600;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-sub{font-size:12.5px;color:#6B6265;margin-top:2px;white-space:nowrap}
+.icon-btn.side-close{display:none;margin-left:auto}
+.nav{flex:1;overflow-y:auto;padding:4px 12px 12px}
+.nav-g{padding-top:14px}
+.nav-l{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B6265;padding:0 12px 6px}
+.nav-i{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 12px;border-radius:9px;border:0;background:transparent;color:#4A4447;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;text-align:left;transition:background-color .15s ease,color .15s ease}
+.nav-i:hover{background:#F6F2EE;color:#302D2E}
+.nav-i.on{background:#F5EAED;color:#794457;font-weight:700}
+.nav-i .ic{width:18px;height:18px}
+.nav-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-foot{padding:12px;border-top:1px solid #EFE8E2;display:grid;gap:4px}
+.me{display:flex;align-items:center;gap:10px;padding:8px 6px 4px 8px}
+.me-t{min-width:0;flex:1}
+.me-n{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-r{font-size:12px;color:#6B6265}
+.side.collapsed{width:76px}
+.side.collapsed .ws,.side.collapsed .nav-t,.side.collapsed .me-t,.side.collapsed .me .icon-btn{display:none}
+.side.collapsed .nav-l{font-size:0;padding:0;margin:4px 14px 8px;height:1px;background:#EFE8E2}
+.side.collapsed .nav-i{justify-content:center;padding:0}
+.side.collapsed .side-head{justify-content:center;padding-left:0;padding-right:0}
+.side.collapsed .me{justify-content:center;padding:8px 0 4px}
+.backdrop{display:none}
+/* avatars */
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:none}
+.a1{background:#EBD8DB;color:#794457}.a2{background:#DED5CD;color:#302D2E}.a3{background:#794457;color:#fff}.a4{background:#302D2E;color:#fff}.a5{background:#F2EDE8;color:#4A4447;border:1px solid #DED5CD}
+/* header */
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:25;height:64px;display:flex;align-items:center;gap:12px;padding:0 28px;background:rgba(252,250,248,.94);border-bottom:1px solid #EAE3DC;backdrop-filter:blur(6px)}
+.icon-btn.menu-toggle{display:none}
+.top-title{flex:1;min-width:0}
+.top-title h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{position:relative;width:40px;height:40px;border-radius:10px;border:1px solid #DED5CD;background:#fff;color:#4A4447;display:grid;place-items:center;cursor:pointer;flex:none;transition:background-color .15s ease,border-color .15s ease}
+.icon-btn:hover{background:#F6F2EE;border-color:#C9BEB6}
+.icon-btn.sm{width:34px;height:34px;border-radius:9px}
+.icon-btn.sm .ic{width:16px;height:16px}
+.badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#794457;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #FCFAF8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid transparent;font:600 14px/1 Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.btn .ic{width:16px;height:16px}
+.btn-primary{background:#794457;color:#fff}
+.btn-primary:hover{background:#673848;color:#fff}
+.btn-primary:active{background:#5E3343}
+.btn-primary:disabled{cursor:progress;opacity:.85}
+.btn-outline{background:#fff;color:#302D2E;border-color:#8C7F84}
+.btn-outline:hover{border-color:#302D2E;color:#302D2E}
+.btn-sm{min-height:34px;padding:0 12px;font-size:13px;border-radius:9px}
+.av-btn{border:0;background:transparent;padding:0;border-radius:50%;cursor:pointer}
+.av-btn .av{width:38px;height:38px;font-size:12.5px}
+.pop-wrap{position:relative}
+.pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:300px;max-width:calc(100vw - 24px);background:#fff;border:1px solid #E6DED6;border-radius:12px;box-shadow:0 24px 48px -24px rgba(48,45,46,.4);padding:6px;animation:pop .16s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pop-h{padding:10px 12px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B6265;display:flex;justify-content:space-between;align-items:center}
+.mi{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 12px;border:0;background:transparent;border-radius:8px;font-size:14px;font-weight:500;color:#302D2E;cursor:pointer;text-align:left;text-decoration:none}
+.mi:hover,.mi:focus-visible{background:#F6F2EE}
+.mi .ic{width:17px;height:17px;color:#6B6265}
+.mi-sep{height:1px;background:#EFE8E2;margin:6px 4px}
+.who-box{display:flex;gap:12px;align-items:center;padding:10px 12px}
+.who-box b{display:block;font-size:14px}
+.who-box .em{display:block;font-size:12.5px;color:#6B6265}
+.role{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;color:#794457;background:#F5EAED;border-radius:6px;padding:2px 7px;margin-top:3px}
+.notif{list-style:none;margin:0;padding:0}
+.notif li{display:flex;gap:10px;padding:10px 12px;border-radius:8px}
+.notif .dot{width:8px;height:8px;border-radius:50%;background:#794457;margin-top:6px;flex:none}
+.notif .dot.read{background:#DED5CD}
+.notif b{display:block;font-size:13.5px;font-weight:600;line-height:1.4}
+.notif .ns{font-size:12.5px;color:#6B6265}
+.text-btn{border:0;background:none;padding:4px 6px;border-radius:6px;font:600 12.5px Manrope,system-ui,sans-serif;color:#794457;cursor:pointer;text-transform:none;letter-spacing:0}
+.text-btn:hover{text-decoration:underline}
+.pop-empty{padding:16px 12px;font-size:13.5px;color:#6B6265}
+/* content */
+.content{padding:24px 28px 48px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.card{position:relative;background:#fff;border:1px solid #EAE3DC;border-radius:12px;padding:20px;min-width:0;display:flex;flex-direction:column;animation:rise .4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;min-height:34px}
+.card-t{margin:0;font-size:15px;font-weight:700;letter-spacing:-.005em}
+.card-a{display:flex;align-items:center;gap:6px}
+.link{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 4px;border-radius:6px;font-size:13.5px;font-weight:600;color:#794457;text-decoration:none;white-space:nowrap}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+.link .ic{width:15px;height:15px}
+.muted{color:#6B6265}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.chip-next{background:#F5EAED;color:#794457}
+.chip-today{background:#E6F0EA;color:#2F6B4F}
+.chip-tag{background:#F2EDE8;color:#4A4447}
+.chip-ev{display:inline-flex;align-items:center;font-size:12px;font-weight:600;color:#4A4447;background:#F2EDE8;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.bar{height:6px;border-radius:6px;background:#F0EAE4;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:6px;background:#794457}
+.bar.over span{background:#B42318}
+.empty{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:8px 0}
+.empty-ic{width:40px;height:40px;border-radius:10px;background:#F2EDE8;color:#794457;display:grid;place-items:center;margin-bottom:6px}
+.empty-ic .ic{width:19px;height:19px}
+.empty b{font-size:15px}
+.empty p{margin:0 0 8px;font-size:13.5px;line-height:1.55;color:#6B6265;max-width:46ch}
+/* skeleton */
+.skel{display:grid;gap:12px;flex:1;align-content:start}
+.sk{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#F2EDE8 25%,#F8F5F2 50%,#F2EDE8 75%);background-size:200% 100%;animation:shimmer 1.4s ease-in-out infinite}
+.sk.t{height:14px;width:40%}.sk.w80{width:80%}.sk.w60{width:60%}.sk.w40{width:40%}.sk.big{height:120px;border-radius:10px}.sk.mid{height:64px;border-radius:10px}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+/* error inside a card */
+.c-err{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+.c-err .e-ic{width:40px;height:40px;border-radius:10px;background:#FEF3F2;color:#B42318;display:grid;place-items:center;margin-bottom:6px}
+.c-err b{font-size:15px}
+.c-err p{margin:0 0 8px;font-size:13.5px;color:#6B6265;line-height:1.5}
+.spin{width:16px;height:16px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* page states */
+.page-err{display:flex;justify-content:center;padding:64px 0}
+.pe{max-width:440px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pe .e-ic{width:52px;height:52px;border-radius:14px;background:#FEF3F2;color:#B42318;display:grid;place-items:center;margin-bottom:8px}
+.pe h2{margin:0;font-size:20px}
+.pe p{margin:0 0 12px;font-size:14.5px;color:#6B6265;line-height:1.55}
+.pe code{font-family:inherit;font-size:12.5px;color:#6B6265;margin-bottom:8px}
+.banner{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:12px;border:1px solid #F0D3A1;background:#FFF7E8;color:#8A5A12;margin-bottom:20px}
+.banner .ic{margin-top:2px}
+.banner b{display:block;font-size:14px}
+.banner .bt{font-size:13.5px;color:#4A4447;line-height:1.5}
+.banner .btn{margin-left:auto;background:#fff;border-color:currentColor;color:inherit}
+.revoked{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#F2EDE8}
+.rv{max-width:460px;background:#fff;border:1px solid #E6DED6;border-radius:12px;padding:40px;box-shadow:0 30px 60px -36px rgba(73,44,55,.3)}
+.rv h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:36px;line-height:1.05;margin:20px 0 10px}
+.rv p{margin:0 0 24px;font-size:15px;line-height:1.6;color:#6B6265}
+.rv-actions{display:flex;gap:10px;flex-wrap:wrap}
+/* modal + toast */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(48,45,46,.35);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{width:100%;max-width:420px;background:#fff;border-radius:12px;border:1px solid #E6DED6;box-shadow:0 30px 60px -20px rgba(48,45,46,.45);padding:24px;animation:pop .18s ease both}
+.modal h2{margin:0;font-size:18px}
+.modal p{margin:6px 0 16px;font-size:14px;color:#6B6265;line-height:1.5}
+.ev-pick{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:6px}
+.ev-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;padding:0 14px;border:1px solid #DED5CD;border-radius:10px;background:#fff;font:600 14px Manrope,system-ui,sans-serif;color:#302D2E;cursor:pointer;text-align:left}
+.ev-opt:hover{border-color:#8C7F84}
+.ev-opt.on{border-color:#794457;box-shadow:0 0 0 1px #794457;background:#FCF7F8}
+.ev-opt small{font-weight:500;color:#6B6265}
+.modal-a{display:flex;justify-content:flex-end;gap:8px}
+.toast{position:fixed;right:20px;bottom:20px;z-index:80;display:flex;align-items:center;gap:10px;max-width:360px;padding:12px 16px;border-radius:12px;background:#302D2E;color:#fff;font-size:14px;font-weight:500;box-shadow:0 20px 40px -16px rgba(0,0,0,.45);animation:pop .2s ease both}
+.toast .ic{width:16px;height:16px;color:#EBD8DB}
+/* dev panel (design review only) */
+.dev{position:fixed;left:16px;bottom:16px;z-index:100;width:360px;max-width:calc(100vw - 32px);background:#1F1D1E;color:#EFE8E2;border:1px dashed rgba(235,216,219,.45);border-radius:12px;box-shadow:0 24px 48px -20px rgba(0,0,0,.5);font:500 13px/1.4 Manrope,system-ui,sans-serif}
+.dev-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 14px}
+.dev-tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#F5EAED}
+.dev-tag i,.dev-chip i{display:block;width:8px;height:8px;border-radius:2px;background:#E8A33D}
+.dev-x{min-width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#EFE8E2;display:grid;place-items:center;cursor:pointer}
+.dev-body{max-height:min(66vh,620px);overflow:auto;padding:4px 14px 14px;border-top:1px solid rgba(255,255,255,.1)}
+.dev-h{margin:14px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C9BEB6}
+.dev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.dev-btn{min-height:32px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#EFE8E2;font:600 12.5px/1.25 Manrope,system-ui,sans-serif;text-align:left;cursor:pointer}
+.dev-btn:hover{background:rgba(255,255,255,.1)}
+.dev-btn.on{background:#F5EAED;border-color:#F5EAED;color:#302D2E}
+.dev-row{display:grid;gap:4px;margin-top:8px}
+.dev-row label{font-size:12px;color:#C9BEB6}
+.dev select{width:100%;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#2B2829;color:#EFE8E2;font:500 13px Manrope,system-ui,sans-serif;padding:0 8px}
+.dev-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:#C9BEB6}
+.dev-chip{position:fixed;left:16px;bottom:16px;z-index:100;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px dashed rgba(235,216,219,.5);background:#1F1D1E;color:#F5EAED;font:700 12px/1 Manrope,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 24px -12px rgba(0,0,0,.5)}
+
+/* events workspace */
+.content{padding:24px 28px 56px}
+.ev-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.ev-head-t{flex:1;min-width:240px}
+.ev-title{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;font-weight:500;line-height:1.05;letter-spacing:-.01em}
+.ev-title em{font-style:italic;color:#794457}
+.ev-sub{margin:6px 0 0;font-size:14px;color:#6B6265}
+.ev-head-a{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filters{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#F2EDE8;margin-bottom:6px;flex-wrap:wrap}
+.flt{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:0;border-radius:9px;background:transparent;font:600 14px Manrope,system-ui,sans-serif;color:#4A4447;cursor:pointer}
+.flt:hover{color:#302D2E;background:rgba(255,255,255,.55)}
+.flt.on{background:#fff;color:#302D2E;box-shadow:0 1px 2px rgba(48,45,46,.1)}
+.flt .n{font-size:12px;font-weight:700;color:#6B6265;font-variant-numeric:tabular-nums}
+.flt.on .n{color:#794457}
+/* completion reminder */
+.remind{position:sticky;top:76px;z-index:15;display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:12px 14px 12px 16px;border-radius:12px;border:1px solid #EFD9AE;background:#FFF8EA;box-shadow:0 -12px 0 0 #FCFAF8,0 10px 24px -20px rgba(138,90,18,.6)}
+.remind > .ic{color:#8A5A12;width:20px;height:20px}
+.remind-t{flex:1;min-width:0;font-size:14px;line-height:1.45;color:#4A4447}
+.remind-t b{color:#302D2E;font-weight:700}
+.remind-a{display:flex;gap:8px;flex:none}
+.remind .btn-outline{background:transparent;border-color:#C9A66B;color:#5E4313}
+.remind .btn-outline:hover{background:#FFF1D6;border-color:#8A5A12}
+/* date groups */
+.groups{display:flex;flex-direction:column;gap:30px;margin-top:22px}
+.grp-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #EAE3DC}
+.grp-d{margin:0;font-size:16px;font-weight:700;letter-spacing:-.005em}
+.grp-n{font-size:13.5px;color:#6B6265}
+.grp-h .chip{align-self:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:18px;align-items:start}
+/* event card */
+.ev-card{position:relative;background:#fff;border:1px solid #EAE3DC;border-radius:14px;min-width:0;animation:rise .4s ease both;transition:box-shadow .2s ease,border-color .2s ease}
+.ev-card:hover{border-color:#DCCFC6;box-shadow:0 18px 36px -28px rgba(73,44,55,.45)}
+.ev-cover{position:relative;aspect-ratio:16 / 9;border-radius:13px 13px 0 0;overflow:hidden;background-size:cover;background-position:center}
+.ev-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ev-card.is-done .ev-cover{filter:saturate(.75)}
+.cover-edit{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,.7);background:rgba(48,45,46,.72);color:#fff;font:600 13px Manrope,system-ui,sans-serif;cursor:pointer;opacity:0;transform:translateY(4px);transition:opacity .16s ease,transform .16s ease;backdrop-filter:blur(4px)}
+.cover-edit .ic{width:16px;height:16px}
+.ev-cover:hover .cover-edit,.cover-edit:focus-visible{opacity:1;transform:none}
+.cover-cam{display:none;position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:rgba(48,45,46,.6);color:#fff;place-items:center;cursor:pointer}
+.cover-cam .ic{width:16px;height:16px}
+@media (hover:none) and (pointer:coarse){.cover-edit{display:none}.cover-cam{display:grid}}
+.ev-body{padding:14px 16px 12px}
+.ev-top{display:flex;align-items:flex-start;gap:10px}
+.ev-ic{width:30px;height:30px;border-radius:8px;background:#F5EAED;color:#794457;display:grid;place-items:center;flex:none;margin-top:1px}
+.ev-ic .ic{width:16px;height:16px}
+.ev-nm{flex:1;min-width:0}
+.ev-name{margin:0;font-size:16px;font-weight:700;line-height:1.3;letter-spacing:-.005em}
+.ev-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.ev-chips:empty{display:none}
+.chip-on{background:#E6F0EA;color:#2F6B4F}
+.chip-on i{width:6px;height:6px;border-radius:50%;background:#3F8A63;display:block;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.chip-done{background:#F2EDE8;color:#4A4447}
+.chip-done .ic,.chip-arch .ic{width:12px;height:12px}
+.chip-arch{background:#EFEAE5;color:#4A4447}
+.ev-meta{display:flex;align-items:flex-start;gap:8px;margin-top:9px;font-size:13.5px;line-height:1.4;color:#4A4447}
+.ev-meta .ic{width:15px;height:15px;color:#6B6265;margin-top:1px}
+.ev-meta + .ev-meta{margin-top:6px}
+.ev-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid #F4EEE9}
+.view-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 6px;margin-left:-6px;border:0;border-radius:8px;background:none;font:600 13.5px Manrope,system-ui,sans-serif;color:#794457;cursor:pointer}
+.view-btn:hover{background:#F9F3F4}
+.view-btn .ic{width:15px;height:15px;transition:transform .15s ease}
+.view-btn:hover .ic{transform:translateX(2px)}
+.more-wrap{position:relative;flex:none}
+.more-btn{width:34px;height:34px;border-radius:9px;border:1px solid transparent;background:transparent;color:#4A4447;display:grid;place-items:center;cursor:pointer;margin:-4px -6px 0 0}
+.more-btn:hover,.more-btn[aria-expanded="true"]{background:#F6F2EE;border-color:#E6DED6}
+.more-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:45;width:220px;background:#fff;border:1px solid #E6DED6;border-radius:12px;box-shadow:0 24px 48px -24px rgba(48,45,46,.4);padding:6px;animation:pop .16s ease both}
+.mi.danger{color:#B42318}.mi.danger .ic{color:#B42318}
+/* empty, skeleton, errors */
+.ev-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:56px 20px;margin-top:22px;background:#fff;border:1px dashed #DCCFC6;border-radius:14px}
+.ev-empty .art{width:220px;max-width:70%;aspect-ratio:16 / 9;border-radius:12px;background-size:cover;background-position:center;margin-bottom:10px}
+.ev-empty h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:500;line-height:1.1}
+.ev-empty p{margin:0 0 10px;max-width:46ch;font-size:14.5px;line-height:1.55;color:#6B6265}
+.starts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+.start-chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #DED5CD;background:#fff;font:600 13px Manrope,system-ui,sans-serif;color:#302D2E;cursor:pointer}
+.start-chip:hover{border-color:#8C7F84}
+.start-chip .ic{width:15px;height:15px;color:#794457}
+.flt-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:22px;padding:24px;background:#fff;border:1px solid #EAE3DC;border-radius:14px}
+.flt-empty b{font-size:15px}
+.flt-empty p{margin:0 0 6px;font-size:14px;color:#6B6265;line-height:1.5}
+.sk-card{background:#fff;border:1px solid #EAE3DC;border-radius:14px;overflow:hidden}
+.sk-card .sk.cover{height:auto;aspect-ratio:16 / 9;border-radius:0}
+.sk-card .skel{padding:14px 16px 16px}
+/* archived view */
+.crumbs{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#6B6265;margin-bottom:14px;flex-wrap:wrap}
+.crumbs button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 8px;margin-left:-8px;border:0;border-radius:8px;background:none;font:600 13.5px Manrope,system-ui,sans-serif;color:#794457;cursor:pointer}
+.crumbs button:hover{background:#F9F3F4}
+.crumbs .ic{width:15px;height:15px}
+.crumbs .cur{color:#302D2E;font-weight:600}
+.note{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:12px;border:1px solid #E6DED6;background:#F7F3EF;color:#4A4447;font-size:14px;line-height:1.5}
+.note > .ic{margin-top:2px;color:#6B6265}
+.note b{color:#302D2E}
+.note .btn{margin-left:auto;flex:none}
+.note.ok{background:#F1F7F3;border-color:#CFE3D6}
+.note.ok > .ic{color:#2F6B4F}
+/* details page */
+.dt-head{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;padding:16px;background:#fff;border:1px solid #EAE3DC;border-radius:14px;animation:rise .4s ease both}
+.dt-cover{position:relative;min-height:200px;border-radius:10px;overflow:hidden;background-size:cover;background-position:center;align-self:stretch}
+.dt-main{min-width:0;display:flex;flex-direction:column;padding:4px 4px 4px 0}
+.dt-top{display:flex;align-items:flex-start;gap:12px}
+.dt-top .ev-ic{width:36px;height:36px;border-radius:10px}
+.dt-top .ev-ic .ic{width:18px;height:18px}
+.dt-name{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;font-weight:500;line-height:1.05;letter-spacing:-.01em}
+.dt-rows{display:grid;gap:14px;margin:18px 0 18px}
+.dt-row{display:flex;gap:12px;align-items:flex-start}
+.dt-row > .ic{width:18px;height:18px;color:#794457;margin-top:2px}
+.dt-row > div > b{display:block;font-size:15px;font-weight:600}
+.dt-row > div > span{display:block;font-size:14px;color:#6B6265;margin-top:2px;line-height:1.45}
+.dt-row .link{margin:4px 0 0 -4px}
+.dt-row .muted{font-style:italic}
+.dt-actions{display:flex;align-items:center;gap:8px;margin-top:auto;flex-wrap:wrap}
+.dt-stack{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.dt-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.dt-card{background:#fff;border:1px solid #EAE3DC;border-radius:14px;padding:20px 22px;min-width:0;animation:rise .4s ease both}
+.dt-card h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B6265}
+.dt-card h3 .ic{width:15px;height:15px;color:#794457}
+.dt-card p{margin:0;font-size:15px;line-height:1.65;color:#302D2E;white-space:pre-line}
+.dt-card p.empty-t{color:#6B6265;font-size:14px}
+.dt-card .text-btn{padding-left:0;margin-top:6px;font-size:13.5px}
+.mods-h{margin:8px 0 0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B6265}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.mod{background:#fff;border:1px solid #EAE3DC;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mod-k{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:#4A4447}
+.mod-ic{width:28px;height:28px;border-radius:8px;background:#F5EAED;color:#794457;display:grid;place-items:center;flex:none}
+.mod-ic .ic{width:15px;height:15px}
+.mod-v{font-size:20px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.mod-s{font-size:13px;color:#6B6265}
+.mod .link{align-self:flex-start;margin-left:-4px}
+.mod .bar{height:4px}
+/* drawer form */
+.dr-scrim{position:fixed;inset:0;z-index:60;background:rgba(48,45,46,.32);animation:fade .2s ease both}
+@keyframes fade{from{opacity:0}}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:61;width:520px;max-width:100vw;display:flex;flex-direction:column;background:#FCFAF8;border-left:1px solid #E6DED6;box-shadow:-24px 0 48px -24px rgba(48,45,46,.35);animation:slide .24s ease both}
+@keyframes slide{from{transform:translateX(24px);opacity:0}}
+.dr-head{display:flex;align-items:center;gap:12px;padding:18px 20px 16px 24px;border-bottom:1px solid #EAE3DC;background:#fff}
+.dr-head h2{flex:1;margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:500;line-height:1.1}
+.dr-body{flex:1;overflow-y:auto;padding:20px 24px 28px;display:flex;flex-direction:column;gap:18px}
+.dr-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:14px 24px;border-top:1px solid #EAE3DC;background:#fff}
+.dr-foot .hint{margin-right:auto}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lbl{font-size:14px;font-weight:600;color:#302D2E}
+.lbl .req{color:#B42318;margin-left:2px}
+.lbl .opt{font-weight:500;color:#6B6265;margin-left:6px;font-size:13px}
+.inp{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid #8C7F84;background:#fff;font:500 15px Manrope,system-ui,sans-serif;color:#302D2E}
+.inp:hover{border-color:#5E5458}
+.inp:focus{outline:none;border-color:#794457;box-shadow:0 0 0 3px rgba(121,68,87,.18)}
+textarea.inp{min-height:96px;resize:vertical;line-height:1.5}
+.fld.bad .inp{border-color:#B42318}
+.fld.bad .inp:focus{box-shadow:0 0 0 3px rgba(180,35,24,.15)}
+.ferr{display:flex;align-items:flex-start;gap:6px;margin:0;font-size:13.5px;font-weight:500;color:#B42318;line-height:1.4}
+.ferr .ic{width:15px;height:15px;margin-top:1px}
+.hint{margin:0;font-size:13px;color:#6B6265;line-height:1.45}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.preset{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #DED5CD;background:#fff;font:600 13px Manrope,system-ui,sans-serif;color:#302D2E;cursor:pointer}
+.preset:hover{border-color:#8C7F84}
+.preset.on{border-color:#794457;background:#F9F2F4;color:#794457;box-shadow:0 0 0 1px #794457}
+.preset .ic{width:15px;height:15px;color:#794457}
+.sect{border-top:1px solid #EAE3DC;padding-top:16px;display:flex;flex-direction:column;gap:14px}
+.sect-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sect-h b{font-size:14px}
+.add-more{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:40px;padding:0 4px;border:0;border-radius:8px;background:none;font:600 14px Manrope,system-ui,sans-serif;color:#794457;cursor:pointer}
+.add-more:hover{text-decoration:underline;text-underline-offset:3px}
+.add-more .ic{width:16px;height:16px}
+.cv-field{display:grid;grid-template-columns:168px minmax(0,1fr);gap:14px;align-items:center}
+.cv-mini{position:relative;aspect-ratio:16 / 9;border-radius:10px;overflow:hidden;background-size:cover;background-position:center;border:1px solid #EAE3DC}
+.cv-acts{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.cv-acts .hint{margin-top:2px}
+.f-alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;border:1px solid #F3C9C4;background:#FEF3F2;color:#B42318;font-size:14px;line-height:1.45}
+.f-alert .ic{margin-top:2px}
+.f-alert b{display:block}
+.f-alert span{color:#4A4447}
+.f-alert .btn{margin-left:auto;flex:none;background:#fff;border-color:#B42318;color:#B42318}
+/* dialogs */
+.modal{max-width:460px}
+.modal h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:500;line-height:1.1;margin-bottom:4px}
+.modal .lead{margin:8px 0 14px}
+.keep{list-style:none;margin:0 0 18px;padding:12px 14px;border-radius:10px;background:#F7F3EF;display:grid;gap:7px}
+.keep li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#4A4447;line-height:1.4}
+.keep .ic{width:15px;height:15px;color:#2F6B4F;margin-top:1px}
+.diff{margin:-6px 0 18px;font-size:13px;color:#6B6265;line-height:1.5}
+.btn-danger{background:#B42318;color:#fff}
+.btn-danger:hover{background:#912018;color:#fff}
+.picks{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.pick{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border:1px solid #DED5CD;border-radius:10px;background:#fff;cursor:pointer}
+.pick input{width:18px;height:18px;accent-color:#794457;margin:0}
+.pick b{display:block;font-size:14px}
+.pick small{display:block;font-size:12.5px;color:#6B6265}
+.cover-modal{max-width:520px}
+.cm-prev{position:relative;aspect-ratio:16 / 9;border-radius:12px;overflow:hidden;background-size:cover;background-position:center;margin:6px 0 14px;border:1px solid #EAE3DC}
+.cm-prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cm-veil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(252,250,248,.78);backdrop-filter:blur(2px);font-size:14px;font-weight:600;color:#302D2E}
+.cm-veil .bar{width:60%;height:6px}
+.cm-veil small{font-weight:500;color:#6B6265}
+.cm-meta{display:flex;align-items:center;gap:8px;margin:-4px 0 12px;font-size:13px;color:#2F6B4F;font-weight:600}
+.cm-meta .ic{width:15px;height:15px}
+.cm-rules{margin:0 0 18px;font-size:13px;color:#6B6265;line-height:1.5}
+.cm-err{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;margin:0 0 14px;border-radius:10px;border:1px solid #F3C9C4;background:#FEF3F2;font-size:14px;line-height:1.45}
+.cm-err > .ic{color:#B42318;margin-top:2px}
+.cm-err b{display:block;color:#B42318}
+.cm-err span{color:#4A4447}
+.modal-a{flex-wrap:wrap}
+.modal-a .spacer{flex:1}
+.modal-a .text-btn{font-size:14px;padding:8px 6px}
+.toast .t-act{margin-left:6px;border:0;background:none;color:#EBD8DB;font:700 13.5px Manrope,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+
+.cv-haldi{background-color:#F5EDD7;background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20320%20180%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Crect%20width=%22320%22%20height=%22180%22%20fill=%22%23F5EDD7%22/%3E%3Cg%20fill=%22none%22%20stroke=%22%238E6A1E%22%20stroke-width=%221.4%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M-10%2018%20Q35%2052%2080%2020%20Q120%2052%20160%2020%20Q200%2052%20240%2020%20Q285%2052%20330%2018%22/%3E%3Ccircle%20cx=%2238.7%22%20cy=%2235.0%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2236.9%22%20cy=%2238.2%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2233.1%22%20cy=%2238.2%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2231.3%22%20cy=%2235.0%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2233.1%22%20cy=%2231.8%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2236.9%22%20cy=%2231.8%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2235%22%20cy=%2235%22%20r=%221.8%22/%3E%3Ccircle%20cx=%22123.7%22%20cy=%2236.0%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22121.9%22%20cy=%2239.2%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22118.1%22%20cy=%2239.2%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22116.3%22%20cy=%2236.0%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22118.1%22%20cy=%2232.8%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22121.9%22%20cy=%2232.8%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22120%22%20cy=%2236%22%20r=%221.8%22/%3E%3Ccircle%20cx=%22203.7%22%20cy=%2236.0%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22201.9%22%20cy=%2239.2%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22198.1%22%20cy=%2239.2%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22196.3%22%20cy=%2236.0%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22198.1%22%20cy=%2232.8%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22201.9%22%20cy=%2232.8%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22200%22%20cy=%2236%22%20r=%221.8%22/%3E%3Ccircle%20cx=%22288.7%22%20cy=%2235.0%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22286.9%22%20cy=%2238.2%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22283.1%22%20cy=%2238.2%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22281.3%22%20cy=%2235.0%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22283.1%22%20cy=%2231.8%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22286.9%22%20cy=%2231.8%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22285%22%20cy=%2235%22%20r=%221.8%22/%3E%3Ccircle%20cx=%2283.7%22%20cy=%2220.0%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2281.9%22%20cy=%2223.2%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2278.1%22%20cy=%2223.2%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2276.3%22%20cy=%2220.0%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2278.1%22%20cy=%2216.8%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2281.9%22%20cy=%2216.8%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2280%22%20cy=%2220%22%20r=%221.8%22/%3E%3Ccircle%20cx=%22163.7%22%20cy=%2220.0%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22161.9%22%20cy=%2223.2%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22158.1%22%20cy=%2223.2%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22156.3%22%20cy=%2220.0%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22158.1%22%20cy=%2216.8%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22161.9%22%20cy=%2216.8%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22160%22%20cy=%2220%22%20r=%221.8%22/%3E%3Ccircle%20cx=%22243.7%22%20cy=%2220.0%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22241.9%22%20cy=%2223.2%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22238.1%22%20cy=%2223.2%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22236.3%22%20cy=%2220.0%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22238.1%22%20cy=%2216.8%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22241.9%22%20cy=%2216.8%22%20r=%222.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22240%22%20cy=%2220%22%20r=%221.8%22/%3E%3Cpath%20d=%22M80%2026%20V52%22/%3E%3Ccircle%20cx=%2282.2%22%20cy=%2240.0%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2281.1%22%20cy=%2241.9%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2278.9%22%20cy=%2241.9%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2277.8%22%20cy=%2240.0%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2278.9%22%20cy=%2238.1%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2281.1%22%20cy=%2238.1%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2280%22%20cy=%2240%22%20r=%221.1%22/%3E%3Ccircle%20cx=%2282.2%22%20cy=%2256.0%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2281.1%22%20cy=%2257.9%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2278.9%22%20cy=%2257.9%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2277.8%22%20cy=%2256.0%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2278.9%22%20cy=%2254.1%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2281.1%22%20cy=%2254.1%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%2280%22%20cy=%2256%22%20r=%221.1%22/%3E%3Cpath%20d=%22M160%2026%20V52%22/%3E%3Ccircle%20cx=%22162.2%22%20cy=%2240.0%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22161.1%22%20cy=%2241.9%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22158.9%22%20cy=%2241.9%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22157.8%22%20cy=%2240.0%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22158.9%22%20cy=%2238.1%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22161.1%22%20cy=%2238.1%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22160%22%20cy=%2240%22%20r=%221.1%22/%3E%3Ccircle%20cx=%22162.2%22%20cy=%2256.0%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22161.1%22%20cy=%2257.9%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22158.9%22%20cy=%2257.9%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22157.8%22%20cy=%2256.0%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22158.9%22%20cy=%2254.1%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22161.1%22%20cy=%2254.1%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22160%22%20cy=%2256%22%20r=%221.1%22/%3E%3Cpath%20d=%22M240%2026%20V52%22/%3E%3Ccircle%20cx=%22242.2%22%20cy=%2240.0%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22241.1%22%20cy=%2241.9%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22238.9%22%20cy=%2241.9%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22237.8%22%20cy=%2240.0%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22238.9%22%20cy=%2238.1%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22241.1%22%20cy=%2238.1%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22240%22%20cy=%2240%22%20r=%221.1%22/%3E%3Ccircle%20cx=%22242.2%22%20cy=%2256.0%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22241.1%22%20cy=%2257.9%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22238.9%22%20cy=%2257.9%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22237.8%22%20cy=%2256.0%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22238.9%22%20cy=%2254.1%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22241.1%22%20cy=%2254.1%22%20r=%221.5%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22240%22%20cy=%2256%22%20r=%221.1%22/%3E%3Cpath%20d=%22M104%20116%20H216%22/%3E%3Cpath%20d=%22M110%20116%20Q114%20152%20160%20156%20Q206%20152%20210%20116%22%20fill=%22%23EAD8A6%22/%3E%3Cpath%20d=%22M124%20116%20Q140%2096%20160%2098%20Q182%2096%20196%20116%22%20fill=%22%23EAD8A6%22/%3E%3Cpath%20d=%22M150%20156%20v6%20h20%20v-6%22/%3E%3Cpath%20d=%22M136%20112%20q8%20-6%2016%20-2%22/%3E%3Cpath%20d=%22M168%20106%20q8%20-2%2014%204%22/%3E%3Cpath%20d=%22M64%20150%20q10%20-10%2022%20-4%20q-8%2010%20-22%204z%22%20fill=%22%23EAD8A6%22/%3E%3Cpath%20d=%22M234%20146%20q12%20-8%2022%200%20q-10%208%20-22%200z%22%20fill=%22%23EAD8A6%22/%3E%3Ccircle%20cx=%22246%22%20cy=%22128%22%20r=%222.2%22/%3E%3Ccircle%20cx=%2278%22%20cy=%22132%22%20r=%222.2%22/%3E%3Ccircle%20cx=%2292%22%20cy=%22146%22%20r=%221.6%22/%3E%3Ccircle%20cx=%22232%22%20cy=%22136%22%20r=%221.6%22/%3E%3C/g%3E%3C/svg%3E")}
+.cv-mehendi{background-color:#E8EDE2;background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20320%20180%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Crect%20width=%22320%22%20height=%22180%22%20fill=%22%23E8EDE2%22/%3E%3Cg%20fill=%22none%22%20stroke=%22%235A6F50%22%20stroke-width=%221.4%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M160%2058%20Q169%2071%20160%2082%20Q151%2071%20160%2058Z%22%20transform=%22rotate%280%20160%2092%29%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M160%2058%20Q169%2071%20160%2082%20Q151%2071%20160%2058Z%22%20transform=%22rotate%2830%20160%2092%29%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M160%2058%20Q169%2071%20160%2082%20Q151%2071%20160%2058Z%22%20transform=%22rotate%2860%20160%2092%29%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M160%2058%20Q169%2071%20160%2082%20Q151%2071%20160%2058Z%22%20transform=%22rotate%2890%20160%2092%29%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M160%2058%20Q169%2071%20160%2082%20Q151%2071%20160%2058Z%22%20transform=%22rotate%28120%20160%2092%29%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M160%2058%20Q169%2071%20160%2082%20Q151%2071%20160%2058Z%22%20transform=%22rotate%28150%20160%2092%29%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M160%2058%20Q169%2071%20160%2082%20Q151%2071%20160%2058Z%22%20transform=%22rotate%28180%20160%2092%29%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M160%2058%20Q169%2071%20160%2082%20Q151%2071%20160%2058Z%22%20transform=%22rotate%28210%20160%2092%29%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M160%2058%20Q169%2071%20160%2082%20Q151%2071%20160%2058Z%22%20transform=%22rotate%28240%20160%2092%29%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M160%2058%20Q169%2071%20160%2082%20Q151%2071%20160%2058Z%22%20transform=%22rotate%28270%20160%2092%29%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M160%2058%20Q169%2071%20160%2082%20Q151%2071%20160%2058Z%22%20transform=%22rotate%28300%20160%2092%29%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M160%2058%20Q169%2071%20160%2082%20Q151%2071%20160%2058Z%22%20transform=%22rotate%28330%20160%2092%29%22%20fill=%22%23D3DEC8%22/%3E%3Ccircle%20cx=%22160%22%20cy=%2292%22%20r=%229%22/%3E%3Ccircle%20cx=%22160%22%20cy=%2292%22%20r=%223.2%22/%3E%3Ccircle%20cx=%22160%22%20cy=%2292%22%20r=%2242%22%20stroke-dasharray=%220%207%22%20stroke-width=%222.4%22/%3E%3Ccircle%20cx=%22160%22%20cy=%2292%22%20r=%2250%22/%3E%3Cg%20transform=%22translate%2866%2096%29%20scale%281.05%201.05%29%22%3E%3Cpath%20d=%22M0%20-30%20C26%20-30%2034%202%2016%2020%20C3%2033%20-24%2026%20-22%205%20C-20%20-9%20-6%20-11%200%20-2%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M2%20-18%20C16%20-16%2020%202%2010%2012%20C2%2019%20-12%2015%20-11%204%22/%3E%3Ccircle%20cx=%22-1%22%20cy=%222%22%20r=%222.4%22/%3E%3C/g%3E%3Cg%20transform=%22translate%28254%2096%29%20scale%28-1.05%201.05%29%22%3E%3Cpath%20d=%22M0%20-30%20C26%20-30%2034%202%2016%2020%20C3%2033%20-24%2026%20-22%205%20C-20%20-9%20-6%20-11%200%20-2%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M2%20-18%20C16%20-16%2020%202%2010%2012%20C2%2019%20-12%2015%20-11%204%22/%3E%3Ccircle%20cx=%22-1%22%20cy=%222%22%20r=%222.4%22/%3E%3C/g%3E%3Cpath%20d=%22M20%20170%20C60%20150%2080%20160%20110%20140%22%20/%3E%3Cpath%20d=%22M300%20170%20C260%20150%20240%20160%20210%20140%22/%3E%3Cpath%20d=%22M46%20156%20q-4%20-10%206%20-14%20q2%2010%20-6%2014z%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M78%20150%20q0%20-10%2010%20-12%20q0%2010%20-10%2012z%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M274%20156%20q4%20-10%20-6%20-14%20q-2%2010%206%2014z%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M242%20150%20q0%20-10%20-10%20-12%20q0%2010%2010%2012z%22%20fill=%22%23D3DEC8%22/%3E%3Cpath%20d=%22M40%2030%20C70%2040%2090%2024%20112%2034%22%20stroke-dasharray=%220%206%22%20stroke-width=%222.2%22/%3E%3Cpath%20d=%22M280%2030%20C250%2040%20230%2024%20208%2034%22%20stroke-dasharray=%220%206%22%20stroke-width=%222.2%22/%3E%3C/g%3E%3C/svg%3E")}
+.cv-sangeet{background-color:#F2E2DC;background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20320%20180%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Crect%20width=%22320%22%20height=%22180%22%20fill=%22%23F2E2DC%22/%3E%3Cg%20fill=%22none%22%20stroke=%22%2394503F%22%20stroke-width=%221.4%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M120%2082%20C128%2030%20192%2030%20200%2082%22/%3E%3Cpath%20d=%22M110%2076%20Q160%2066%20210%2076%20L210%20140%20Q160%20150%20110%20140Z%22%20fill=%22%23E5C9BF%22/%3E%3Cpath%20d=%22M112%2076%20L120%20142%20L128%2076%20L136%20142%20L144%2076%20L152%20142%20L160%2076%20L168%20142%20L176%2076%20L184%20142%20L192%2076%20L200%20142%20L208%2076%22%20stroke-width=%221%22/%3E%3Cellipse%20cx=%22110%22%20cy=%22108%22%20rx=%2214%22%20ry=%2232%22%20fill=%22%23F2E2DC%22/%3E%3Cellipse%20cx=%22110%22%20cy=%22108%22%20rx=%228%22%20ry=%2224%22/%3E%3Cellipse%20cx=%22210%22%20cy=%22108%22%20rx=%2214%22%20ry=%2232%22%20fill=%22%23F2E2DC%22/%3E%3Cellipse%20cx=%22210%22%20cy=%22108%22%20rx=%228%22%20ry=%2224%22/%3E%3Cpath%20d=%22M232%2060%20l14%20-10%22/%3E%3Cpath%20d=%22M240%2070%20l14%20-10%22/%3E%3Cellipse%20cx=%2264%22%20cy=%2270%22%20rx=%225%22%20ry=%223.6%22%20transform=%22rotate%28-20%2064%2070%29%22%20fill=%22%23E5C9BF%22/%3E%3Cpath%20d=%22M68.5%2068.5%20V46%20q6%203%209%209%22/%3E%3Cellipse%20cx=%22258%22%20cy=%22112%22%20rx=%225%22%20ry=%223.6%22%20transform=%22rotate%28-20%20258%20112%29%22%20fill=%22%23E5C9BF%22/%3E%3Cpath%20d=%22M262.5%20110.5%20V88%20q6%203%209%209%22/%3E%3Cellipse%20cx=%2284%22%20cy=%2238%22%20rx=%225%22%20ry=%223.6%22%20transform=%22rotate%28-20%2084%2038%29%22%20fill=%22%23E5C9BF%22/%3E%3Cpath%20d=%22M88.5%2036.5%20V14%20q6%203%209%209%22/%3E%3Cpath%20d=%22M40%20150%20Q70%20160%20100%20150%22/%3E%3Ccircle%20cx=%2246%22%20cy=%22153.5%22%20r=%223.4%22%20fill=%22%23E5C9BF%22/%3E%3Ccircle%20cx=%2257%22%20cy=%22155.5%22%20r=%223.4%22%20fill=%22%23E5C9BF%22/%3E%3Ccircle%20cx=%2268%22%20cy=%22155.5%22%20r=%223.4%22%20fill=%22%23E5C9BF%22/%3E%3Ccircle%20cx=%2279%22%20cy=%22155.5%22%20r=%223.4%22%20fill=%22%23E5C9BF%22/%3E%3Ccircle%20cx=%2290%22%20cy=%22153.5%22%20r=%223.4%22%20fill=%22%23E5C9BF%22/%3E%3Cpath%20d=%22M268%2037%20Q268%2042%20273%2042%20Q268%2042%20268%2047%20Q268%2042%20263%2042%20Q268%2042%20268%2037Z%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M46%20108%20Q46%20112%2050%20112%20Q46%20112%2046%20116%20Q46%20112%2042%20112%20Q46%20112%2046%20108Z%22%20stroke-width=%221%22/%3E%3C/g%3E%3C/svg%3E")}
+.cv-wedding{background-color:#F4E6E9;background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20320%20180%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Crect%20width=%22320%22%20height=%22180%22%20fill=%22%23F4E6E9%22/%3E%3Cg%20fill=%22none%22%20stroke=%22%23794457%22%20stroke-width=%221.4%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M84%20150%20H236%22/%3E%3Crect%20x=%2292%22%20y=%22138%22%20width=%22136%22%20height=%2212%22%20rx=%222%22%20fill=%22%23E8D1D8%22/%3E%3Cpath%20d=%22M96%2072%20Q160%2018%20224%2072%22/%3E%3Cpath%20d=%22M90%2072%20H230%22/%3E%3Cpath%20d=%22M160%2034%20V24%22/%3E%3Ccircle%20cx=%22160%22%20cy=%2221%22%20r=%223%22/%3E%3Cpath%20d=%22M96%2072%20q8%209%2016%200%22/%3E%3Cpath%20d=%22M112%2072%20q8%209%2016%200%22/%3E%3Cpath%20d=%22M128%2072%20q8%209%2016%200%22/%3E%3Cpath%20d=%22M144%2072%20q8%209%2016%200%22/%3E%3Cpath%20d=%22M160%2072%20q8%209%2016%200%22/%3E%3Cpath%20d=%22M176%2072%20q8%209%2016%200%22/%3E%3Cpath%20d=%22M192%2072%20q8%209%2016%200%22/%3E%3Cpath%20d=%22M208%2072%20q8%209%2016%200%22/%3E%3Crect%20x=%22100%22%20y=%2272%22%20width=%228%22%20height=%2266%22%20fill=%22%23E8D1D8%22/%3E%3Crect%20x=%22212%22%20y=%2272%22%20width=%228%22%20height=%2266%22%20fill=%22%23E8D1D8%22/%3E%3Cpath%20d=%22M100%2084%20h8M100%20126%20h8M212%2084%20h8M212%20126%20h8%22/%3E%3Cpath%20d=%22M128%2080%20V132M192%2080%20V132%22/%3E%3Cpath%20d=%22M108%2076%20Q124%2098%20110%20116%22/%3E%3Cpath%20d=%22M212%2076%20Q196%2098%20210%20116%22/%3E%3Cpath%20d=%22M140%2081%20V104%22%20stroke-dasharray=%220%205%22%20stroke-width=%222%22/%3E%3Cpath%20d=%22M152%2081%20V112%22%20stroke-dasharray=%220%205%22%20stroke-width=%222%22/%3E%3Cpath%20d=%22M168%2081%20V112%22%20stroke-dasharray=%220%205%22%20stroke-width=%222%22/%3E%3Cpath%20d=%22M180%2081%20V104%22%20stroke-dasharray=%220%205%22%20stroke-width=%222%22/%3E%3Cpath%20d=%22M148%20138%20V128%20H172%20V138%22/%3E%3Cpath%20d=%22M160%20127%20C152%20120%20158%20112%20160%20106%20C163%20113%20168%20119%20160%20127Z%22%20fill=%22%23E8D1D8%22/%3E%3Cpath%20d=%22M58%2039%20Q58%2044%2063%2044%20Q58%2044%2058%2049%20Q58%2044%2053%2044%20Q58%2044%2058%2039Z%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M262%2048%20Q262%2052%20266%2052%20Q262%2052%20262%2056%20Q262%2052%20258%2052%20Q262%2052%20262%2048Z%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M270%20117%20Q270%20120%20273%20120%20Q270%20120%20270%20123%20Q270%20120%20267%20120%20Q270%20120%20270%20117Z%22%20stroke-width=%221%22/%3E%3C/g%3E%3C/svg%3E")}
+.cv-reception{background-color:#E9E5EE;background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20320%20180%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Crect%20width=%22320%22%20height=%22180%22%20fill=%22%23E9E5EE%22/%3E%3Cg%20fill=%22none%22%20stroke=%22%235C5374%22%20stroke-width=%221.4%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M-10%2018%20Q80%2098%20160%2018%20Q240%2098%20330%2018%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M15.5%2037.6%20v4%22/%3E%3Ccircle%20cx=%2215.5%22%20cy=%2244.6%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M40.6%2050.7%20v4%22/%3E%3Ccircle%20cx=%2240.6%22%20cy=%2257.7%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M65.3%2057.2%20v4%22/%3E%3Ccircle%20cx=%2265.3%22%20cy=%2264.2%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M89.6%2057.2%20v4%22/%3E%3Ccircle%20cx=%2289.6%22%20cy=%2264.2%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M113.5%2050.7%20v4%22/%3E%3Ccircle%20cx=%22113.5%22%20cy=%2257.7%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M136.9%2037.6%20v4%22/%3E%3Ccircle%20cx=%22136.9%22%20cy=%2244.6%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M160.0%2018.0%20v4%22/%3E%3Ccircle%20cx=%22160.0%22%20cy=%2225.0%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M183.1%2037.6%20v4%22/%3E%3Ccircle%20cx=%22183.1%22%20cy=%2244.6%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M206.5%2050.7%20v4%22/%3E%3Ccircle%20cx=%22206.5%22%20cy=%2257.7%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M230.4%2057.2%20v4%22/%3E%3Ccircle%20cx=%22230.4%22%20cy=%2264.2%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M254.7%2057.2%20v4%22/%3E%3Ccircle%20cx=%22254.7%22%20cy=%2264.2%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M279.4%2050.7%20v4%22/%3E%3Ccircle%20cx=%22279.4%22%20cy=%2257.7%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M304.5%2037.6%20v4%22/%3E%3Ccircle%20cx=%22304.5%22%20cy=%2244.6%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M-10%2034%20Q80%2090%20160%2034%20Q240%2090%20330%2034%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M15.5%2047.7%20v4%22/%3E%3Ccircle%20cx=%2215.5%22%20cy=%2254.7%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M40.6%2056.9%20v4%22/%3E%3Ccircle%20cx=%2240.6%22%20cy=%2263.9%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M65.3%2061.4%20v4%22/%3E%3Ccircle%20cx=%2265.3%22%20cy=%2268.4%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M89.6%2061.4%20v4%22/%3E%3Ccircle%20cx=%2289.6%22%20cy=%2268.4%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M113.5%2056.9%20v4%22/%3E%3Ccircle%20cx=%22113.5%22%20cy=%2263.9%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M136.9%2047.7%20v4%22/%3E%3Ccircle%20cx=%22136.9%22%20cy=%2254.7%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M160.0%2034.0%20v4%22/%3E%3Ccircle%20cx=%22160.0%22%20cy=%2241.0%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M183.1%2047.7%20v4%22/%3E%3Ccircle%20cx=%22183.1%22%20cy=%2254.7%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M206.5%2056.9%20v4%22/%3E%3Ccircle%20cx=%22206.5%22%20cy=%2263.9%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M230.4%2061.4%20v4%22/%3E%3Ccircle%20cx=%22230.4%22%20cy=%2268.4%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M254.7%2061.4%20v4%22/%3E%3Ccircle%20cx=%22254.7%22%20cy=%2268.4%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M279.4%2056.9%20v4%22/%3E%3Ccircle%20cx=%22279.4%22%20cy=%2263.9%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M304.5%2047.7%20v4%22/%3E%3Ccircle%20cx=%22304.5%22%20cy=%2254.7%22%20r=%222.8%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M108%2060%20V98%22/%3E%3Cpath%20d=%22M103%2098%20h10%22/%3E%3Cpath%20d=%22M99%20102%20Q94%20112%2099%20122%20H117%20Q122%20112%20117%20102Z%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M99%20102%20H117M108%20102%20V122%22/%3E%3Cpath%20d=%22M104%20126%20h8%22/%3E%3Cpath%20d=%22M108%20126%20v6%22/%3E%3Cpath%20d=%22M160%2040%20V84%22/%3E%3Cpath%20d=%22M155%2084%20h10%22/%3E%3Cpath%20d=%22M151%2088%20Q146%2098%20151%20108%20H169%20Q174%2098%20169%2088Z%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M151%2088%20H169M160%2088%20V108%22/%3E%3Cpath%20d=%22M156%20112%20h8%22/%3E%3Cpath%20d=%22M160%20112%20v6%22/%3E%3Cpath%20d=%22M212%2060%20V106%22/%3E%3Cpath%20d=%22M207%20106%20h10%22/%3E%3Cpath%20d=%22M203%20110%20Q198%20120%20203%20130%20H221%20Q226%20120%20221%20110Z%22%20fill=%22%23D8D0E3%22/%3E%3Cpath%20d=%22M203%20110%20H221M212%20110%20V130%22/%3E%3Cpath%20d=%22M208%20134%20h8%22/%3E%3Cpath%20d=%22M212%20134%20v6%22/%3E%3Cpath%20d=%22M60%20115%20Q60%20120%2065%20120%20Q60%20120%2060%20125%20Q60%20120%2055%20120%20Q60%20120%2060%20115Z%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M266%2095%20Q266%20100%20271%20100%20Q266%20100%20266%20105%20Q266%20100%20261%20100%20Q266%20100%20266%2095Z%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M84%20147%20Q84%20150%2087%20150%20Q84%20150%2084%20153%20Q84%20150%2081%20150%20Q84%20150%2084%20147Z%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M240%20149%20Q240%20152%20243%20152%20Q240%20152%20240%20155%20Q240%20152%20237%20152%20Q240%20152%20240%20149Z%22%20stroke-width=%221%22/%3E%3C/g%3E%3C/svg%3E")}
+.cv-engagement{background-color:#EFE8DF;background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20320%20180%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Crect%20width=%22320%22%20height=%22180%22%20fill=%22%23EFE8DF%22/%3E%3Cg%20fill=%22none%22%20stroke=%22%2386694A%22%20stroke-width=%221.4%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%22140%22%20cy=%22106%22%20r=%2231%22/%3E%3Ccircle%20cx=%22140%22%20cy=%22106%22%20r=%2226%22/%3E%3Ccircle%20cx=%22182%22%20cy=%22106%22%20r=%2231%22/%3E%3Ccircle%20cx=%22182%22%20cy=%22106%22%20r=%2226%22/%3E%3Cpath%20d=%22M131%2072%20l4%20-7%20h10%20l4%207%20l-9%2011z%22%20fill=%22%23E1D3BF%22/%3E%3Cpath%20d=%22M131%2072%20h18M140%2065%20v18%22/%3E%3Cpath%20d=%22M126%2060%20l-5%20-5M154%2060%20l5%20-5M140%2056%20v-7%22/%3E%3Cpath%20d=%22M60%20158%20Q160%20120%20260%20158%22%20stroke-dasharray=%220%206%22%20stroke-width=%222%22/%3E%3Cpath%20d=%22M78%2054%20Q78%2060%2084%2060%20Q78%2060%2078%2066%20Q78%2060%2072%2060%20Q78%2060%2078%2054Z%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M244%2061%20Q244%2066%20249%2066%20Q244%2066%20244%2071%20Q244%2066%20239%2066%20Q244%2066%20244%2061Z%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M252%20131%20Q252%20134%20255%20134%20Q252%20134%20252%20137%20Q252%20134%20249%20134%20Q252%20134%20252%20131Z%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M70%20121%20Q70%20124%2073%20124%20Q70%20124%2070%20127%20Q70%20124%2067%20124%20Q70%20124%2070%20121Z%22%20stroke-width=%221%22/%3E%3C/g%3E%3C/svg%3E")}
+.cv-arrivals{background-color:#E2EAED;background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20320%20180%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Crect%20width=%22320%22%20height=%22180%22%20fill=%22%23E2EAED%22/%3E%3Cg%20fill=%22none%22%20stroke=%22%234C6672%22%20stroke-width=%221.4%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M40%20150%20H280%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M208%20150%20V98%20Q236%2058%20264%2098%20V150%22/%3E%3Cpath%20d=%22M216%20150%20V100%20Q236%2070%20256%20100%20V150%22/%3E%3Ccircle%20cx=%22214%22%20cy=%2292%22%20r=%222.6%22%20fill=%22%23CDDCE1%22/%3E%3Ccircle%20cx=%22222%22%20cy=%2282%22%20r=%222.6%22%20fill=%22%23CDDCE1%22/%3E%3Ccircle%20cx=%22232%22%20cy=%2276%22%20r=%222.6%22%20fill=%22%23CDDCE1%22/%3E%3Ccircle%20cx=%22242%22%20cy=%2276%22%20r=%222.6%22%20fill=%22%23CDDCE1%22/%3E%3Ccircle%20cx=%22252%22%20cy=%2282%22%20r=%222.6%22%20fill=%22%23CDDCE1%22/%3E%3Ccircle%20cx=%22260%22%20cy=%2292%22%20r=%222.6%22%20fill=%22%23CDDCE1%22/%3E%3Crect%20x=%22130%22%20y=%2284%22%20width=%2262%22%20height=%2258%22%20rx=%227%22%20fill=%22%23CDDCE1%22/%3E%3Cpath%20d=%22M151%2084%20V72%20H171%20V84%22/%3E%3Cpath%20d=%22M146%2088%20V138M176%2088%20V138%22/%3E%3Ccircle%20cx=%22141%22%20cy=%22146%22%20r=%223.4%22/%3E%3Ccircle%20cx=%22181%22%20cy=%22146%22%20r=%223.4%22/%3E%3Cpath%20d=%22M171%2076%20Q186%2080%20188%2094%22/%3E%3Cpath%20d=%22M182%2094%20h12%20l3%205%20v14%20h-18%20v-14z%22%20fill=%22%23E2EAED%22/%3E%3Ccircle%20cx=%22188%22%20cy=%2299%22%20r=%221.6%22/%3E%3Cpath%20d=%22M84%20142%20V122%20Q84%20110%2096%20110%20H118%20Q128%20110%20128%20122%20V142Z%22%20fill=%22%23CDDCE1%22/%3E%3Cpath%20d=%22M96%20110%20Q106%2096%20116%20110%22/%3E%3Cpath%20d=%22M84%20126%20H128%22/%3E%3Cpath%20d=%22M66%2051%20Q66%2056%2071%2056%20Q66%2056%2066%2061%20Q66%2056%2061%2056%20Q66%2056%2066%2051Z%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M112%2043%20Q112%2046%20115%2046%20Q112%2046%20112%2049%20Q112%2046%20109%2046%20Q112%2046%20112%2043Z%22%20stroke-width=%221%22/%3E%3C/g%3E%3C/svg%3E")}
+.cv-custom{background-color:#EFEBE6;background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20320%20180%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Crect%20width=%22320%22%20height=%22180%22%20fill=%22%23EFEBE6%22/%3E%3Cg%20fill=%22none%22%20stroke=%22%23776A62%22%20stroke-width=%221.4%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M98%20150%20V98%20a32%2032%200%200%201%2064%200%20V150%22/%3E%3Cpath%20d=%22M128%20150%20V98%20a32%2032%200%200%201%2064%200%20V150%22/%3E%3Cpath%20d=%22M158%20150%20V98%20a32%2032%200%200%201%2064%200%20V150%22/%3E%3Cpath%20d=%22M80%20150%20H240%22/%3E%3Cpath%20d=%22M70%20150%20V84%20Q70%2032%20160%2028%20Q250%2032%20250%2084%20V150%22%20stroke-width=%221%22%20stroke-dasharray=%222%205%22/%3E%3Ccircle%20cx=%22160%22%20cy=%2258%22%20r=%224%22%20fill=%22%23DFD6CC%22/%3E%3Cpath%20d=%22M56%2044%20Q56%2048%2060%2048%20Q56%2048%2056%2052%20Q56%2048%2052%2048%20Q56%2048%2056%2044Z%22%20stroke-width=%221%22/%3E%3Cpath%20d=%22M266%2056%20Q266%2060%20270%2060%20Q266%2060%20266%2064%20Q266%2060%20262%2060%20Q266%2060%20266%2056Z%22%20stroke-width=%221%22/%3E%3C/g%3E%3C/svg%3E")}
+/* tablet: drawer navigation */
+@media (max-width:1023px){
+.app{grid-template-columns:minmax(0,1fr)}
+.side,.side.collapsed{position:fixed;left:0;top:0;bottom:0;width:288px;max-width:86vw;transform:translateX(-102%);transition:transform .25s ease;box-shadow:0 0 0 rgba(0,0,0,0)}
+.side.open{transform:none;box-shadow:24px 0 48px -24px rgba(0,0,0,.35)}
+.side.collapsed .ws,.side.collapsed .nav-t,.side.collapsed .me-t,.side.collapsed .me .icon-btn{display:revert}
+.side.collapsed .nav-l{font-size:11.5px;padding:0 12px 6px;margin:0;height:auto;background:none}
+.side.collapsed .nav-i{justify-content:flex-start;padding:0 12px}
+.side.collapsed .side-head{justify-content:flex-start;padding:20px 18px 16px}
+.icon-btn.side-close{display:grid}
+.nav-i.collapse-btn{display:none}
+.backdrop{display:block;position:fixed;inset:0;z-index:28;background:rgba(48,45,46,.35)}
+.icon-btn.menu-toggle{display:grid}
+.top{padding:0 20px}
+.content{padding:20px}
+}
+/* mobile */
+@media (max-width:640px){
+.top{padding:0 12px;gap:8px}
+.top-title h1{font-size:17px}
+.btn-new span{display:none}
+.btn-new{padding:0;width:40px}
+.content{padding:16px 12px 88px}
+.toast{left:12px;right:12px;bottom:76px;max-width:none}
+.dev{left:8px;right:8px;bottom:8px;width:auto;max-width:none}
+.dev-chip{left:12px;bottom:12px}
+.pop{position:fixed;left:12px;right:12px;top:64px;width:auto;max-width:none}
+}
+
+@media (max-width:1180px){.dt-head{grid-template-columns:minmax(0,280px) minmax(0,1fr)}.dt-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1023px){
+.remind{top:72px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.drawer{width:min(520px,92vw)}
+}
+@media (max-width:760px){
+.dt-head{grid-template-columns:minmax(0,1fr);gap:16px;padding:12px}
+.dt-cover{aspect-ratio:16 / 9;min-height:0;align-self:start}
+.dt-main{padding:0 4px 4px}
+}
+@media (max-width:640px){
+.ev-head{align-items:stretch;gap:14px;margin-bottom:14px}
+.ev-title{font-size:30px}
+.ev-head-a{width:100%}
+.ev-head-a .btn{flex:1}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+.flt{flex-direction:column;gap:0;justify-content:center;min-height:46px;padding:4px 2px;font-size:13px}
+.flt .n{font-size:12px}
+.remind{top:70px;flex-wrap:wrap;gap:10px;padding:12px}
+.remind-t{flex:1 1 calc(100% - 34px)}
+.remind-a{width:100%}
+.remind-a .btn{flex:1}
+.groups{gap:24px;margin-top:18px}
+.cards{grid-template-columns:minmax(0,1fr);gap:14px}
+.cover-edit{display:none}
+.cover-cam{display:grid}
+.drawer{left:0;right:0;width:auto;max-width:none;border-left:0;animation:rise .22s ease both}
+.dr-head{padding:12px 12px 12px 16px}
+.dr-head h2{font-size:24px}
+.dr-body{padding:16px 16px 24px}
+.dr-foot{padding:12px 16px}
+.dr-foot .btn{flex:1}
+.dr-foot .hint{display:none}
+.row2{gap:10px}
+.cv-field{grid-template-columns:120px minmax(0,1fr)}
+.dt-name{font-size:30px}
+.dt-actions .btn-outline{flex:1}
+.note{flex-wrap:wrap}
+.note .btn{margin-left:0}
+.modal{padding:20px}
+.modal-a .btn{flex:1}
+.modal-a .spacer{display:none}
+.ev-empty{padding:36px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none !important;transition:none !important}
+.sk{background:#F2EDE8}
+}
+</style>
+</helmet>
+<div class="app" onKeyDown="{{onKey}}">
+<sc-if value="{{drawer}}" hint-placeholder-val="{{ false }}"><div class="backdrop" aria-hidden="true" onClick="{{closeDrawer}}"></div></sc-if>
+<aside class="{{sideCls}}" id="app-nav" aria-label="Wedding workspace">
+<div class="side-head">
+<span class="side-logo"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="#794457" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36V22a9 9 0 0 1 18 0v14"></path><path d="M15 36V22a9 9 0 0 1 18 0v14"></path><path d="M24 36V22a9 9 0 0 1 18 0v14"></path></g></svg></span>
+<div class="ws"><div class="ws-name">Ananya &amp; Kabir</div><div class="ws-sub">14 Feb 2027 · Udaipur</div></div>
+<button class="icon-btn sm side-close" type="button" aria-label="Close navigation" onClick="{{closeDrawer}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+<nav class="nav" aria-label="Main">
+<div class="nav-g"><div class="nav-l">Overview</div>
+<a class="nav-i" href="Dashboard.dc.html" title="Dashboard"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg><span class="nav-t">Dashboard</span></a>
+</div>
+<div class="nav-g"><div class="nav-l">Wedding planning</div>
+<a class="nav-i on" href="#events" aria-current="page" title="Events" onClick="{{goList}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><span class="nav-t">Events</span></a>
+<sc-if value="{{m2}}" hint-placeholder-val="{{ true }}">
+<a class="nav-i" href="#tasks" title="Tasks"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg><span class="nav-t">Tasks</span></a>
+<a class="nav-i" href="#expenses" title="Expenses &amp; Budget"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg><span class="nav-t">Expenses &amp; Budget</span></a>
+<a class="nav-i" href="#vendors" title="Vendors"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span class="nav-t">Vendors</span></a>
+</sc-if>
+</div>
+<sc-if value="{{m3}}" hint-placeholder-val="{{ true }}">
+<div class="nav-g"><div class="nav-l">Guest management</div>
+<a class="nav-i" href="#guests" title="Guests"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span class="nav-t">Guests</span></a>
+<a class="nav-i" href="#invitations" title="Invitations"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span class="nav-t">Invitations</span></a>
+<a class="nav-i" href="#rsvp" title="RSVP"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg><span class="nav-t">RSVP</span></a>
+</div>
+<div class="nav-g"><div class="nav-l">Wedding experience</div>
+<a class="nav-i" href="#website" title="Wedding Website"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><span class="nav-t">Wedding Website</span></a>
+<sc-if value="{{m5}}" hint-placeholder-val="{{ true }}"><a class="nav-i" href="#gallery" title="Photo Gallery"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"></path></svg><span class="nav-t">Photo Gallery</span></a></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{adminGroup}}" hint-placeholder-val="{{ true }}">
+<div class="nav-g"><div class="nav-l">Administration</div>
+<sc-if value="{{m2}}" hint-placeholder-val="{{ true }}"><a class="nav-i" href="#activity" title="Activity Logs"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg><span class="nav-t">Activity Logs</span></a></sc-if>
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{ true }}">
+<a class="nav-i" href="#organizers" title="Organizers"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg><span class="nav-t">Organizers</span></a>
+<a class="nav-i" href="#settings" title="Wedding Settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="nav-t">Wedding Settings</span></a>
+</sc-if>
+</div>
+</sc-if>
+</nav>
+<div class="side-foot">
+<button class="nav-i collapse-btn" type="button" onClick="{{toggleCollapse}}" aria-label="{{collapseLabel}}" aria-controls="app-nav" aria-expanded="{{sideExpanded}}" title="{{collapseLabel}}"><sc-if value="{{sideExpandedBool}}" hint-placeholder-val="{{ true }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18"></path><path d="m16 15-3-3 3-3"></path></svg></sc-if><sc-if value="{{collapsedBool}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18"></path><path d="m14 9 3 3-3 3"></path></svg></sc-if><span class="nav-t">{{collapseText}}</span></button>
+<div class="me"><span class="{{meAvCls}}">{{meInitials}}</span><div class="me-t"><div class="me-n">{{meName}}</div><div class="me-r">{{meRole}}</div></div><button class="icon-btn sm" type="button" aria-label="Sign out" title="Sign out" onClick="{{signOut}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path></svg></button></div>
+</div>
+</aside>
+
+<div class="main">
+<header class="top">
+<button class="icon-btn menu-toggle" type="button" aria-label="Open navigation" aria-controls="app-nav" aria-expanded="{{drawerExpanded}}" onClick="{{openDrawer}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+<div class="top-title"><h1>Events</h1></div>
+<div class="top-actions">
+<div class="pop-wrap">
+<button class="btn btn-primary btn-new" type="button" aria-haspopup="menu" aria-expanded="{{quickOpen}}" aria-label="Quick actions" onClick="{{toggleQuick}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg><span>New</span></button>
+<sc-if value="{{menuQuick}}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="menu" aria-label="Quick actions">
+<button class="mi" role="menuitem" type="button" onClick="{{qa.event}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Add event</button>
+<sc-if value="{{m2}}" hint-placeholder-val="{{ true }}">
+<button class="mi" role="menuitem" type="button" onClick="{{qa.task}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg>Add task…</button>
+<button class="mi" role="menuitem" type="button" onClick="{{qa.expense}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a6 6 0 0 0 0-10"></path></svg>Add expense</button>
+</sc-if>
+<sc-if value="{{m3}}" hint-placeholder-val="{{ true }}">
+<button class="mi" role="menuitem" type="button" onClick="{{qa.guest}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg>Add guest</button>
+<button class="mi" role="menuitem" type="button" onClick="{{qa.invites}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Manage invitations</button>
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{ true }}"><button class="mi" role="menuitem" type="button" onClick="{{qa.website}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>Wedding website settings</button></sc-if>
+</sc-if>
+<sc-if value="{{m5}}" hint-placeholder-val="{{ true }}"><button class="mi" role="menuitem" type="button" onClick="{{qa.photos}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m17 8-5-5-5 5"></path><path d="M12 3v12"></path></svg>Upload photos</button></sc-if>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{m3}}" hint-placeholder-val="{{ true }}">
+<div class="pop-wrap">
+<button class="icon-btn" type="button" aria-haspopup="dialog" aria-expanded="{{notifOpen}}" aria-label="{{bellLabel}}" onClick="{{toggleNotif}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"></path><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"></path></svg><sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><span class="badge" aria-hidden="true">{{unread}}</span></sc-if></button>
+<sc-if value="{{menuNotif}}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="dialog" aria-label="Notifications">
+<div class="pop-h"><span>Notifications</span><sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><button class="text-btn" type="button" onClick="{{markRead}}">Mark all as read</button></sc-if></div>
+<sc-if value="{{hasNotifs}}" hint-placeholder-val="{{ true }}">
+<ul class="notif"><sc-for list="{{notifs}}" as="n" hint-placeholder-count="3"><li><span class="{{n.dot}}" aria-hidden="true"></span><div><b>{{n.t}}</b><span class="ns">{{n.s}}</span></div></li></sc-for></ul>
+</sc-if>
+<sc-if value="{{noNotifs}}" hint-placeholder-val="{{ false }}"><div class="pop-empty">You're all caught up.</div></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<div class="pop-wrap">
+<button class="av-btn" type="button" aria-haspopup="menu" aria-expanded="{{profileOpen}}" aria-label="Account menu" onClick="{{toggleProfile}}"><span class="{{meAvCls}}">{{meInitials}}</span></button>
+<sc-if value="{{menuProfile}}" hint-placeholder-val="{{ false }}">
+<div class="pop" role="menu" aria-label="Account" style="width: 260px">
+<div class="who-box"><span class="{{meAvCls}}">{{meInitials}}</span><div><b>{{meName}}</b><span class="em">{{meEmail}}</span><div><span class="role">{{meRole}}</span></div></div></div>
+<div class="mi-sep"></div>
+<a class="mi" role="menuitem" href="AccountSettings.dc.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Account settings</a>
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{ true }}"><button class="mi" role="menuitem" type="button" onClick="{{qa.settings}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>Wedding settings</button></sc-if>
+<div class="mi-sep"></div>
+<button class="mi" role="menuitem" type="button" onClick="{{signOut}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path></svg>Sign out</button>
+</div>
+</sc-if>
+</div>
+</div>
+</header>
+<main class="content" id="main" aria-busy="{{pageBusy}}">
+<sc-if value="{{viewList}}" hint-placeholder-val="{{ true }}">
+<div class="ev-head">
+<div class="ev-head-t"><h2 class="ev-title">Your <em>celebrations</em></h2><p class="ev-sub">{{listSub}}</p></div>
+<div class="ev-head-a">
+<button class="btn btn-outline" type="button" onClick="{{openArchived}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg><span>{{archLabel}}</span></button>
+<button class="btn btn-primary" type="button" onClick="{{addEvent}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg><span>Add event</span></button>
+</div>
+</div>
+<sc-if value="{{showFilters}}" hint-placeholder-val="{{ true }}">
+<div class="filters" role="group" aria-label="Filter events by status"><sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button class="{{f.cls}}" type="button" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}">{{f.label}}<span class="n">{{f.n}}</span></button></sc-for></div>
+</sc-if>
+<sc-if value="{{showRemind}}" hint-placeholder-val="{{ false }}">
+<div class="remind" role="status"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><p class="remind-t">{{remindText1}}<b>{{remindBold}}</b>{{remindText2}}</p>
+<div class="remind-a"><button class="btn btn-outline btn-sm" type="button" onClick="{{snooze}}">Remind me later</button><button class="btn btn-primary btn-sm" type="button" onClick="{{remindEnd}}">{{remindCta}}</button></div></div>
+</sc-if>
+<sc-if value="{{listLoading}}" hint-placeholder-val="{{ false }}"><div class="groups" aria-hidden="true"><section><div class="grp-h"><span class="sk" style="width: 240px; height: 16px"></span></div><div class="cards"><div class="sk-card"><span class="sk cover"></span><div class="skel"><span class="sk w60" style="height: 15px"></span><span class="sk w80"></span><span class="sk w40"></span></div></div><div class="sk-card"><span class="sk cover"></span><div class="skel"><span class="sk w60" style="height: 15px"></span><span class="sk w80"></span><span class="sk w40"></span></div></div><div class="sk-card"><span class="sk cover"></span><div class="skel"><span class="sk w60" style="height: 15px"></span><span class="sk w80"></span><span class="sk w40"></span></div></div></div></section><section><div class="grp-h"><span class="sk" style="width: 240px; height: 16px"></span></div><div class="cards"><div class="sk-card"><span class="sk cover"></span><div class="skel"><span class="sk w60" style="height: 15px"></span><span class="sk w80"></span><span class="sk w40"></span></div></div><div class="sk-card"><span class="sk cover"></span><div class="skel"><span class="sk w60" style="height: 15px"></span><span class="sk w80"></span><span class="sk w40"></span></div></div></div></section></div><span class="sr-only" role="status">Loading events</span></sc-if>
+<sc-if value="{{listError}}" hint-placeholder-val="{{ false }}">
+<div class="page-err" role="alert"><div class="pe"><span class="e-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg></span><h2>We couldn't load your events</h2><p>Your events are safe. Check your connection and try again.</p><code>Error 503 · events</code><button class="btn btn-primary" type="button" onClick="{{retryList}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M8 16H3v5"></path></svg>Try again</button></div></div>
+</sc-if>
+<sc-if value="{{firstUse}}" hint-placeholder-val="{{ false }}">
+<div class="ev-empty"><div class="art cv-custom" aria-hidden="true"></div><h2>Add your first celebration</h2><p>Haldi, Mehendi, the ceremony itself: add each event with its date and start time. Venue, details and a cover photo can come later.</p>
+<button class="btn btn-primary" type="button" onClick="{{addEvent}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>Add event</button>
+<div class="starts" aria-label="Or start from a ceremony"><sc-for list="{{starts}}" as="s" hint-placeholder-count="5"><button class="start-chip" type="button" onClick="{{s.pick}}"><span aria-hidden="true"><sc-if value="{{s.t_haldi}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"></path><path d="M12 7.5V9M7.5 12H9M16.5 12H15M12 16.5V15M8 8l1.88 1.88M14.12 9.88 16 8M8 16l1.88-1.88M14.12 14.12 16 16"></path></svg></sc-if><sc-if value="{{s.t_mehendi}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg></sc-if><sc-if value="{{s.t_sangeet}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></sc-if><sc-if value="{{s.t_wedding}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></sc-if><sc-if value="{{s.t_reception}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"></path></svg></sc-if><sc-if value="{{s.t_engagement}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"></path><path d="M11 3 8 9l4 13 4-13-3-6"></path><path d="M2 9h20"></path></svg></sc-if><sc-if value="{{s.t_arrivals}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"></path><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"></path><path d="M10 20h4"></path><circle cx="16" cy="20" r="2"></circle><circle cx="8" cy="20" r="2"></circle></svg></sc-if><sc-if value="{{s.t_custom}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></sc-if></span>{{s.label}}</button></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{filterEmpty}}" hint-placeholder-val="{{ false }}">
+<div class="flt-empty"><b>{{fEmptyTitle}}</b><p>{{fEmptyBody}}</p><button class="btn btn-outline btn-sm" type="button" onClick="{{showAll}}">Show all events</button></div>
+</sc-if>
+<sc-if value="{{hasGroups}}" hint-placeholder-val="{{ true }}"><div class="groups">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<section class="grp" aria-labelledby="{{g.hid}}">
+<div class="grp-h"><h2 class="grp-d" id="{{g.hid}}">{{g.label}}</h2><span class="grp-n">{{g.count}}</span><sc-if value="{{g.today}}" hint-placeholder-val="{{ false }}"><span class="chip chip-next">Today</span></sc-if></div>
+<div class="cards"><sc-for list="{{g.cards}}" as="c" hint-placeholder-count="2">
+<article class="{{c.cls}}">
+<div class="ev-cover {{c.cv}}">
+<sc-if value="{{c.hasPhoto}}" hint-placeholder-val="{{ false }}"><img loading="lazy" class="ev-img" src="{{c.photo}}" alt=""></sc-if>
+<sc-if value="{{c.canCover}}" hint-placeholder-val="{{ true }}">
+<button class="cover-edit" type="button" onClick="{{c.editCover}}" aria-label="{{c.coverLabel}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg><span>Edit cover photo</span></button>
+<button class="cover-cam" type="button" onClick="{{c.editCover}}" aria-label="{{c.coverLabel}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></button>
+</sc-if>
+</div>
+<div class="ev-body">
+<div class="ev-top">
+<span class="ev-ic" aria-hidden="true"><sc-if value="{{c.t_haldi}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"></path><path d="M12 7.5V9M7.5 12H9M16.5 12H15M12 16.5V15M8 8l1.88 1.88M14.12 9.88 16 8M8 16l1.88-1.88M14.12 14.12 16 16"></path></svg></sc-if><sc-if value="{{c.t_mehendi}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg></sc-if><sc-if value="{{c.t_sangeet}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></sc-if><sc-if value="{{c.t_wedding}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></sc-if><sc-if value="{{c.t_reception}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"></path></svg></sc-if><sc-if value="{{c.t_engagement}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"></path><path d="M11 3 8 9l4 13 4-13-3-6"></path><path d="M2 9h20"></path></svg></sc-if><sc-if value="{{c.t_arrivals}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"></path><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"></path><path d="M10 20h4"></path><circle cx="16" cy="20" r="2"></circle><circle cx="8" cy="20" r="2"></circle></svg></sc-if><sc-if value="{{c.t_custom}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></sc-if></span>
+<div class="ev-nm"><h3 class="ev-name">{{c.name}}</h3>
+<div class="ev-chips">
+<sc-if value="{{c.isOn}}" hint-placeholder-val="{{ false }}"><span class="chip chip-on"><i aria-hidden="true"></i>Ongoing</span></sc-if>
+<sc-if value="{{c.isDone}}" hint-placeholder-val="{{ false }}"><span class="chip chip-done"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Completed</span></sc-if>
+<sc-if value="{{c.isArch}}" hint-placeholder-val="{{ false }}"><span class="chip chip-arch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>Archived</span></sc-if>
+</div></div>
+<sc-if value="{{c.hasMenu}}" hint-placeholder-val="{{ true }}">
+<div class="more-wrap">
+<button class="more-btn" type="button" aria-haspopup="menu" aria-expanded="{{c.menuExp}}" aria-label="{{c.menuLabel}}" onClick="{{c.toggleMenu}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+<sc-if value="{{c.menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="more-pop" role="menu" aria-label="{{c.menuLabel}}"><sc-for list="{{c.actions}}" as="a" hint-placeholder-count="4"><button class="{{a.cls}}" role="menuitem" type="button" onClick="{{a.run}}">{{a.label}}</button></sc-for></div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+<div class="ev-meta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span><span class="sr-only">Time: </span>{{c.time}}</span></div>
+<sc-if value="{{c.hasVenue}}" hint-placeholder-val="{{ true }}"><div class="ev-meta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span><span class="sr-only">Venue: </span>{{c.venue}}</span></div></sc-if>
+<div class="ev-foot"><button class="view-btn" type="button" onClick="{{c.view}}" aria-label="{{c.viewLabel}}">View event<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div>
+</div>
+</article>
+</sc-for></div>
+</section>
+</sc-for>
+</div></sc-if>
+</sc-if>
+<sc-if value="{{viewArch}}" hint-placeholder-val="{{ false }}">
+<nav class="crumbs" aria-label="Breadcrumb"><button type="button" onClick="{{goList}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Events</button><span aria-hidden="true">/</span><span class="cur" aria-current="page">Archived</span></nav>
+<div class="ev-head"><div class="ev-head-t"><h2 class="ev-title">Archived <em>events</em></h2><p class="ev-sub">Kept for your records. Archived events can't be edited or reopened.</p></div></div>
+<sc-if value="{{archEmpty}}" hint-placeholder-val="{{ false }}"><div class="flt-empty"><b>No archived events</b><p>When you archive an event, it moves here, out of your active schedule.</p><button class="btn btn-outline btn-sm" type="button" onClick="{{goList}}">Back to events</button></div></sc-if>
+<sc-if value="{{hasGroups}}" hint-placeholder-val="{{ true }}"><div class="groups">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<section class="grp" aria-labelledby="{{g.hid}}">
+<div class="grp-h"><h2 class="grp-d" id="{{g.hid}}">{{g.label}}</h2><span class="grp-n">{{g.count}}</span><sc-if value="{{g.today}}" hint-placeholder-val="{{ false }}"><span class="chip chip-next">Today</span></sc-if></div>
+<div class="cards"><sc-for list="{{g.cards}}" as="c" hint-placeholder-count="2">
+<article class="{{c.cls}}">
+<div class="ev-cover {{c.cv}}">
+<sc-if value="{{c.hasPhoto}}" hint-placeholder-val="{{ false }}"><img loading="lazy" class="ev-img" src="{{c.photo}}" alt=""></sc-if>
+<sc-if value="{{c.canCover}}" hint-placeholder-val="{{ true }}">
+<button class="cover-edit" type="button" onClick="{{c.editCover}}" aria-label="{{c.coverLabel}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg><span>Edit cover photo</span></button>
+<button class="cover-cam" type="button" onClick="{{c.editCover}}" aria-label="{{c.coverLabel}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></button>
+</sc-if>
+</div>
+<div class="ev-body">
+<div class="ev-top">
+<span class="ev-ic" aria-hidden="true"><sc-if value="{{c.t_haldi}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"></path><path d="M12 7.5V9M7.5 12H9M16.5 12H15M12 16.5V15M8 8l1.88 1.88M14.12 9.88 16 8M8 16l1.88-1.88M14.12 14.12 16 16"></path></svg></sc-if><sc-if value="{{c.t_mehendi}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg></sc-if><sc-if value="{{c.t_sangeet}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></sc-if><sc-if value="{{c.t_wedding}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></sc-if><sc-if value="{{c.t_reception}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"></path></svg></sc-if><sc-if value="{{c.t_engagement}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"></path><path d="M11 3 8 9l4 13 4-13-3-6"></path><path d="M2 9h20"></path></svg></sc-if><sc-if value="{{c.t_arrivals}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"></path><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"></path><path d="M10 20h4"></path><circle cx="16" cy="20" r="2"></circle><circle cx="8" cy="20" r="2"></circle></svg></sc-if><sc-if value="{{c.t_custom}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></sc-if></span>
+<div class="ev-nm"><h3 class="ev-name">{{c.name}}</h3>
+<div class="ev-chips">
+<sc-if value="{{c.isOn}}" hint-placeholder-val="{{ false }}"><span class="chip chip-on"><i aria-hidden="true"></i>Ongoing</span></sc-if>
+<sc-if value="{{c.isDone}}" hint-placeholder-val="{{ false }}"><span class="chip chip-done"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Completed</span></sc-if>
+<sc-if value="{{c.isArch}}" hint-placeholder-val="{{ false }}"><span class="chip chip-arch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>Archived</span></sc-if>
+</div></div>
+<sc-if value="{{c.hasMenu}}" hint-placeholder-val="{{ true }}">
+<div class="more-wrap">
+<button class="more-btn" type="button" aria-haspopup="menu" aria-expanded="{{c.menuExp}}" aria-label="{{c.menuLabel}}" onClick="{{c.toggleMenu}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+<sc-if value="{{c.menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="more-pop" role="menu" aria-label="{{c.menuLabel}}"><sc-for list="{{c.actions}}" as="a" hint-placeholder-count="4"><button class="{{a.cls}}" role="menuitem" type="button" onClick="{{a.run}}">{{a.label}}</button></sc-for></div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+<div class="ev-meta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span><span class="sr-only">Time: </span>{{c.time}}</span></div>
+<sc-if value="{{c.hasVenue}}" hint-placeholder-val="{{ true }}"><div class="ev-meta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span><span class="sr-only">Venue: </span>{{c.venue}}</span></div></sc-if>
+<div class="ev-foot"><button class="view-btn" type="button" onClick="{{c.view}}" aria-label="{{c.viewLabel}}">View event<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div>
+</div>
+</article>
+</sc-for></div>
+</section>
+</sc-for>
+</div></sc-if>
+</sc-if>
+<sc-if value="{{viewDetails}}" hint-placeholder-val="{{ false }}">
+<nav class="crumbs" aria-label="Breadcrumb"><button type="button" onClick="{{d.back}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>{{d.backLabel}}</button><span aria-hidden="true">/</span><span class="cur" aria-current="page">{{d.name}}</span></nav>
+<section class="dt-head" aria-labelledby="dt-name">
+<div class="dt-cover {{d.cv}}">
+<sc-if value="{{d.hasPhoto}}" hint-placeholder-val="{{ false }}"><img loading="lazy" class="ev-img" src="{{d.photo}}" alt="{{d.photoAlt}}"></sc-if>
+<sc-if value="{{d.canCover}}" hint-placeholder-val="{{ true }}">
+<button class="cover-edit" type="button" onClick="{{d.editCover}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg><span>Edit cover photo</span></button>
+<button class="cover-cam" type="button" onClick="{{d.editCover}}" aria-label="Edit cover photo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></button>
+</sc-if>
+</div>
+<div class="dt-main">
+<div class="dt-top">
+<div class="ev-nm"><h1 class="dt-name" id="dt-name">{{d.name}}</h1>
+<div class="ev-chips">
+<sc-if value="{{d.isOn}}" hint-placeholder-val="{{ false }}"><span class="chip chip-on"><i aria-hidden="true"></i>Ongoing</span></sc-if>
+<sc-if value="{{d.isUp}}" hint-placeholder-val="{{ false }}"><span class="chip chip-tag">Upcoming</span></sc-if>
+<sc-if value="{{d.isToday}}" hint-placeholder-val="{{ false }}"><span class="chip chip-next">Today</span></sc-if>
+<sc-if value="{{d.isDone}}" hint-placeholder-val="{{ false }}"><span class="chip chip-done"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Completed</span></sc-if>
+<sc-if value="{{d.isArch}}" hint-placeholder-val="{{ false }}"><span class="chip chip-arch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>Archived</span></sc-if>
+</div></div></div>
+<div class="dt-rows">
+<div class="dt-row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><div><b>{{d.dateLabel}}</b><span>{{d.timeLabel}}, IST</span></div></div>
+<div class="dt-row"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><div>
+<sc-if value="{{d.hasVenue}}" hint-placeholder-val="{{ true }}"><b>{{d.venue}}</b><sc-if value="{{d.hasAddress}}" hint-placeholder-val="{{ true }}"><span>{{d.address}}</span></sc-if>
+<sc-if value="{{d.hasMaps}}" hint-placeholder-val="{{ true }}"><a class="link" href="{{d.maps}}" target="_blank" rel="noopener noreferrer">Get directions<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg><span class="sr-only"> (opens Google Maps in a new tab)</span></a></sc-if></sc-if>
+<sc-if value="{{d.noVenue}}" hint-placeholder-val="{{ false }}"><span class="muted">Venue not added yet</span></sc-if>
+</div></div>
+</div>
+<sc-if value="{{d.editable}}" hint-placeholder-val="{{ true }}">
+<div class="dt-actions">
+<button class="btn btn-outline" type="button" onClick="{{d.edit}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></svg>Edit event</button>
+<sc-if value="{{d.canEnd}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" type="button" onClick="{{d.end}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"></path></svg>End event</button></sc-if>
+<div class="more-wrap">
+<button class="icon-btn" type="button" aria-haspopup="menu" aria-expanded="{{d.menuExp}}" aria-label="More actions for {{d.name}}" onClick="{{d.toggleMenu}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+<sc-if value="{{d.menuOpen}}" hint-placeholder-val="{{ false }}"><div class="more-pop" role="menu" aria-label="More actions" style="left: 0; right: auto"><sc-for list="{{d.actions}}" as="a" hint-placeholder-count="3"><button class="{{a.cls}}" role="menuitem" type="button" onClick="{{a.run}}">{{a.label}}</button></sc-for></div></sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</section>
+<div class="dt-stack">
+<sc-if value="{{d.isDone}}" hint-placeholder-val="{{ false }}"><div class="note ok" role="status"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span><b>Completed{{d.doneOn}}.</b> Its tasks, guest access and photos are unchanged.</span><button class="btn btn-outline btn-sm" type="button" onClick="{{d.reopen}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>Reopen event</button></div></sc-if>
+<sc-if value="{{d.isArch}}" hint-placeholder-val="{{ false }}"><div class="note" role="status"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span><b>Archived{{d.archOn}}.</b> This event is read-only and no longer appears in your schedule. Its records are kept here.</span></div></sc-if>
+<div class="dt-grid">
+<section class="dt-card"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 6.1H3M21 12.1H3M15.1 18H3"></path></svg>About this event</h3>
+<sc-if value="{{d.hasDesc}}" hint-placeholder-val="{{ true }}"><p>{{d.desc}}</p></sc-if>
+<sc-if value="{{d.noDesc}}" hint-placeholder-val="{{ false }}"><p class="empty-t">No description yet.</p><sc-if value="{{d.editable}}" hint-placeholder-val="{{ true }}"><button class="text-btn" type="button" onClick="{{d.edit}}">Add a description</button></sc-if></sc-if>
+</section>
+<section class="dt-card"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path></svg>Dress code</h3>
+<sc-if value="{{d.hasDress}}" hint-placeholder-val="{{ true }}"><p>{{d.dress}}</p></sc-if>
+<sc-if value="{{d.noDress}}" hint-placeholder-val="{{ false }}"><p class="empty-t">No dress code set.</p><sc-if value="{{d.editable}}" hint-placeholder-val="{{ true }}"><button class="text-btn" type="button" onClick="{{d.edit}}">Add a dress code</button></sc-if></sc-if>
+</section>
+</div>
+<sc-if value="{{d.hasMods}}" hint-placeholder-val="{{ true }}">
+<h2 class="mods-h">For this event</h2>
+<div class="mods">
+<sc-if value="{{d.m2}}" hint-placeholder-val="{{ true }}"><section class="mod"><div class="mod-k"><span class="mod-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg></span>Tasks</div><div class="mod-v">{{d.tasksV}}</div><div class="bar" role="img" aria-label="{{d.taskAria}}"><span style="width: {{d.taskPct}}"></span></div><div class="mod-s">{{d.tasksS}}</div><a class="link" href="#tasks">Open<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></section></sc-if>
+<sc-if value="{{d.m2}}" hint-placeholder-val="{{ true }}"><section class="mod"><div class="mod-k"><span class="mod-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a6 6 0 0 0 0-10"></path></svg></span>Expenses</div><div class="mod-v">{{d.expV}}</div><div class="mod-s">Recorded for this event</div><a class="link" href="#expenses">Open<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></section></sc-if>
+<sc-if value="{{d.m2}}" hint-placeholder-val="{{ true }}"><section class="mod"><div class="mod-k"><span class="mod-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span>Vendors</div><div class="mod-v">{{d.vendV}}</div><div class="mod-s">{{d.vendS}}</div><a class="link" href="#vendors">Open<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></section></sc-if>
+<sc-if value="{{d.m3}}" hint-placeholder-val="{{ true }}"><section class="mod"><div class="mod-k"><span class="mod-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>Guests &amp; RSVP</div><div class="mod-v">{{d.guestV}}</div><div class="mod-s">{{d.guestS}}</div><a class="link" href="#rsvp">Open<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></section></sc-if>
+<sc-if value="{{d.m4}}" hint-placeholder-val="{{ true }}"><section class="mod"><div class="mod-k"><span class="mod-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg></span>Livestream</div><div class="mod-v">{{d.liveV}}</div><div class="mod-s">{{d.liveS}}</div><a class="link" href="#livestream">Open<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></section></sc-if>
+<sc-if value="{{d.m5}}" hint-placeholder-val="{{ true }}"><section class="mod"><div class="mod-k"><span class="mod-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"></path></svg></span>Photo gallery</div><div class="mod-v">{{d.photoV}}</div><div class="mod-s">{{d.photoS}}</div><a class="link" href="#gallery">Open<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></section></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</main>
+</div>
+</div>
+<sc-if value="{{formOpen}}" hint-placeholder-val="{{ false }}">
+<div class="dr-scrim" aria-hidden="true" onClick="{{f.close}}"></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-h">
+<header class="dr-head"><h2 id="dr-h">{{f.title}}</h2><button class="icon-btn" type="button" aria-label="Close" onClick="{{f.close}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></header>
+<form class="dr-body" noValidate="{{ true }}" onSubmit="{{f.submit}}" id="ev-form" aria-busy="{{f.busyStr}}">
+<sc-if value="{{f.saveErr}}" hint-placeholder-val="{{ false }}"><div class="f-alert" role="alert"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><div><b>We couldn't save this event</b><span>Your changes are still here. Check your connection and try again.</span></div></div></sc-if>
+<sc-if value="{{f.hasErrs}}" hint-placeholder-val="{{ false }}"><div class="f-alert" role="alert"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><div><b>{{f.errCount}}</b><span>Check the highlighted fields below.</span></div></div></sc-if>
+<div class="fld"><span class="lbl" id="presets-l">Start from a ceremony<span class="opt">Optional</span></span>
+<div class="presets" role="group" aria-labelledby="presets-l"><sc-for list="{{f.presets}}" as="p" hint-placeholder-count="8"><button class="{{p.cls}}" type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}"><span aria-hidden="true"><sc-if value="{{p.t_haldi}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"></path><path d="M12 7.5V9M7.5 12H9M16.5 12H15M12 16.5V15M8 8l1.88 1.88M14.12 9.88 16 8M8 16l1.88-1.88M14.12 14.12 16 16"></path></svg></sc-if><sc-if value="{{p.t_mehendi}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg></sc-if><sc-if value="{{p.t_sangeet}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></sc-if><sc-if value="{{p.t_wedding}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></sc-if><sc-if value="{{p.t_reception}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"></path></svg></sc-if><sc-if value="{{p.t_engagement}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"></path><path d="M11 3 8 9l4 13 4-13-3-6"></path><path d="M2 9h20"></path></svg></sc-if><sc-if value="{{p.t_arrivals}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"></path><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"></path><path d="M10 20h4"></path><circle cx="16" cy="20" r="2"></circle><circle cx="8" cy="20" r="2"></circle></svg></sc-if><sc-if value="{{p.t_custom}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></sc-if></span>{{p.label}}</button></sc-for></div></div>
+<div class="{{f.nameCls}}"><label class="lbl" for="f-name">Event name<span class="req" aria-hidden="true">*</span></label><input class="inp" id="f-name" type="text" value="{{f.name}}" onChange="{{f.on_name}}" aria-invalid="{{f.nameInv}}" aria-describedby="{{f.nameDesc}}" readOnly="{{f.saving}}" autoComplete="off" placeholder="e.g. Sangeet">
+<sc-if value="{{f.nameBad}}" hint-placeholder-val="{{ false }}"><p class="ferr" id="f-name-err"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span>{{f.nameErr}}</span></p></sc-if></div>
+<div class="row2">
+<div class="{{f.dateCls}}"><label class="lbl" for="f-date">Date<span class="req" aria-hidden="true">*</span></label><input class="inp" id="f-date" type="date" value="{{f.date}}" onChange="{{f.on_date}}" aria-invalid="{{f.dateInv}}" aria-describedby="{{f.dateDesc}}" readOnly="{{f.saving}}">
+<sc-if value="{{f.dateBad}}" hint-placeholder-val="{{ false }}"><p class="ferr" id="f-date-err"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span>{{f.dateErr}}</span></p></sc-if></div>
+<div class="{{f.timeCls}}"><label class="lbl" for="f-time">Start time<span class="req" aria-hidden="true">*</span></label><input class="inp" id="f-time" type="time" value="{{f.time}}" onChange="{{f.on_time}}" aria-invalid="{{f.timeInv}}" aria-describedby="{{f.timeDesc}}" readOnly="{{f.saving}}">
+<sc-if value="{{f.timeBad}}" hint-placeholder-val="{{ false }}"><p class="ferr" id="f-time-err"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span>{{f.timeErr}}</span></p></sc-if></div>
+</div>
+<p class="hint" style="margin-top: -8px">Times are in India Standard Time (IST), the wedding's time zone.</p>
+<sc-if value="{{f.noEnd}}" hint-placeholder-val="{{ true }}"><button class="add-more" type="button" onClick="{{f.showEnd}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>Add end date and time</button></sc-if>
+<sc-if value="{{f.hasEnd}}" hint-placeholder-val="{{ false }}">
+<div class="sect"><div class="sect-h"><b>Ends</b><button class="text-btn" type="button" onClick="{{f.hideEnd}}">Remove end</button></div>
+<div class="row2">
+<div class="{{f.endDateCls}}"><label class="lbl" for="f-endDate">End date</label><input class="inp" id="f-endDate" type="date" value="{{f.endDate}}" onChange="{{f.on_endDate}}" aria-invalid="{{f.endDateInv}}" aria-describedby="{{f.endDateDesc}}" readOnly="{{f.saving}}">
+<sc-if value="{{f.endDateBad}}" hint-placeholder-val="{{ false }}"><p class="ferr" id="f-endDate-err"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span>{{f.endDateErr}}</span></p></sc-if></div>
+<div class="{{f.endTimeCls}}"><label class="lbl" for="f-endTime">End time</label><input class="inp" id="f-endTime" type="time" value="{{f.endTime}}" onChange="{{f.on_endTime}}" aria-invalid="{{f.endTimeInv}}" aria-describedby="{{f.endTimeDesc}}" readOnly="{{f.saving}}">
+<sc-if value="{{f.endTimeBad}}" hint-placeholder-val="{{ false }}"><p class="ferr" id="f-endTime-err"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span>{{f.endTimeErr}}</span></p></sc-if></div>
+</div>
+<sc-if value="{{f.spanHint}}" hint-placeholder-val="{{ false }}"><p class="hint">{{f.spanText}}</p></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{f.noVenue}}" hint-placeholder-val="{{ true }}"><button class="add-more" type="button" onClick="{{f.showVenue}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>Add venue</button></sc-if>
+<sc-if value="{{f.hasVenue}}" hint-placeholder-val="{{ false }}">
+<div class="sect"><div class="sect-h"><b>Venue</b></div>
+<div class="{{f.venueCls}}"><label class="lbl" for="f-venue">Venue name</label><input class="inp" id="f-venue" type="text" value="{{f.venue}}" onChange="{{f.on_venue}}" aria-invalid="{{f.venueInv}}" aria-describedby="{{f.venueDesc}}" readOnly="{{f.saving}}" placeholder="e.g. Durbar hall">
+<sc-if value="{{f.venueBad}}" hint-placeholder-val="{{ false }}"><p class="ferr" id="f-venue-err"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span>{{f.venueErr}}</span></p></sc-if></div>
+<div class="{{f.addressCls}}"><label class="lbl" for="f-address">Address</label><input class="inp" id="f-address" type="text" value="{{f.address}}" onChange="{{f.on_address}}" aria-invalid="{{f.addressInv}}" aria-describedby="{{f.addressDesc}}" readOnly="{{f.saving}}" autoComplete="street-address">
+<sc-if value="{{f.addressBad}}" hint-placeholder-val="{{ false }}"><p class="ferr" id="f-address-err"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span>{{f.addressErr}}</span></p></sc-if></div>
+<div class="{{f.mapsCls}}"><label class="lbl" for="f-maps">Google Maps link</label><input class="inp" id="f-maps" type="url" value="{{f.maps}}" onChange="{{f.on_maps}}" aria-invalid="{{f.mapsInv}}" aria-describedby="{{f.mapsDesc}}" readOnly="{{f.saving}}" inputMode="url" placeholder="https://maps.app.goo.gl/…"><p class="hint" id="f-maps-hint">Guests get a Directions button when you add one.</p>
+<sc-if value="{{f.mapsBad}}" hint-placeholder-val="{{ false }}"><p class="ferr" id="f-maps-err"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span>{{f.mapsErr}}</span></p></sc-if></div>
+</div>
+</sc-if>
+<sc-if value="{{f.noDetails}}" hint-placeholder-val="{{ true }}"><button class="add-more" type="button" onClick="{{f.showDetails}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>Add description and dress code</button></sc-if>
+<sc-if value="{{f.hasDetails}}" hint-placeholder-val="{{ false }}">
+<div class="sect"><div class="sect-h"><b>Details</b></div>
+<div class="fld"><label class="lbl" for="f-desc">Description</label><textarea class="inp" id="f-desc" value="{{f.desc}}" onChange="{{f.on_desc}}" readOnly="{{f.saving}}" placeholder="What happens, who it's for, anything guests should know"></textarea></div>
+<div class="{{f.dressCls}}"><label class="lbl" for="f-dress">Dress code</label><input class="inp" id="f-dress" type="text" value="{{f.dress}}" onChange="{{f.on_dress}}" aria-invalid="{{f.dressInv}}" aria-describedby="{{f.dressDesc}}" readOnly="{{f.saving}}" placeholder="e.g. Shades of yellow">
+<sc-if value="{{f.dressBad}}" hint-placeholder-val="{{ false }}"><p class="ferr" id="f-dress-err"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span>{{f.dressErr}}</span></p></sc-if></div>
+</div>
+</sc-if>
+<div class="sect"><div class="sect-h"><b>Cover photo <span class="opt" style="font-weight: 500; color: #6B6265">Optional</span></b></div>
+<div class="cv-field"><div class="cv-mini {{f.cv}}"><sc-if value="{{f.hasPhoto}}" hint-placeholder-val="{{ false }}"><img loading="lazy" class="ev-img" src="{{f.photo}}" alt=""></sc-if></div>
+<div class="cv-acts"><button class="btn btn-outline btn-sm" type="button" onClick="{{f.editCover}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m17 8-5-5-5 5"></path><path d="M12 3v12"></path></svg>{{f.coverBtn}}</button>
+<sc-if value="{{f.hasPhoto}}" hint-placeholder-val="{{ false }}"><button class="text-btn" type="button" onClick="{{f.removeCover}}">Remove photo</button></sc-if>
+<p class="hint">{{f.coverHint}}</p></div></div>
+</div>
+</form>
+<footer class="dr-foot"><p class="hint">* Required</p><button class="btn btn-outline" type="button" onClick="{{f.close}}">Cancel</button>
+<button class="btn btn-primary" type="submit" form="ev-form" disabled="{{f.saving}}"><sc-if value="{{f.saving}}" hint-placeholder-val="{{ false }}"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.3" stroke-width="2.5" fill="none"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"></path></svg></sc-if>{{f.saveLabel}}</button></footer>
+</aside>
+</sc-if>
+<sc-if value="{{dlgEnd}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" onClick="{{dlgScrim}}"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="dlg-end-h">
+<h2 id="dlg-end-h">{{endTitle}}</h2>
+<sc-if value="{{endSingle}}" hint-placeholder-val="{{ true }}"><p class="lead">{{endBody}}</p></sc-if>
+<sc-if value="{{endMulti}}" hint-placeholder-val="{{ false }}"><p class="lead">Choose the events that have finished. They'll be marked as completed.</p>
+<ul class="picks"><sc-for list="{{endPicks}}" as="k" hint-placeholder-count="2"><li><label class="pick"><input type="checkbox" checked="{{k.checked}}" onChange="{{k.toggle}}"><span><b>{{k.name}}</b><small>{{k.when}}</small></span></label></li></sc-for></ul></sc-if>
+<ul class="keep"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Tasks, expenses and vendors stay as they are</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Guests keep their access, and photos stay in the gallery</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>You can reopen it later if needed</li></ul>
+<div class="modal-a"><button class="btn btn-outline" type="button" onClick="{{closeDlg}}">Cancel</button><button class="btn btn-primary" type="button" onClick="{{confirmEnd}}" disabled="{{endDisabled}}"><sc-if value="{{busyDlg}}" hint-placeholder-val="{{ false }}"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.3" stroke-width="2.5" fill="none"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"></path></svg></sc-if>{{endCta}}</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{dlgArch}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" onClick="{{dlgScrim}}"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="dlg-arch-h">
+<h2 id="dlg-arch-h">Archive {{archName}}?</h2>
+<p class="lead">Archiving removes it from your schedule, filters and dashboard. Its records are kept and stay viewable in Archived events.</p>
+<p class="diff">This is different from ending an event. Archived events are read-only: they can't be edited or reopened, so archive only when you're done with it.</p>
+<div class="modal-a"><button class="btn btn-outline" type="button" onClick="{{closeDlg}}">Cancel</button><button class="btn btn-primary" type="button" onClick="{{confirmArch}}" disabled="{{busyDlg}}"><sc-if value="{{busyDlg}}" hint-placeholder-val="{{ false }}"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.3" stroke-width="2.5" fill="none"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"></path></svg></sc-if>Archive event</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{dlgUnsaved}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" style="z-index: 75"><div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="dlg-un-h">
+<h2 id="dlg-un-h">Discard your changes?</h2>
+<p class="lead">You've made changes to this event that aren't saved yet.</p>
+<div class="modal-a"><button class="btn btn-outline" type="button" onClick="{{keepEditing}}">Keep editing</button><button class="btn btn-danger" type="button" onClick="{{discard}}">Discard changes</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{dlgCover}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" style="z-index: 72" onClick="{{coverScrim}}"><div class="modal cover-modal" role="dialog" aria-modal="true" aria-labelledby="dlg-cv-h">
+<h2 id="dlg-cv-h">Cover photo</h2><p class="lead" style="margin: 2px 0 10px">{{cm.forName}}</p>
+<div class="cm-prev {{cm.cv}}">
+<sc-if value="{{cm.hasImg}}" hint-placeholder-val="{{ false }}"><img loading="lazy" src="{{cm.img}}" alt="Preview of the cover photo"></sc-if>
+<sc-if value="{{cm.busy}}" hint-placeholder-val="{{ false }}"><div class="cm-veil" role="status" aria-live="polite"><span>{{cm.busyText}}</span><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{cm.pctNum}}" aria-label="Upload progress"><span style="width: {{cm.pct}}"></span></div><small>{{cm.fileLine}}</small></div></sc-if>
+</div>
+<sc-if value="{{cm.done}}" hint-placeholder-val="{{ false }}"><p class="cm-meta" role="status"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>{{cm.meta}}</p></sc-if>
+<sc-if value="{{cm.hasErr}}" hint-placeholder-val="{{ false }}"><div class="cm-err" role="alert"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><div><b>{{cm.errTitle}}</b><span>{{cm.errBody}}</span></div></div></sc-if>
+<p class="cm-rules">JPG or PNG up to 5 MB. We convert it to WebP under 1 MB and fit it within 1600 × 900 px, keeping its shape. Without a photo, the {{cm.typeName}} illustration is used.</p>
+<input id="cover-file" class="sr-only" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" tabIndex="-1" aria-hidden="true" onChange="{{cm.onFile}}">
+<div class="modal-a">
+<sc-if value="{{cm.canRemove}}" hint-placeholder-val="{{ false }}"><button class="text-btn" type="button" onClick="{{cm.remove}}" style="color: #B42318"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Remove photo</button></sc-if>
+<span class="spacer"></span>
+<button class="btn btn-outline" type="button" onClick="{{cm.close}}">{{cm.closeLabel}}</button>
+<sc-if value="{{cm.canRetry}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" type="button" onClick="{{cm.retry}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M8 16H3v5"></path></svg>Try again</button></sc-if>
+<sc-if value="{{cm.canPick}}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" type="button" onClick="{{cm.pick}}" disabled="{{cm.busy}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m17 8-5-5-5 5"></path><path d="M12 3v12"></path></svg>{{cm.pickLabel}}</button></sc-if>
+</div>
+</div></div>
+</sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>{{toast}}</span><sc-if value="{{toastAct}}" hint-placeholder-val="{{ false }}"><button class="t-act" type="button" onClick="{{toastRun}}">{{toastActLabel}}</button></sc-if></div></sc-if>
+<sc-if value="{{devPanel}}" hint-placeholder-val="{{ false }}">
+<aside class="dev" aria-label="Design-review state controls, not part of the product">
+<div class="dev-head"><span class="dev-tag"><i></i>Design review · Events</span><button class="dev-x" type="button" aria-label="Collapse state controls" aria-expanded="true" onClick="{{toggleDev}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div>
+<div class="dev-body">
+<div class="dev-h">Listing</div>
+<div class="dev-grid"><sc-for list="{{presetsList}}" as="p" hint-placeholder-count="9"><button class="{{p.cls}}" type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div>
+<div class="dev-h">Details, form &amp; lifecycle</div>
+<div class="dev-grid"><sc-for list="{{presetsFlow}}" as="p" hint-placeholder-count="10"><button class="{{p.cls}}" type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div>
+<div class="dev-h">Cover photo</div>
+<div class="dev-grid"><sc-for list="{{presetsCover}}" as="p" hint-placeholder-count="6"><button class="{{p.cls}}" type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div>
+<div class="dev-h">Simulated API</div>
+<div class="dev-row"><label for="dev-save">Next save response</label><select id="dev-save" value="{{nextSave}}" onChange="{{onSave}}"><option value="ok">200 · Saved</option><option value="fail">Network failure</option></select></div>
+<div class="dev-row"><label for="dev-up">Next cover upload</label><select id="dev-up" value="{{nextUpload}}" onChange="{{onUpload}}"><option value="ok">Uploaded and optimised</option><option value="network">Upload fails (network)</option><option value="process">Can't optimise under 1 MB</option></select></div>
+<div class="dev-row"><label for="dev-rel">Released modules (event details)</label><select id="dev-rel" value="{{relStr}}" onChange="{{onRel}}"><option value="10">V1.0 · Complete MVP</option><option value="5">V0.5 · + Gallery &amp; memories</option><option value="4">V0.4 · + Livestreams</option><option value="3">V0.3 · + Guests &amp; RSVP</option><option value="2">V0.2 · + Tasks, expenses, vendors</option><option value="1">V0.1 · Identity, events, organisers</option></select></div>
+<div class="dev-row"><label for="dev-role">Organiser role</label><select id="dev-role" value="{{role}}" onChange="{{onRole}}"><option value="admin">Admin · Ananya Sharma</option><option value="manager">Manager · Rohan Mehta</option></select></div>
+<div class="dev-row"><label>Simulated clock (IST)</label><div style="font-weight: 700; color: #F5EAED">{{clockLabel}}</div></div>
+<div class="dev-foot"><span>Never rendered in production builds.</span><button class="dev-btn" type="button" onClick="{{reset}}">Reset</button></div>
+</div>
+</aside>
+</sc-if>
+<sc-if value="{{devChip}}" hint-placeholder-val="{{ false }}"><button class="dev-chip" type="button" aria-expanded="false" aria-label="Open design-review state controls" onClick="{{toggleDev}}"><i></i>Review · States</button></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"devTools":{"editor":"boolean","default":true,"section":"Design review"},"devPanelOpen":{"editor":"boolean","default":false,"section":"Design review"},"startView":{"editor":"enum","options":["list","details","create","archived"],"default":"create","section":"Design review"},"startCollapsed":{"editor":"boolean","default":false,"section":"Design review"},"$preview":{"width":1440,"height":1000}}'>
+var SAMPLE_PHOTO = 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%201600%20900%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22s%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%232E2238%22/%3E%3Cstop%20offset=%22.55%22%20stop-color=%22%238E4E55%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23E7A86F%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22w%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23C98A5E%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%233B2A36%22/%3E%3C/linearGradient%3E%3Cfilter%20id=%22b%22%3E%3CfeGaussianBlur%20stdDeviation=%2214%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width=%221600%22%20height=%22900%22%20fill=%22url%28%23s%29%22/%3E%3Crect%20y=%22600%22%20width=%221600%22%20height=%22300%22%20fill=%22url%28%23w%29%22/%3E%3Cg%20fill=%22%232A1E27%22%20opacity=%22.85%22%3E%3Cpath%20d=%22M180%20600V400q120-150%20240%200v200z%22/%3E%3Cpath%20d=%22M460%20600V360q160-200%20320%200v240z%22/%3E%3Cpath%20d=%22M820%20600V380q140-170%20280%200v220z%22/%3E%3Cpath%20d=%22M1140%20600V420q110-130%20220%200v180z%22/%3E%3Crect%20x=%22120%22%20y=%22590%22%20width=%221360%22%20height=%2214%22/%3E%3C/g%3E%3Cg%20filter=%22url%28%23b%29%22%20fill=%22%23FFD8A0%22%3E%3Ccircle%20cx=%22240%22%20cy=%22300%22%20r=%2226%22%20opacity=%220.7%22/%3E%3Ccircle%20cx=%22380%22%20cy=%22250%22%20r=%2218%22%20opacity=%220.6%22/%3E%3Ccircle%20cx=%22560%22%20cy=%22220%22%20r=%2230%22%20opacity=%220.75%22/%3E%3Ccircle%20cx=%22760%22%20cy=%22260%22%20r=%2222%22%20opacity=%220.6%22/%3E%3Ccircle%20cx=%22940%22%20cy=%22230%22%20r=%2228%22%20opacity=%220.7%22/%3E%3Ccircle%20cx=%221120%22%20cy=%22270%22%20r=%2220%22%20opacity=%220.6%22/%3E%3Ccircle%20cx=%221300%22%20cy=%22240%22%20r=%2226%22%20opacity=%220.7%22/%3E%3Ccircle%20cx=%221450%22%20cy=%22300%22%20r=%2218%22%20opacity=%220.5%22/%3E%3Ccircle%20cx=%22320%22%20cy=%22700%22%20r=%2220%22%20opacity=%220.35%22/%3E%3Ccircle%20cx=%22700%22%20cy=%22720%22%20r=%2226%22%20opacity=%220.35%22/%3E%3Ccircle%20cx=%221180%22%20cy=%22710%22%20r=%2222%22%20opacity=%220.35%22/%3E%3C/g%3E%3C/svg%3E';
+var TYPES = [
+  ['haldi', 'Haldi'], ['mehendi', 'Mehendi'], ['sangeet', 'Sangeet'], ['wedding', 'Wedding Ceremony'],
+  ['reception', 'Reception'], ['engagement', 'Engagement'], ['arrivals', 'Guest arrivals'], ['custom', 'Custom']
+];
+var TYPE_NAME = {}; TYPES.forEach(function (t) { TYPE_NAME[t[0]] = t[1]; });
+var HAVELI = 'Pichola Haveli, Lal Ghat, Udaipur, Rajasthan 313001';
+var SEED = [
+  { id: 'eng', type: 'engagement', name: 'Engagement', start: '2026-10-18T18:30', end: '2026-10-18T22:30', venue: 'Mehta residence', address: 'Civil Lines, Jaipur', maps: '', desc: 'An intimate ring ceremony with both families, followed by dinner at home.', dress: 'Festive', completed: true, doneOn: '18 Oct 2026', archived: true, archOn: '2 Nov 2026', mod: { t: [9, 9], exp: '₹1,10,000', v: 2, g: 42, rs: 0, live: 'Not used', ph: 312 } },
+  { id: 'arr', type: 'arrivals', name: 'Guest arrivals', start: '2027-02-11T12:00', end: '2027-02-12T18:00', venue: 'Pichola Haveli', address: HAVELI, maps: 'https://maps.app.goo.gl/PicholaHaveli', desc: 'Airport and station pickups through both days, check-in at the haveli, and a welcome hamper in every room.', dress: '', mod: { t: [5, 6], exp: '₹1,85,000', v: 2, g: 164, rs: 0, live: 'Not used', ph: 0 } },
+  { id: 'haldi', type: 'haldi', name: 'Haldi', start: '2027-02-12T10:00', end: '2027-02-12T13:00', venue: 'Courtyard, Pichola Haveli', address: HAVELI, maps: 'https://maps.app.goo.gl/PicholaHaveli', desc: 'A morning of turmeric, marigolds and folk songs in the courtyard, for close family.', dress: 'Shades of yellow. Wear something you don’t mind getting turmeric on.', mod: { t: [6, 6], exp: '₹95,000', v: 2, g: 58, rs: 4, live: 'Not used', ph: 0 } },
+  { id: 'mehendi', type: 'mehendi', name: 'Mehendi', start: '2027-02-12T16:00', end: '2027-02-12T21:00', venue: 'Garden terrace', address: HAVELI, maps: 'https://maps.app.goo.gl/PicholaHaveli', desc: 'Henna artists from 4 PM, chaat counters and a dholki as the sun goes down.', dress: 'Greens and pastels', mod: { t: [8, 9], exp: '₹2,10,000', v: 3, g: 120, rs: 18, live: 'Not used', ph: 0 } },
+  { id: 'sangeet', type: 'sangeet', name: 'Sangeet', start: '2027-02-13T19:30', end: '2027-02-14T01:00', venue: 'Durbar hall', address: HAVELI, maps: 'https://maps.app.goo.gl/PicholaHaveli', desc: 'Family performances, a live dhol and dancing past midnight.', dress: 'Indo-western glamour', mod: { t: [7, 11], exp: '₹4,60,000', v: 4, g: 182, rs: 64, live: 'Scheduled', ph: 0 } },
+  { id: 'wedding', type: 'wedding', name: 'Wedding Ceremony', start: '2027-02-14T18:00', end: '2027-02-14T23:30', venue: 'Lakeside lawn', address: HAVELI, maps: 'https://maps.app.goo.gl/PicholaHaveli', desc: 'Baraat at 6:00 PM, pheras at sunset by the lake, then dinner under the stars.', dress: 'Traditional Indian', mod: { t: [12, 16], exp: '₹7,80,000', v: 6, g: 186, rs: 96, live: 'Scheduled', ph: 0 } },
+  { id: 'reception', type: 'reception', name: 'Reception', start: '2027-02-15T20:00', end: '', venue: '', address: '', maps: '', desc: '', dress: 'Black tie or Indian formal', mod: { t: [3, 6], exp: '₹2,00,000', v: 3, g: 210, rs: 120, live: 'Not scheduled', ph: 0 } }
+];
+var SCEN = {
+  week: { now: '2027-02-14T21:00', done: ['arr', 'haldi', 'mehendi'] },
+  planning: { now: '2026-12-08T11:30', done: [] },
+  reminders: { now: '2027-02-14T10:00', done: ['haldi'] },
+  after: { now: '2027-02-20T12:00', done: ['arr', 'haldi', 'mehendi', 'sangeet', 'wedding', 'reception'] }
+};
+var PRESETS_LIST = [['week', 'Wedding week'], ['planning', 'Planning · all upcoming'], ['reminders', 'Several reminders'], ['after', 'After the wedding'], ['empty', 'First use'], ['filterEmpty', 'Empty filter'], ['loading', 'Loading'], ['error', 'API failure'], ['archived', 'Archived events']];
+var PRESETS_FLOW = [['details', 'Event details'], ['detailsUp', 'Details · upcoming, no venue'], ['detailsDone', 'Details · completed'], ['detailsArch', 'Details · archived'], ['create', 'Add event'], ['edit', 'Edit event'], ['invalid', 'Form validation'], ['saveFail', 'Save failure'], ['unsaved', 'Unsaved changes'], ['endDialog', 'End event dialog'], ['endMany', 'End several events'], ['archDialog', 'Archive dialog'], ['reopened', 'Reopened event']];
+var PRESETS_COVER = [['cover', 'Cover · default'], ['coverUp', 'Uploading'], ['coverDone', 'Uploaded'], ['coverBig', 'File too large'], ['coverType', 'Wrong file type'], ['coverFail', 'Upload failed'], ['coverProc', "Can't optimise"], ['coverPhoto', 'Card with photo']];
+var NOTIFS = [
+  { t: '3 new RSVP replies for the Sangeet', s: '10 min ago' },
+  { t: 'Task due in 4 days: Confirm sound and lighting', s: 'Sangeet · 1h ago' },
+  { t: 'Isha Mehta joined as a manager', s: 'Yesterday' }
+];
+var ME = {
+  admin: { name: 'Ananya Sharma', initials: 'AS', email: 'ananya@example.com', role: 'Admin', av: 'av a1' },
+  manager: { name: 'Rohan Mehta', initials: 'RM', email: 'rohan@example.com', role: 'Manager', av: 'av a4' }
+};
+var WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+var MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function P(s) { return { y: +s.slice(0, 4), m: +s.slice(5, 7), d: +s.slice(8, 10), h: +s.slice(11, 13) || 0, mi: +s.slice(14, 16) || 0 }; }
+function wdi(s) { var p = P(s); return new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay(); }
+function longDate(s) { var p = P(s); return WD[wdi(s)] + ', ' + p.d + ' ' + MO[p.m - 1] + ' ' + p.y; }
+function shortDate(s) { var p = P(s); return WD[wdi(s)].slice(0, 3) + ' ' + p.d + ' ' + MO[p.m - 1].slice(0, 3); }
+function t12(s) { var p = P(s); return (p.h % 12 || 12) + ':' + pad(p.mi) + ' ' + (p.h < 12 ? 'AM' : 'PM'); }
+function mins(s) { var p = P(s); return Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi) / 60000; }
+function dayDiff(a, b) { return Math.round((mins(b.slice(0, 10) + 'T00:00') - mins(a.slice(0, 10) + 'T00:00')) / 1440); }
+function timeLabel(e) {
+  if (!e.end) return t12(e.start) + ' onwards';
+  var dd = dayDiff(e.start, e.end);
+  if (dd === 0) return t12(e.start) + ' – ' + t12(e.end);
+  if (dd === 1 && mins(e.end) - mins(e.start) < 1440) return t12(e.start) + ' – ' + t12(e.end) + ' (next day)';
+  return shortDate(e.start) + ', ' + t12(e.start) + ' – ' + shortDate(e.end) + ', ' + t12(e.end);
+}
+function statusOf(e, now) { if (e.archived) return 'archived'; if (e.completed) return 'completed'; return now >= e.start ? 'ongoing' : 'upcoming'; }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function fmtMB(b) { return (b / 1048576).toFixed(1) + ' MB'; }
+function blankDraft() { return { type: '', name: '', date: '', time: '', endDate: '', endTime: '', venue: '', address: '', maps: '', desc: '', dress: '', photo: '' }; }
+var MAPS_RE = /^https?:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)/i;
+function validate(d, show) {
+  var e = {};
+  if (!d.name.trim()) e.name = 'Enter an event name.';
+  if (!d.date) e.date = 'Choose a date.';
+  else if (+d.date.slice(0, 4) < 2000 || +d.date.slice(0, 4) > 2100) e.date = 'Enter a real date, like 14/02/2027.';
+  if (!d.time) e.time = 'Choose a start time.';
+  if (show.end && (d.endDate || d.endTime)) {
+    if (!d.endTime) e.endTime = 'Choose an end time, or remove the end.';
+    else if (d.date && d.time) {
+      var end = (d.endDate || d.date) + 'T' + d.endTime, start = d.date + 'T' + d.time;
+      if (end <= start) e.endTime = 'This is before the start. If it runs past midnight, set the end date to the next day.';
+    }
+    if (d.endDate && d.date && d.endDate < d.date) e.endDate = 'The end date is before the start date.';
+  }
+  if (show.venue && d.maps && !MAPS_RE.test(d.maps.trim())) e.maps = 'Paste a Google Maps link, like https://maps.app.goo.gl/…';
+  return e;
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { role: 'admin', rel: 10, nextSave: 'ok', nextUpload: 'ok', devOpen: (props && props.devPanelOpen) ?? false, collapsed: (props && props.startCollapsed) ?? false, menu: null, toast: '' };
+    Object.assign(this.state, this.scen('week'));
+    var sv = (props && props.startView) ?? 'create';
+    if (sv === 'details') Object.assign(this.state, { view: 'details', detailId: 'sangeet', preset: 'details' });
+    if (sv === 'archived') Object.assign(this.state, { view: 'archived', preset: 'archived' });
+    if (sv === 'create') Object.assign(this.state, { form: this.newForm('create'), preset: 'create' });
+  }
+  componentWillUnmount() { ['_t', '_toast', '_up'].forEach((k) => { if (this[k]) { clearTimeout(this[k]); clearInterval(this[k]); } }); }
+  scen(id) {
+    var key = SCEN[id] ? id : 'week';
+    var s = SCEN[key];
+    var evs = clone(SEED).map(function (e) { if (s.done.indexOf(e.id) >= 0) { e.completed = true; e.doneOn = e.doneOn || ''; } return e; });
+    return { events: evs, now: s.now, view: 'list', filter: 'all', load: 'ok', snoozed: false, menuFor: null, form: null, dlg: null, unsaved: false, cover: null, busyDlg: false, preset: id, detailId: null, toastAct: null };
+  }
+  say(msg, act) {
+    if (this._toast) clearTimeout(this._toast);
+    this.setState({ toast: msg, toastAct: act || null, menu: null });
+    this._toast = setTimeout(() => { this._toast = null; this.setState({ toast: '', toastAct: null }); }, 3600);
+  }
+  later(fn, ms) { if (this._t) clearTimeout(this._t); this._t = setTimeout(() => { this._t = null; fn(); }, ms || 1100); }
+  ev(id) { return (this.state.events || []).filter(function (e) { return e.id === id; })[0]; }
+  patch(id, fn) { this.setState({ events: this.state.events.map(function (e) { if (e.id !== id) return e; var c = clone(e); fn(c); return c; }) }); }
+  top() { try { window.scrollTo(0, 0); } catch (e) {} }
+  // ----- form
+  newForm(mode, e, presetType) {
+    var d = blankDraft();
+    if (e) Object.assign(d, { type: e.type, name: e.name, date: e.start.slice(0, 10), time: e.start.slice(11, 16), endDate: e.end ? e.end.slice(0, 10) : '', endTime: e.end ? e.end.slice(11, 16) : '', venue: e.venue || '', address: e.address || '', maps: e.maps || '', desc: e.desc || '', dress: e.dress || '', photo: e.photo || '' });
+    if (presetType) { d.type = presetType; d.name = presetType === 'custom' ? '' : TYPE_NAME[presetType]; }
+    var show = { end: !!d.endTime, venue: !!(d.venue || d.address || d.maps), details: !!(d.desc || d.dress) };
+    return { mode: mode, id: e ? e.id : null, draft: d, show: show, errors: {}, tried: false, dirty: false, saving: false, saveErr: false };
+  }
+  openForm(mode, e, presetType) { this.setState({ form: this.newForm(mode, e, presetType), menuFor: null, menu: null, preset: null }); }
+  setDraft(k, v) {
+    var f = clone(this.state.form); f.draft[k] = v; f.dirty = true; f.saveErr = false;
+    if (f.tried) f.errors = validate(f.draft, f.show); else delete f.errors[k];
+    this.setState({ form: f });
+  }
+  pickPreset(type) {
+    var f = clone(this.state.form), d = f.draft;
+    var prevLabel = d.type ? TYPE_NAME[d.type] : '';
+    if (d.type === type) { d.type = ''; } else {
+      if (type !== 'custom' && (!d.name.trim() || d.name === prevLabel)) d.name = TYPE_NAME[type];
+      if (type === 'custom' && d.name === prevLabel) d.name = '';
+      d.type = type;
+    }
+    f.dirty = true; if (f.errors.name && d.name) delete f.errors.name;
+    this.setState({ form: f });
+  }
+  closeForm(force) {
+    if (!this.state.form) return;
+    if (!force && this.state.form.dirty) { this.setState({ unsaved: true }); return; }
+    this.setState({ form: null, unsaved: false });
+  }
+  submitForm(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var f = clone(this.state.form); if (!f || f.saving) return;
+    f.tried = true; f.errors = validate(f.draft, f.show); f.saveErr = false;
+    if (Object.keys(f.errors).length) { this.setState({ form: f }); return; }
+    f.saving = true; this.setState({ form: f, preset: null });
+    this.later(() => {
+      if (this.state.nextSave === 'fail') { var g = clone(this.state.form); g.saving = false; g.saveErr = true; this.setState({ form: g }); return; }
+      var d = this.state.form.draft, s = this.state.form.show;
+      var data = { type: d.type || 'custom', name: d.name.trim(), start: d.date + 'T' + d.time, end: s.end && d.endTime ? (d.endDate || d.date) + 'T' + d.endTime : '', venue: s.venue ? d.venue.trim() : '', address: s.venue ? d.address.trim() : '', maps: s.venue ? d.maps.trim() : '', desc: s.details ? d.desc.trim() : '', dress: s.details ? d.dress.trim() : '', photo: d.photo || '' };
+      if (this.state.form.mode === 'edit') {
+        var id = this.state.form.id;
+        this.patch(id, function (e) { Object.assign(e, data); });
+        this.setState({ form: null });
+        this.say('Changes to ' + data.name + ' saved');
+      } else {
+        var ne = Object.assign({ id: 'n' + Date.now(), completed: false, archived: false, mod: { t: [0, 0], exp: '₹0', v: 0, g: 0, rs: 0, live: 'Not scheduled', ph: 0 } }, data);
+        this.setState({ events: this.state.events.concat([ne]), form: null, view: 'list', filter: 'all', load: 'ok' });
+        this.say(data.name + ' added to ' + shortDate(data.start), { label: 'View', run: () => this.openDetails(ne.id) });
+      }
+    }, 1200);
+  }
+  // ----- lifecycle
+  openDetails(id) { this.setState({ view: 'details', detailId: id, menuFor: null, toast: '', preset: null }); this.top(); }
+  askEnd(ids) { var picks = {}; ids.forEach(function (i) { picks[i] = true; }); this.setState({ dlg: { kind: 'end', ids: ids, picks: picks }, menuFor: null, preset: null }); }
+  confirmEnd() {
+    var dlg = this.state.dlg; var ids = dlg.ids.filter(function (i) { return dlg.picks[i]; });
+    if (!ids.length) return;
+    this.setState({ busyDlg: true });
+    this.later(() => {
+      var now = this.state.now, p = P(now), on = p.d + ' ' + MO[p.m - 1].slice(0, 3) + ' ' + p.y;
+      this.setState({ events: this.state.events.map(function (e) { if (ids.indexOf(e.id) < 0) return e; var c = clone(e); c.completed = true; c.doneOn = on; return c; }), dlg: null, busyDlg: false });
+      var names = ids.map((i) => this.ev(i).name);
+      this.say(names.length === 1 ? names[0] + ' marked as completed' : names.length + ' events marked as completed', { label: 'Undo', run: () => this.reopen(ids, true) });
+    }, 900);
+  }
+  reopen(ids, quiet) {
+    var now = this.state.now;
+    this.setState({ events: this.state.events.map(function (e) { if (ids.indexOf(e.id) < 0) return e; var c = clone(e); c.completed = false; c.doneOn = ''; return c; }), menuFor: null, preset: null });
+    if (quiet) { this.say('Back to how it was'); return; }
+    var e = this.ev(ids[0]);
+    this.say(e.name + ' reopened · ' + (now >= e.start ? 'Ongoing' : 'Upcoming') + ' again');
+  }
+  askArchive(id) { this.setState({ dlg: { kind: 'arch', id: id }, menuFor: null, preset: null }); }
+  confirmArchive() {
+    var id = this.state.dlg.id; this.setState({ busyDlg: true });
+    this.later(() => {
+      var p = P(this.state.now), on = p.d + ' ' + MO[p.m - 1].slice(0, 3) + ' ' + p.y;
+      this.patch(id, function (e) { e.archived = true; e.archOn = on; });
+      this.setState({ dlg: null, busyDlg: false });
+      this.say(this.ev(id).name + ' archived', { label: 'View archive', run: () => { this.setState({ view: 'archived', toast: '' }); this.top(); } });
+    }, 900);
+  }
+  // ----- cover
+  openCover(target) { this.setState({ cover: { target: target, phase: 'idle', pct: 0 }, menuFor: null, preset: null }); }
+  coverPhoto(target) {
+    if (target === 'draft') return this.state.form ? this.state.form.draft.photo : '';
+    var e = this.ev(target); return e ? e.photo || '' : '';
+  }
+  setCoverPhoto(target, url) {
+    if (target === 'draft') { var f = clone(this.state.form); f.draft.photo = url; f.dirty = true; this.setState({ form: f }); }
+    else this.patch(target, function (e) { e.photo = url; });
+  }
+  pickFile() { try { var el = document.getElementById('cover-file'); if (el) { el.value = ''; el.click(); } } catch (e) {} }
+  onFile(ev) {
+    var file = ev && ev.target && ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var okType = /^image\/(jpeg|png)$/.test(file.type) || /\.(jpe?g|png)$/i.test(file.name);
+    if (!okType) { this.coverErr('type', file.name); return; }
+    if (file.size > 5 * 1048576) { this.coverErr('size', file.name, file.size); return; }
+    var url = ''; try { url = URL.createObjectURL(file); } catch (e) {}
+    var img = new Image();
+    img.onload = () => { var r = Math.min(1, 1600 / img.naturalWidth, 900 / img.naturalHeight); this._dims = [Math.round(img.naturalWidth * r), Math.round(img.naturalHeight * r)]; };
+    img.src = url;
+    this.startUpload(url, file.name, file.size);
+  }
+  coverErr(kind, name, size) {
+    var c = clone(this.state.cover || { target: 'draft' });
+    c.phase = 'error'; c.fileName = name;
+    if (kind === 'type') c.err = { title: 'Choose a JPG or PNG photo', body: (name ? '“' + name + '” isn’t a JPG or PNG. ' : '') + 'Other formats, such as HEIC or GIF, aren’t supported yet.', retry: false };
+    if (kind === 'size') c.err = { title: 'This photo is too large', body: (name || 'It') + ' is ' + fmtMB(size) + '. Choose a photo under 5 MB.', retry: false };
+    if (kind === 'network') c.err = { title: 'The upload didn’t finish', body: 'Check your connection and try again. Your current cover hasn’t changed.', retry: true };
+    if (kind === 'process') c.err = { title: 'We couldn’t optimise this photo', body: 'It didn’t fit under 1 MB as WebP. Try a smaller or less detailed photo.', retry: false };
+    this.setState({ cover: c });
+  }
+  startUpload(url, name, size) {
+    if (this._up) clearInterval(this._up);
+    var c = clone(this.state.cover); c.phase = 'uploading'; c.pct = 6; c.img = url; c.fileName = name; c.fileSize = size; c.err = null;
+    this.setState({ cover: c });
+    this._up = setInterval(() => {
+      var cc = this.state.cover; if (!cc || cc.phase !== 'uploading') { clearInterval(this._up); this._up = null; return; }
+      var pct = Math.min(100, cc.pct + 9 + Math.round(Math.random() * 9));
+      if (pct >= 100) {
+        clearInterval(this._up); this._up = null;
+        if (this.state.nextUpload === 'network') { this.coverErr('network', name); return; }
+        this.setState({ cover: Object.assign(clone(cc), { pct: 100, phase: 'processing' }) });
+        this.later(() => {
+          var c2 = this.state.cover; if (!c2) return;
+          if (this.state.nextUpload === 'process') { this.coverErr('process', name); return; }
+          var dims = this._dims || [1600, 900];
+          this.setCoverPhoto(c2.target, c2.img);
+          this.setState({ cover: Object.assign(clone(c2), { phase: 'done', meta: 'Saved as WebP · ' + dims[0] + ' × ' + dims[1] + ' px · under 1 MB' }) });
+          if (c2.target !== 'draft') this.say('Cover photo updated');
+        }, 900);
+      } else this.setState({ cover: Object.assign(clone(cc), { pct: pct }) });
+    }, 160);
+  }
+  samplePhoto() { this._dims = [1600, 900]; this.startUpload(SAMPLE_PHOTO, 'udaipur-evening.jpg', 3.4 * 1048576); }
+  removeCover(target) {
+    var t = target || (this.state.cover && this.state.cover.target);
+    var name = t === 'draft' ? '' : this.ev(t).name;
+    this.setCoverPhoto(t, '');
+    this.setState({ cover: null });
+    this.say(t === 'draft' ? 'Photo removed. The illustration is back.' : 'Cover photo removed from ' + name);
+  }
+  // ----- dev scenarios
+  preset(id) {
+    if (this._up) { clearInterval(this._up); this._up = null; }
+    var base = this.scen(SCEN[id] ? id : 'week');
+    base.preset = id;
+    var st = base;
+    switch (id) {
+      case 'empty': st.events = []; break;
+      case 'filterEmpty': Object.assign(st, this.scen('after'), { preset: id, filter: 'upcoming' }); break;
+      case 'loading': st.load = 'loading'; break;
+      case 'error': st.load = 'error'; break;
+      case 'archived': st.view = 'archived'; break;
+      case 'details': st.view = 'details'; st.detailId = 'sangeet'; break;
+      case 'detailsUp': st.view = 'details'; st.detailId = 'reception'; break;
+      case 'detailsDone': st.view = 'details'; st.detailId = 'mehendi'; break;
+      case 'detailsArch': st.view = 'details'; st.detailId = 'eng'; break;
+      case 'create': st.form = this.newForm('create'); break;
+      case 'edit': st.form = this.newForm('edit', st.events.filter(function (e) { return e.id === 'sangeet'; })[0]); break;
+      case 'invalid': var f = this.newForm('create'); f.draft = Object.assign(blankDraft(), { type: 'sangeet', name: '', date: '2027-02-13', time: '19:30', endDate: '2027-02-13', endTime: '01:00', venue: 'Durbar hall', maps: 'durbar hall udaipur' }); f.show = { end: true, venue: true, details: false }; f.tried = true; f.dirty = true; f.errors = validate(f.draft, f.show); st.form = f; break;
+      case 'saveFail': var f2 = this.newForm('edit', st.events.filter(function (e) { return e.id === 'sangeet'; })[0]); f2.dirty = true; f2.saveErr = true; st.form = f2; break;
+      case 'unsaved': var f3 = this.newForm('edit', st.events.filter(function (e) { return e.id === 'sangeet'; })[0]); f3.draft.dress = 'Indo-western glamour, metallics welcome'; f3.dirty = true; st.form = f3; st.unsaved = true; break;
+      case 'endDialog': st.dlg = { kind: 'end', ids: ['sangeet'], picks: { sangeet: true } }; break;
+      case 'endMany': Object.assign(st, this.scen('reminders'), { preset: id }); st.dlg = { kind: 'end', ids: ['arr', 'mehendi'], picks: { arr: true, mehendi: true } }; break;
+      case 'archDialog': st.dlg = { kind: 'arch', id: 'haldi' }; break;
+      case 'reopened': st.events.forEach(function (e) { if (e.id === 'mehendi') { e.completed = false; } }); st.toast = 'Mehendi reopened · Ongoing again'; break;
+      case 'cover': st.cover = { target: 'sangeet', phase: 'idle', pct: 0 }; break;
+      case 'coverUp': st.cover = { target: 'sangeet', phase: 'uploading', pct: 64, img: SAMPLE_PHOTO, fileName: 'udaipur-evening.jpg', fileSize: 3.4 * 1048576 }; break;
+      case 'coverDone': st.events.forEach(function (e) { if (e.id === 'sangeet') e.photo = SAMPLE_PHOTO; }); st.cover = { target: 'sangeet', phase: 'done', pct: 100, img: SAMPLE_PHOTO, meta: 'Saved as WebP · 1600 × 900 px · under 1 MB' }; break;
+      case 'coverBig': st.cover = { target: 'sangeet', phase: 'error', fileName: 'DSC_0412.png', err: { title: 'This photo is too large', body: 'DSC_0412.png is 8.6 MB. Choose a photo under 5 MB.', retry: false } }; break;
+      case 'coverType': st.cover = { target: 'sangeet', phase: 'error', fileName: 'IMG_2231.HEIC', err: { title: 'Choose a JPG or PNG photo', body: '“IMG_2231.HEIC” isn’t a JPG or PNG. Other formats, such as HEIC or GIF, aren’t supported yet.', retry: false } }; break;
+      case 'coverFail': st.cover = { target: 'sangeet', phase: 'error', img: SAMPLE_PHOTO, fileName: 'udaipur-evening.jpg', err: { title: 'The upload didn’t finish', body: 'Check your connection and try again. Your current cover hasn’t changed.', retry: true } }; break;
+      case 'coverProc': st.cover = { target: 'sangeet', phase: 'error', fileName: 'lake-panorama.png', err: { title: 'We couldn’t optimise this photo', body: 'It didn’t fit under 1 MB as WebP. Try a smaller or less detailed photo.', retry: false } }; break;
+      case 'coverPhoto': st.events.forEach(function (e) { if (e.id === 'sangeet') e.photo = SAMPLE_PHOTO; }); break;
+    }
+    this.setState(st);
+    if (id === 'reopened') { if (this._toast) clearTimeout(this._toast); this._toast = setTimeout(() => this.setState({ toast: '' }), 3600); }
+  }
+  // ----- view model
+  card(e, st) {
+    var s = statusOf(e, st.now), self = this, id = e.id;
+    var actions = [];
+    if (s !== 'archived') {
+      actions.push({ label: 'View event', run: () => self.openDetails(id) });
+      actions.push({ label: 'Edit event', run: () => self.openForm('edit', self.ev(id)) });
+      actions.push({ label: 'Edit cover photo', run: () => self.openCover(id) });
+      if (s === 'ongoing') actions.push({ label: 'End event', run: () => self.askEnd([id]) });
+      if (s === 'completed') actions.push({ label: 'Reopen event', run: () => self.reopen([id]) });
+      actions.push({ label: 'Archive event', run: () => self.askArchive(id), danger: true });
+    }
+    var o = {
+      id: id, name: e.name, time: timeLabel(e), venue: e.venue, hasVenue: !!e.venue,
+      cls: 'ev-card' + (s === 'completed' ? ' is-done' : ''), cv: 'cv-' + e.type,
+      hasPhoto: !!e.photo, photo: e.photo || '', canCover: s !== 'archived',
+      coverLabel: 'Edit cover photo for ' + e.name,
+      isOn: s === 'ongoing', isDone: s === 'completed', isArch: s === 'archived',
+      hasMenu: s !== 'archived', menuOpen: st.menuFor === id, menuExp: st.menuFor === id ? 'true' : 'false', menuLabel: 'Actions for ' + e.name,
+      toggleMenu: () => self.setState({ menuFor: self.state.menuFor === id ? null : id, menu: null }),
+      actions: actions.map(function (a) { return { label: a.label, cls: 'mi' + (a.danger ? ' danger' : ''), run: a.run }; }),
+      editCover: () => self.openCover(id), view: () => self.openDetails(id), viewLabel: 'View ' + e.name
+    };
+    TYPES.forEach(function (t) { o['t_' + t[0]] = e.type === t[0]; });
+    return o;
+  }
+  groupsFor(list, st) {
+    var map = {}, order = [], self = this, today = st.now.slice(0, 10);
+    list.slice().sort(function (a, b) { return a.start < b.start ? -1 : 1; }).forEach(function (e) {
+      var k = e.start.slice(0, 10); if (!map[k]) { map[k] = []; order.push(k); } map[k].push(e);
+    });
+    return order.map(function (k) { var n = map[k].length; return { hid: 'g-' + k, label: longDate(k), count: n + (n === 1 ? ' event' : ' events'), today: k === today, cards: map[k].map(function (e) { return self.card(e, st); }) }; });
+  }
+  renderVals() {
+    var st = this.state || {}, self = this;
+    var now = st.now, evs = st.events || [];
+    var active = evs.filter(function (e) { return !e.archived; });
+    var archived = evs.filter(function (e) { return e.archived; });
+    var by = { upcoming: [], ongoing: [], completed: [] };
+    active.forEach(function (e) { by[statusOf(e, now)].push(e); });
+    var list = st.filter === 'all' ? active : by[st.filter];
+    var ok = st.load === 'ok';
+    var due = by.ongoing.filter(function (e) { return (mins(now) - mins(e.start)) / 60 > 24; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+    var showRemind = ok && st.view === 'list' && due.length > 0 && !st.snoozed;
+    var r1 = '', rb = '', r2 = '';
+    if (due.length === 1) { r1 = 'Has '; rb = due[0].name; r2 = ' finished? This event started more than 24 hours ago.'; }
+    else if (due.length > 1) { r1 = due.length + ' events may have finished. '; rb = due.slice(0, -1).map(function (e) { return e.name; }).join(', ') + ' and ' + due[due.length - 1].name; r2 = ' started more than 24 hours ago.'; }
+    var spanFirst = active.length ? active.slice().sort(function (a, b) { return a.start < b.start ? -1 : 1; }) : [];
+    var listSub = active.length ? active.length + (active.length === 1 ? ' event' : ' events') + ' from ' + P(spanFirst[0].start).d + ' ' + MO[P(spanFirst[0].start).m - 1] + ' to ' + P(spanFirst[spanFirst.length - 1].start).d + ' ' + MO[P(spanFirst[spanFirst.length - 1].start).m - 1] + ' ' + P(spanFirst[spanFirst.length - 1].start).y + ' · Times in IST' : 'Plan each celebration, ceremony by ceremony.';
+    var viewList = st.view === 'list', viewArch = st.view === 'archived';
+    var groups = viewArch ? this.groupsFor(archived, st) : this.groupsFor(list, st);
+    var FE = { upcoming: ['No upcoming events', 'Everything on the schedule has started or finished.'], ongoing: ['Nothing is happening right now', 'Events show here from their start time until you end them.'], completed: ['No completed events yet', 'When an event is over, end it and it will show here.'] };
+    var filterEmpty = ok && viewList && active.length > 0 && list.length === 0;
+    var firstUse = ok && viewList && active.length === 0;
+    var me = ME[st.role] || ME.admin, m = st.menu, rel = st.rel;
+    var unread = st.notifRead ? 0 : NOTIFS.length;
+    var go = (label) => () => this.say(label);
+    // details
+    var de = st.view === 'details' ? this.ev(st.detailId) : null, d = {};
+    if (de) {
+      var ds = statusOf(de, now), id = de.id;
+      var acts = [];
+      if (ds !== 'archived') {
+        acts.push({ label: 'Edit cover photo', run: () => self.openCover(id) });
+        if (ds === 'completed') acts.push({ label: 'Reopen event', run: () => self.reopen([id]) });
+        acts.push({ label: 'Archive event', run: () => self.askArchive(id), danger: true });
+      }
+      var mo = de.mod || { t: [0, 0] };
+      d = {
+        name: de.name, cv: 'cv-' + de.type, hasPhoto: !!de.photo, photo: de.photo || '', photoAlt: 'Cover photo for ' + de.name, canCover: ds !== 'archived',
+        isOn: ds === 'ongoing', isUp: ds === 'upcoming', isToday: (ds === 'upcoming' || ds === 'ongoing') && de.start.slice(0, 10) === now.slice(0, 10), isDone: ds === 'completed', isArch: ds === 'archived',
+        doneOn: de.doneOn ? ' on ' + de.doneOn : '', archOn: de.archOn ? ' on ' + de.archOn : '',
+        dateLabel: de.end && dayDiff(de.start, de.end) > 1 ? longDate(de.start) + ' – ' + longDate(de.end) : longDate(de.start), timeLabel: timeLabel(de),
+        hasVenue: !!de.venue, noVenue: !de.venue, venue: de.venue, hasAddress: !!de.address, address: de.address, hasMaps: !!de.maps, maps: de.maps,
+        hasDesc: !!de.desc, noDesc: !de.desc, desc: de.desc, hasDress: !!de.dress, noDress: !de.dress, dress: de.dress,
+        editable: ds !== 'archived', canEnd: ds === 'ongoing',
+        edit: () => self.openForm('edit', self.ev(id)), end: () => self.askEnd([id]), reopen: () => self.reopen([id]), editCover: () => self.openCover(id),
+        back: () => { self.setState({ view: ds === 'archived' ? 'archived' : 'list', menuFor: null }); self.top(); }, backLabel: ds === 'archived' ? 'Archived events' : 'Events',
+        menuOpen: st.menuFor === 'detail', menuExp: st.menuFor === 'detail' ? 'true' : 'false',
+        toggleMenu: () => self.setState({ menuFor: self.state.menuFor === 'detail' ? null : 'detail' }),
+        actions: acts.map(function (a) { return { label: a.label, cls: 'mi' + (a.danger ? ' danger' : ''), run: a.run }; }),
+        m2: rel >= 2, m3: rel >= 3, m4: rel >= 4, m5: rel >= 5, hasMods: rel >= 2,
+        tasksV: mo.t[1] ? mo.t[0] + ' of ' + mo.t[1] : 'No tasks', tasksS: mo.t[1] ? (mo.t[1] - mo.t[0]) + ' still to do' : 'Add tasks for this event', taskPct: mo.t[1] ? Math.round(mo.t[0] / mo.t[1] * 100) + '%' : '0%', taskAria: mo.t[1] ? mo.t[0] + ' of ' + mo.t[1] + ' tasks done' : 'No tasks',
+        expV: mo.exp, vendV: String(mo.v), vendS: mo.v === 1 ? 'vendor booked' : 'vendors booked',
+        guestV: mo.g + ' invited', guestS: mo.rs ? mo.rs + ' replies awaited' : 'No replies awaited',
+        liveV: mo.live, liveS: mo.live === 'Scheduled' ? 'Guests get the link on the day' : 'Optional, for family far away',
+        photoV: mo.ph ? mo.ph.toLocaleString('en-IN') + ' photos' : 'No photos yet', photoS: ds === 'upcoming' ? 'Guests can add photos once it starts' : 'Shared by family and guests'
+      };
+      TYPES.forEach(function (t) { d['t_' + t[0]] = de.type === t[0]; });
+    }
+    // form
+    var fm = st.form, f = {};
+    if (fm) {
+      var dr = fm.draft, er = fm.errors || {};
+      var fld = function (k) { f[k] = dr[k]; f[k + 'Cls'] = 'fld' + (er[k] ? ' bad' : ''); f[k + 'Bad'] = !!er[k]; f[k + 'Err'] = er[k] || ''; f[k + 'Inv'] = er[k] ? 'true' : 'false'; f[k + 'Desc'] = er[k] ? 'f-' + k + '-err' : (k === 'maps' ? 'f-maps-hint' : undefined); f['on_' + k] = (e) => self.setDraft(k, e && e.target ? e.target.value : ''); };
+      ['name', 'date', 'time', 'endDate', 'endTime', 'venue', 'address', 'maps', 'dress'].forEach(fld);
+      f.desc = dr.desc; f.on_desc = (e) => self.setDraft('desc', e && e.target ? e.target.value : '');
+      var nErr = Object.keys(er).length;
+      var spanText = '';
+      if (fm.show.end && dr.date && dr.time && dr.endTime && !er.endTime) {
+        var en = (dr.endDate || dr.date) + 'T' + dr.endTime, sa = dr.date + 'T' + dr.time;
+        if (en > sa) { var dd = dayDiff(sa, en); spanText = dd === 0 ? '' : (dd === 1 && mins(en) - mins(sa) < 1440 ? 'Runs past midnight, ending ' + shortDate(en) + ' at ' + t12(en) + '.' : 'Multi-day: ' + (dd + 1) + ' days, from ' + shortDate(sa) + ' to ' + shortDate(en) + '.'); }
+      }
+      Object.assign(f, {
+        title: fm.mode === 'edit' ? 'Edit event' : 'Add event', saveLabel: fm.saving ? 'Saving…' : (fm.mode === 'edit' ? 'Save changes' : 'Add event'),
+        saving: !!fm.saving, busyStr: fm.saving ? 'true' : 'false', saveErr: !!fm.saveErr, hasErrs: nErr > 1, errCount: nErr + ' things need fixing',
+        presets: TYPES.map(function (t) { var o = { label: t[1], cls: 'preset' + (dr.type === t[0] ? ' on' : ''), pressed: dr.type === t[0] ? 'true' : 'false', pick: () => self.pickPreset(t[0]) }; TYPES.forEach(function (u) { o['t_' + u[0]] = u[0] === t[0]; }); return o; }),
+        noEnd: !fm.show.end, hasEnd: !!fm.show.end, noVenue: !fm.show.venue, hasVenue: !!fm.show.venue, noDetails: !fm.show.details, hasDetails: !!fm.show.details,
+        showEnd: () => { var g = clone(self.state.form); g.show.end = true; if (!g.draft.endDate) g.draft.endDate = g.draft.date; self.setState({ form: g }); },
+        hideEnd: () => { var g = clone(self.state.form); g.show.end = false; g.draft.endDate = ''; g.draft.endTime = ''; delete g.errors.endDate; delete g.errors.endTime; g.dirty = true; self.setState({ form: g }); },
+        showVenue: () => { var g = clone(self.state.form); g.show.venue = true; self.setState({ form: g }); },
+        showDetails: () => { var g = clone(self.state.form); g.show.details = true; self.setState({ form: g }); },
+        spanHint: !!spanText, spanText: spanText,
+        cv: 'cv-' + (dr.type || 'custom'), hasPhoto: !!dr.photo, photo: dr.photo, coverBtn: dr.photo ? 'Replace photo' : 'Upload photo',
+        coverHint: dr.photo ? 'Shown on the event card and page.' : 'Until you add one, the ' + (dr.type ? TYPE_NAME[dr.type] : 'custom') + ' illustration is used.',
+        editCover: () => self.openCover('draft'), removeCover: () => self.removeCover('draft'),
+        close: () => self.closeForm(), submit: (e) => self.submitForm(e)
+      });
+    }
+    // cover dialog
+    var cv = st.cover, cm = {};
+    if (cv) {
+      var tgtType = cv.target === 'draft' ? (fm && fm.draft.type) || 'custom' : (this.ev(cv.target) || {}).type || 'custom';
+      var cur = this.coverPhoto(cv.target);
+      var busy = cv.phase === 'uploading' || cv.phase === 'processing';
+      var showImg = busy || cv.phase === 'done' ? cv.img : (cv.phase === 'error' && cv.err && cv.err.retry ? cv.img : cur);
+      cm = {
+        forName: cv.target === 'draft' ? (fm && fm.draft.name ? fm.draft.name : 'New event') : this.ev(cv.target).name,
+        cv: 'cv-' + tgtType, typeName: TYPE_NAME[tgtType] === 'Custom' ? 'arches' : TYPE_NAME[tgtType], hasImg: !!showImg, img: showImg || '',
+        busy: busy, busyText: cv.phase === 'processing' ? 'Optimising for the web…' : 'Uploading… ' + (cv.pct || 0) + '%', pct: (cv.pct || 0) + '%', pctNum: String(cv.pct || 0),
+        fileLine: cv.fileName ? cv.fileName + (cv.fileSize ? ' · ' + fmtMB(cv.fileSize) : '') : '',
+        done: cv.phase === 'done', meta: cv.meta || '', hasErr: cv.phase === 'error', errTitle: cv.err ? cv.err.title : '', errBody: cv.err ? cv.err.body : '',
+        canRetry: cv.phase === 'error' && !!(cv.err && cv.err.retry), canPick: !(cv.phase === 'error' && cv.err && cv.err.retry) && cv.phase !== 'done',
+        pickLabel: cur || cv.phase === 'error' ? 'Choose another photo' : 'Choose a photo',
+        canRemove: !!cur && !busy, closeLabel: cv.phase === 'done' ? 'Done' : 'Cancel',
+        onFile: (e) => self.onFile(e), pick: () => self.pickFile(), retry: () => self.startUpload(cv.img, cv.fileName, cv.fileSize),
+        remove: () => self.removeCover(cv.target), close: () => { if (self._up) { clearInterval(self._up); self._up = null; } self.setState({ cover: null }); }
+      };
+    }
+    var dlg = st.dlg, endIds = dlg && dlg.kind === 'end' ? dlg.ids : [];
+    var endSel = endIds.filter(function (i) { return dlg.picks[i]; });
+    var endName = endIds.length === 1 ? (this.ev(endIds[0]) || {}).name : '';
+    return {
+      sideCls: 'side' + (st.collapsed ? ' collapsed' : '') + (st.drawer ? ' open' : ''),
+      drawer: !!st.drawer, drawerExpanded: st.drawer ? 'true' : 'false',
+      openDrawer: () => this.setState({ drawer: true, menu: null }), closeDrawer: () => this.setState({ drawer: false }),
+      toggleCollapse: () => this.setState({ collapsed: !this.state.collapsed }),
+      collapseLabel: st.collapsed ? 'Expand sidebar' : 'Collapse sidebar', collapseText: st.collapsed ? 'Expand' : 'Collapse sidebar',
+      sideExpanded: st.collapsed ? 'false' : 'true', sideExpandedBool: !st.collapsed, collapsedBool: !!st.collapsed,
+      meName: me.name, meInitials: me.initials, meEmail: me.email, meRole: me.role, meAvCls: me.av,
+      m2: rel >= 2, m3: rel >= 3, m5: rel >= 5, isAdmin: st.role === 'admin', adminGroup: rel >= 2 || st.role === 'admin',
+      menuQuick: m === 'quick', menuNotif: m === 'notif', menuProfile: m === 'profile',
+      quickOpen: m === 'quick' ? 'true' : 'false', notifOpen: m === 'notif' ? 'true' : 'false', profileOpen: m === 'profile' ? 'true' : 'false',
+      toggleQuick: () => this.setState({ menu: this.state.menu === 'quick' ? null : 'quick', menuFor: null }),
+      toggleNotif: () => this.setState({ menu: this.state.menu === 'notif' ? null : 'notif', menuFor: null }),
+      toggleProfile: () => this.setState({ menu: this.state.menu === 'profile' ? null : 'profile', menuFor: null }),
+      unread: String(unread), hasUnread: unread > 0, bellLabel: unread ? 'Notifications, ' + unread + ' unread' : 'Notifications',
+      notifs: NOTIFS.map(function (n) { return { t: n.t, s: n.s, dot: 'dot' + (st.notifRead ? ' read' : '') }; }), hasNotifs: true, noNotifs: false,
+      markRead: () => this.setState({ notifRead: true }), signOut: go('Signing you out…'),
+      qa: { event: () => this.openForm('create'), task: go('Opening “Add task”…'), expense: go('Opening “Add expense”…'), guest: go('Opening “Add guest”…'), invites: go('Opening invitations…'), website: go('Opening website settings…'), photos: go('Opening photo upload…'), profile: go('Opening your profile…'), settings: go('Opening wedding settings…') },
+      onKey: (e) => {
+        if (!e || e.key !== 'Escape') return;
+        if (this.state.unsaved) { this.setState({ unsaved: false }); return; }
+        if (this.state.cover) { this.setState({ cover: null }); return; }
+        if (this.state.dlg) { this.setState({ dlg: null }); return; }
+        if (this.state.form) { this.closeForm(); return; }
+        this.setState({ menu: null, menuFor: null, drawer: false });
+      },
+      pageBusy: st.load === 'loading' ? 'true' : 'false',
+      goList: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ view: 'list', drawer: false, menuFor: null }); this.top(); },
+      viewList: viewList, viewArch: viewArch, viewDetails: !!de,
+      listSub: listSub, archLabel: archived.length ? 'Archived (' + archived.length + ')' : 'Archived events',
+      openArchived: () => { this.setState({ view: 'archived', menuFor: null, preset: null }); this.top(); },
+      addEvent: () => this.openForm('create'),
+      showFilters: ok && active.length > 0,
+      filters: [['all', 'All', active.length], ['upcoming', 'Upcoming', by.upcoming.length], ['ongoing', 'Ongoing', by.ongoing.length], ['completed', 'Completed', by.completed.length]].map(function (x) { return { label: x[1], n: String(x[2]), cls: 'flt' + (st.filter === x[0] ? ' on' : ''), pressed: st.filter === x[0] ? 'true' : 'false', pick: () => self.setState({ filter: x[0], menuFor: null, preset: null }) }; }),
+      showRemind: showRemind, remindText1: r1, remindBold: rb, remindText2: r2, remindCta: due.length > 1 ? 'Review and end' : 'End event',
+      snooze: () => { this.setState({ snoozed: true }); this.say('We’ll remind you again later'); },
+      remindEnd: () => this.askEnd(due.map(function (e) { return e.id; })),
+      listLoading: st.load === 'loading' && viewList, listError: st.load === 'error' && viewList,
+      retryList: () => { this.setState({ load: 'loading' }); this.later(() => this.setState({ load: 'ok' }), 1000); },
+      firstUse: firstUse, filterEmpty: filterEmpty,
+      fEmptyTitle: filterEmpty ? FE[st.filter][0] : '', fEmptyBody: filterEmpty ? FE[st.filter][1] : '',
+      showAll: () => this.setState({ filter: 'all' }),
+      starts: ['haldi', 'mehendi', 'sangeet', 'wedding', 'reception'].map(function (k) { var o = { label: TYPE_NAME[k], pick: () => self.openForm('create', null, k) }; TYPES.forEach(function (t) { o['t_' + t[0]] = t[0] === k; }); return o; }),
+      hasGroups: ok && (viewArch ? archived.length > 0 : list.length > 0), groups: groups, archEmpty: viewArch && !archived.length,
+      d: d, formOpen: !!fm, f: f,
+      dlgEnd: !!dlg && dlg.kind === 'end', dlgArch: !!dlg && dlg.kind === 'arch', busyDlg: !!st.busyDlg,
+      endSingle: endIds.length === 1, endMulti: endIds.length > 1,
+      endTitle: endIds.length === 1 ? 'End ' + endName + '?' : 'End finished events?',
+      endBody: endName + ' will be marked as completed. Everything connected to it stays available.',
+      endPicks: endIds.map(function (i) { var e = self.ev(i); return { name: e.name, when: 'Started ' + shortDate(e.start) + ', ' + t12(e.start), checked: dlg.picks[i] ? true : false, toggle: () => { var g = clone(self.state.dlg); g.picks[i] = !g.picks[i]; self.setState({ dlg: g }); } }; }),
+      endDisabled: !!st.busyDlg || !endSel.length, endCta: st.busyDlg ? 'Ending…' : (endIds.length > 1 ? 'End ' + endSel.length + (endSel.length === 1 ? ' event' : ' events') : 'End event'),
+      confirmEnd: () => this.confirmEnd(), archName: dlg && dlg.kind === 'arch' ? (this.ev(dlg.id) || {}).name : '', confirmArch: () => this.confirmArchive(),
+      closeDlg: () => this.setState({ dlg: null, busyDlg: false }), dlgScrim: (e) => { if (e && e.target === e.currentTarget && !this.state.busyDlg) this.setState({ dlg: null }); },
+      dlgUnsaved: !!st.unsaved, keepEditing: () => this.setState({ unsaved: false }), discard: () => this.closeForm(true),
+      dlgCover: !!cv, cm: cm, coverScrim: (e) => { if (e && e.target === e.currentTarget && !(cv && (cv.phase === 'uploading' || cv.phase === 'processing'))) this.setState({ cover: null }); },
+      hasToast: !!st.toast, toast: st.toast, toastAct: !!st.toastAct, toastActLabel: st.toastAct ? st.toastAct.label : '', toastRun: () => { var a = this.state.toastAct; this.setState({ toast: '', toastAct: null }); if (a) a.run(); },
+      devPanel: (this.props.devTools ?? true) && !!st.devOpen, devChip: (this.props.devTools ?? true) && !st.devOpen, toggleDev: () => this.setState({ devOpen: !this.state.devOpen }),
+      presetsList: PRESETS_LIST.map(function (p) { return { label: p[1], cls: st.preset === p[0] ? 'dev-btn on' : 'dev-btn', pressed: st.preset === p[0] ? 'true' : 'false', pick: () => self.preset(p[0]) }; }),
+      presetsFlow: PRESETS_FLOW.map(function (p) { return { label: p[1], cls: st.preset === p[0] ? 'dev-btn on' : 'dev-btn', pressed: st.preset === p[0] ? 'true' : 'false', pick: () => self.preset(p[0]) }; }),
+      presetsCover: PRESETS_COVER.map(function (p) { return { label: p[1], cls: st.preset === p[0] ? 'dev-btn on' : 'dev-btn', pressed: st.preset === p[0] ? 'true' : 'false', pick: () => self.preset(p[0]) }; }),
+      nextSave: st.nextSave, nextUpload: st.nextUpload, relStr: String(rel), role: st.role,
+      onSave: (e) => this.setState({ nextSave: e.target.value }), onUpload: (e) => this.setState({ nextUpload: e.target.value }),
+      onRel: (e) => this.setState({ rel: Number(e.target.value) }), onRole: (e) => this.setState({ role: e.target.value }),
+      clockLabel: longDate(now) + ', ' + t12(now),
+      reset: () => { this.setState({ role: 'admin', rel: 10, nextSave: 'ok', nextUpload: 'ok' }); this.preset('week'); }
+    };
+  }
+}
+</script>
+</body>
+</html>

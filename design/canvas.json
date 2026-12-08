@@ -327,6 +327,248 @@
       "expand": "fill",
       "page": "verify",
       "is_interactive": true
+    },
+    {
+      "file": "Events.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2360,
+      "title": "Events · Desktop 1440",
+      "expand": "fill",
+      "page": "events",
+      "is_interactive": true
+    },
+    {
+      "file": "EventsTablet.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 768,
+      "h": 2570,
+      "title": "Events · Tablet 768",
+      "expand": "fill",
+      "page": "events",
+      "is_interactive": true
+    },
+    {
+      "file": "EventsMobile.dc.html",
+      "x": 2368,
+      "y": 0,
+      "w": 390,
+      "h": 3150,
+      "title": "Events · Mobile 390",
+      "expand": "fill",
+      "page": "events",
+      "is_interactive": true
+    },
+    {
+      "file": "EventDetails.dc.html",
+      "x": 0,
+      "y": 3350,
+      "w": 1440,
+      "h": 1160,
+      "title": "Event details · Desktop 1440",
+      "expand": "fill",
+      "page": "events",
+      "is_interactive": true
+    },
+    {
+      "file": "EventDetailsMobile.dc.html",
+      "x": 1520,
+      "y": 3350,
+      "w": 390,
+      "h": 2060,
+      "title": "Event details · Mobile 390",
+      "expand": "fill",
+      "page": "events",
+      "is_interactive": true
+    },
+    {
+      "file": "EventForm.dc.html",
+      "x": 1990,
+      "y": 3350,
+      "w": 1440,
+      "h": 1000,
+      "title": "Add event drawer · Desktop 1440",
+      "expand": "fill",
+      "page": "events",
+      "is_interactive": true
+    },
+    {
+      "file": "EventFormMobile.dc.html",
+      "x": 3510,
+      "y": 3350,
+      "w": 390,
+      "h": 844,
+      "title": "Add event full screen · Mobile 390",
+      "expand": "fill",
+      "page": "events",
+      "is_interactive": true
+    },
+    {
+      "file": "JoinWedding.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "No invitations yet · Desktop 1440",
+      "expand": "fill",
+      "page": "join",
+      "is_interactive": true
+    },
+    {
+      "file": "JoinWeddingInvite.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "Invitation, no current wedding · Desktop 1440",
+      "expand": "fill",
+      "page": "join",
+      "is_interactive": true
+    },
+    {
+      "file": "JoinWeddingSettings.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "From Account settings · Desktop 1440",
+      "expand": "fill",
+      "page": "join",
+      "is_interactive": true
+    },
+    {
+      "file": "JoinWeddingSwitch.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "Invitation while in a wedding · Desktop 1440",
+      "expand": "fill",
+      "page": "join",
+      "is_interactive": true
+    },
+    {
+      "file": "JoinWeddingTablet.dc.html",
+      "x": 0,
+      "y": 1540,
+      "w": 768,
+      "h": 1024,
+      "title": "Two invitations · Tablet 768",
+      "expand": "fill",
+      "page": "join",
+      "is_interactive": true
+    },
+    {
+      "file": "JoinWeddingInviteTablet.dc.html",
+      "x": 848,
+      "y": 1540,
+      "w": 768,
+      "h": 1024,
+      "title": "Invitation · Tablet 768",
+      "expand": "fill",
+      "page": "join",
+      "is_interactive": true
+    },
+    {
+      "file": "JoinWeddingMobile.dc.html",
+      "x": 1696,
+      "y": 1540,
+      "w": 390,
+      "h": 960,
+      "title": "No invitations yet · Mobile 390",
+      "expand": "fill",
+      "page": "join",
+      "is_interactive": true
+    },
+    {
+      "file": "JoinWeddingInviteMobile.dc.html",
+      "x": 2166,
+      "y": 1540,
+      "w": 390,
+      "h": 844,
+      "title": "Invitation · Mobile 390",
+      "expand": "fill",
+      "page": "join",
+      "is_interactive": true
+    },
+    {
+      "file": "JoinWeddingSettingsMobile.dc.html",
+      "x": 2636,
+      "y": 1540,
+      "w": 390,
+      "h": 980,
+      "title": "From Account settings · Mobile 390",
+      "expand": "fill",
+      "page": "join",
+      "is_interactive": true
+    },
+    {
+      "file": "JoinWeddingSwitchMobile.dc.html",
+      "x": 3106,
+      "y": 1540,
+      "w": 390,
+      "h": 1100,
+      "title": "Invitation while in a wedding · Mobile 390",
+      "expand": "fill",
+      "page": "join",
+      "is_interactive": true
+    },
+    {
+      "file": "JoinWeddingResumeMobile.dc.html",
+      "x": 3576,
+      "y": 1540,
+      "w": 390,
+      "h": 960,
+      "title": "Ready to join after leaving · Mobile 390",
+      "expand": "fill",
+      "page": "join",
+      "is_interactive": true
+    },
+    {
+      "file": "JoinWeddingResume.dc.html",
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "Ready to join after leaving · Desktop 1440",
+      "expand": "fill",
+      "page": "join",
+      "is_interactive": true
+    },
+    {
+      "file": "AccountSettings.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1010,
+      "title": "Account settings · Desktop 1440",
+      "expand": "fill",
+      "page": "account",
+      "is_interactive": true
+    },
+    {
+      "file": "AccountSettingsTablet.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 768,
+      "h": 1024,
+      "title": "Account settings · Tablet 768",
+      "expand": "fill",
+      "page": "account",
+      "is_interactive": true
+    },
+    {
+      "file": "AccountSettingsMobile.dc.html",
+      "x": 2368,
+      "y": 0,
+      "w": 390,
+      "h": 1360,
+      "title": "Account settings · Mobile 390",
+      "expand": "fill",
+      "page": "account",
+      "is_interactive": true
     }
   ],
   "annotations": [
@@ -425,7 +667,7 @@
       "x": 0,
       "y": 1120,
       "w": 700,
-      "text": "Onboarding · handoff notes\n• One page: four steps, completion, and organiser invitation acceptance. “Review · States” (bottom left in Play) jumps to 18 setup scenarios and 9 invitation states, and sets the mock API results. Tweaks › Design review › Dev tools hides it; never ship it.\n• Step 1 is the only required step. “Create wedding” creates it once; going back and saving afterwards updates the same wedding (button reads “Save and continue”). The creator becomes the first admin.\n• Once created, “Finish later” opens the dashboard. There is no completion lock; skipped steps can be done later.\n• Partner invite = equal admin; family invites = managers. Every invite shows “awaiting acceptance”, never delivered or accepted. Retrying family invitations only resends unsent and failed ones.\n• Mock emails: contains “existing” → already invited; contains “bounce” → delivery fails; priya@example.com (you) → refused.\n• Cover photo: real file picker and drag and drop, JPG/PNG/WebP up to 10 MB, simulated upload progress. Workspace only, not the guest website.\n• Completion opens the dashboard in its new-wedding empty state (frames on the right). No events, tasks, budget, vendors or guests are created.\n• Invitation errors (expired, invalid, mismatch, other wedding) show no wedding details.\n• Sign-up’s Google success now continues here. Laptop, Tablet and Mobile are copies of Desktop: edit it, then ask Claude to resync.",
+      "text": "Onboarding · handoff notes\n• One page: four steps and completion. “Review · States” (bottom left in Play) jumps to 18 setup scenarios, sets whether an invitation is pending, and sets the mock API results. Tweaks › Design review › Dev tools hides it; never ship it.\n• Step 1 is the only required step. “Create wedding” creates it once; going back and saving afterwards updates the same wedding (button reads “Save and continue”). The creator becomes the first admin.\n• Once created, “Finish later” opens the dashboard. There is no completion lock; skipped steps can be done later.\n• Partner invite = equal admin; family invites = managers. Every invite shows “awaiting acceptance”, never delivered or accepted. Retrying family invitations only resends unsent and failed ones.\n• Mock emails: contains “existing” → already invited; contains “bounce” → delivery fails; priya@example.com (you) → refused.\n• Cover photo: real file picker and drag and drop, JPG/PNG/WebP up to 10 MB, simulated upload progress. Workspace only, not the guest website.\n• Completion opens the dashboard in its new-wedding empty state (frames on the right). No events, tasks, budget, vendors or guests are created.\n• Step 1 opens with a short Join message: a link to the Join a wedding flow, or, when an invitation is pending, a highlighted card with “View invitation”. Joining is optional; there is no create-or-join screen. Accepting invitations now happens on the Join a wedding page.\n• Sign-up’s Google success now continues here. Laptop, Tablet and Mobile are copies of Desktop: edit it, then ask Claude to resync.",
       "size": 24,
       "fill": "gray",
       "page": "onboarding"
@@ -489,6 +731,66 @@
       "size": 24,
       "fill": "gray",
       "page": "verify"
+    },
+    {
+      "id": "eventsTitle",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 3900,
+      "text": "Events — interactive prototype",
+      "kind": "title1",
+      "page": "events"
+    },
+    {
+      "id": "eventsHandoff",
+      "x": -720,
+      "y": 0,
+      "w": 640,
+      "text": "Events · handoff notes\n• One prototype, seven frames: listing, details and the add/edit form at desktop, tablet and mobile. Frames differ only in their starting view (Tweaks → Start view).\n• Listing: events grouped by date (day, date, count), ordered by start time. Filters: All, Upcoming, Ongoing, Completed. Archived events have their own read-only view. No summary metrics, charts or calendar.\n• Cards: ceremony illustration (or uploaded cover), Lucide icon + name, status chip where relevant (Ongoing, Completed), time, venue when set, overflow menu, View event. Card height follows content; covers are 16:9.\n• Illustrations: 8 SVG line-art covers in CSS (Haldi, Mehendi, Sangeet, Wedding Ceremony, Reception, Engagement, Guest arrivals, Custom), each on its own muted ground.\n• Cover photo: hover or keyboard focus reveals “Edit cover photo” on desktop; touch screens get a camera button; the overflow menu always has it. JPG/PNG ≤ 5 MB → WebP ≤ 1 MB, fitted within 1600 × 900. Progress, validation, retry, and Remove (restores the illustration). Never required.\n• Form: one drawer for add and edit (full screen on phones). Required: name, date, start time. End, venue (with Maps link) and details open on demand. Presets prefill an editable name. Supports same-day ceremonies, past midnight, multi-day, and dates either side of the wedding. Unsaved changes ask before closing.\n• Lifecycle: Upcoming → Ongoing automatically at the start time (IST), never at midnight. Today is only a label. Completed only by an organiser (End event), reopenable by admins and managers, restoring Upcoming or Ongoing from the schedule. Completing never archives, completes tasks, revokes guest access or hides photos.\n• Reminder: once an event has been ongoing for 24 hours, a sticky one-row banner asks if it has finished (Remind me later · End event). Several are consolidated into one, with a dialog to pick which to end. It never completes anything by itself.\n• Archive: a separate manual action with its own confirmation. Archived events are read-only: no edit, reopen or delete.\n• Details page: back link, cover, name and status, date and time, venue with Get directions, Edit event, overflow menu, description, dress code. Event modules (tasks, expenses, vendors, guests and RSVP, livestream, gallery) appear only in their release (Review panel → Released modules).\n• “Review · States” covers 30 states plus simulated save and upload outcomes and a simulated clock. Development only, never in production.",
+      "size": 24,
+      "fill": "gray",
+      "page": "events"
+    },
+    {
+      "id": "joinTitle",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 7520,
+      "text": "Join a wedding — interactive prototype",
+      "kind": "title1",
+      "page": "join"
+    },
+    {
+      "id": "joinHandoff",
+      "x": -760,
+      "y": 0,
+      "w": 680,
+      "text": "Join a wedding · handoff notes\n• One reusable flow, reached from onboarding step 1 (“Join a wedding” or “View invitation”), the Verify email invitation link, emailed invitation links and Account settings. The twelve frames differ only in their starting state: entry point, invitations and current membership.\n• No invitations: a calm waiting state with the registered email, Copy email, Check for invitations and a way back. Nothing to search, no codes, no self-invites. Only a wedding’s admins can invite.\n• Invitations: one or several. Each shows the couple, date, place if known, who invited and the role (Admin or Manager). The inviter sets the role; it can’t be changed here.\n• Accepting with no current wedding: “Accept invitation” and “Not now”. Success opens the dashboard.\n• Leave first, then join. If the person already belongs to a wedding, the invitation still shows the wedding and role, then: “You already belong to a wedding. To accept this invitation, you must first leave or remove your current wedding.” Actions: “Manage current membership” (Account settings) and “Not now”. There is no combined leave-and-join action.\n• After leaving or removing (Ready to join frames): “You’re ready to join. You no longer belong to another wedding.” with a separate “Accept invitation”. Nothing is accepted automatically.\n• After leaving, if the invitation has expired or been withdrawn, or accepting fails: the error, with “Wait for another invitation” and “Back to wedding setup”.\n• Other states: already a member, sent to another email (shows no wedding details), loading, submitting and success.\n• One active membership per account: no wedding switcher, workspaces, merging or data migration.\n• “Review · States” (bottom left in Play) jumps to every state above and sets the API results. Tweaks › Design review hides it; never ship it.\n• Persona: Priya Malhotra (priya@example.com), currently organising Priya & Rahul’s wedding.",
+      "size": 24,
+      "fill": "gray",
+      "page": "join"
+    },
+    {
+      "id": "accountTitle",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2760,
+      "text": "Account settings — wedding membership",
+      "kind": "title1",
+      "page": "account"
+    },
+    {
+      "id": "accountHandoff",
+      "x": -720,
+      "y": 0,
+      "w": 640,
+      "text": "Account settings · handoff notes\n• Opened from the profile menu (“Account settings”, on every Dashboard and Events frame) by admins and managers.\n• Only the Wedding membership section is designed: current wedding and role, who organises it, pending invitations (View invitation opens the join flow), Leave or remove, and Join another wedding. Profile and security sections come later.\n• Organiser is the collective term; Admin and Manager are the only roles. Whoever created the wedding has no extra rights.\n• Leave wedding (managers, and admins when another admin remains): a dialog explains only their membership ends, they lose access, the records stay with the remaining organisers, and they can accept another invitation afterwards. Cancel or Leave wedding. The wedding is never deleted.\n• Remove wedding (only organiser): a destructive dialog. The wedding is removed, its records are no longer accessible, nothing transfers, and it can’t be restored in the app. Needs the acknowledgement box. Cancel or Remove wedding.\n• Only admin with other organisers: Leave wedding is disabled, with a note that another eligible admin must be in place, and links to Organizers and Wedding Settings. No automatic promotion, deletion or ownership transfer.\n• After leaving or removing: with a pending invitation, “Continue to your invitation” opens it ready to accept (accepting is a separate step); with none, wait for an invitation or set up a new wedding. Failures change nothing. Cancel shows “Nothing changed”.\n• Kept apart from Wedding Settings, which cover the whole wedding and are admin-only.\n• “Review · States”: membership, invitations, every dialog step, the next leave/remove result and loading. Never ship it.\n• Uses Priya’s account rather than the Dashboard’s Ananya, so it continues straight into the join flow frames.",
+      "size": 24,
+      "fill": "gray",
+      "page": "account"
     }
   ],
   "launch": {
@@ -524,8 +826,20 @@
       "name": "Onboarding"
     },
     {
+      "id": "join",
+      "name": "Join a wedding"
+    },
+    {
       "id": "dashboard",
       "name": "Dashboard"
+    },
+    {
+      "id": "events",
+      "name": "Events"
+    },
+    {
+      "id": "account",
+      "name": "Account settings"
     }
   ]
 }
