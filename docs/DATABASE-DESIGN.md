@@ -141,7 +141,7 @@ A user can exist before creating or joining a wedding. Google-only accounts do n
 
 **Indexes:** unique `{emailNormalized:1}`; unique partial `{googleSubject:1}` for string values only.
 
-Use verified Google issuer/audience/subject and appropriate state/PKCE checks; Google identity is the provider subject, not the current email text. Do not silently link a Google login to a password account solely because emails match. Require approved proof of account ownership for linking. Require verified email before wedding management. The treatment of verified Google email and any linking/recovery edge cases must be settled before authentication implementation. Never expose hashes or internal auth versions in public response data.
+Verify Google issuer, audience, subject, verified email and OAuth state/PKCE before resolving the account. Link an existing password account by the verified Google email. If the local email was unverified, drop the password and revoke existing logins. Reject a conflicting Google subject. A Google-only user can establish a password through the verified reset flow. Never expose hashes or internal auth versions.
 
 **Example MongoDB document**
 
@@ -250,9 +250,10 @@ Generate random high-entropy email tokens; only hashes persist. Consume an unexp
 | `archivedAt` | Date | O | Required on logical removal |
 | `createdByUserId` | ID → users | R | Historical creator; not an authorization shortcut |
 | `membershipRevision` | Integer | R | Default 0; transaction guard for membership/ownership changes |
+| `removalImpactRevision` | Integer | R | Default 0. In the same transaction, increment on changes to membership or any affected record set included in removal review. |
 | `accessRevision` | Integer | R | Default 0; guard for event/guest/settings changes where necessary |
 
-**Indexes:** unique partial `{slug:1}` for strings. The embedded settings below do not require separate collections. The creator is added to `weddingMembers` atomically with wedding creation. Creating eligibility is D-01; any verified unassigned user as creator is the proposed rule, not approved policy.
+**Indexes:** unique partial `{slug:1}` for strings. The embedded settings below do not require separate collections. The creator is added to `weddingMembers` atomically with wedding creation. D-01 permits any verified user without an active membership to create.
 
 #### Embedded wedding settings
 
@@ -351,7 +352,7 @@ Admins publish validated configuration and lock slug atomically. Event data, RSV
 
 **Indexes:** unique `{userId:1}`; `{weddingId:1,role:1}`.
 
-Only current memberships are stored here; task assignee references remain after membership removal.  invitation and activity history preserve the necessary record of past membership. On approved removal, delete the membership and revoke the relevant login access or rely on mandatory live membership checks. Guard admin membership changes by updating `weddings.membershipRevision` in the same transaction; protect the last admin and equal partners. Never allow managers to change membership or roles. D-07 governs any removal/ownership transition beyond the agreed restrictions. No automatic transfer to another wedding.
+Only current memberships are stored here; task assignee references remain after membership removal. Organizer invitation and activity history preserve the necessary record of past membership. On approved removal, delete the membership and revoke the relevant login access or rely on mandatory live membership checks. Guard admin membership changes by updating `weddings.membershipRevision` in the same transaction; protect the last admin and equal partners. Managers may leave their own wedding. Only Admins may administer organizers or assign roles. Creator identity confers no additional authority. No automatic transfer to another wedding.
 
 **Example MongoDB document**
 
@@ -380,12 +381,16 @@ Only current memberships are stored here; task assignee references remain after 
 | `role` | Enum | R | `admin` or `manager`, subject to permitted invitation policy |
 | `tokenHash` | String | R | Unique hash of random bearer token |
 | `status` | Enum | R | `pending`, `accepted`, `revoked`, `expired`; default `pending` |
-| `expiresAt` | Date | R | Duration to be approved in D-12 |
+| `expiresAt` | Date | R | Issuance instant + 7 days. Reject at `now >= expiresAt`, regardless of cleanup. |
 | `acceptedByUserId`, `acceptedAt` | ID, Date | C | Required when accepted |
 
 **Indexes:** unique `{tokenHash:1}`; unique partial `{weddingId:1,emailNormalized:1}` with filter `{status:"pending"}`; `{weddingId:1,createdAt:-1}`. Mark an expired pending invite expired before issuing a replacement; rotate token on explicit resend/reissue as appropriate. Do not TTL-delete history by default.
 
-Acceptance requires a matching verified account, unexpired pending invitation, active wedding and permitted role. In a transaction, guard membership revision, insert unique membership, conditionally accept invite and record activity. If already a member of a different wedding, reject; repeated acceptance by the same account is harmless.
+Acceptance requires a matching verified account, unexpired pending invitation, active wedding and permitted role. For an unassigned invitee, guard membership revision, insert the unique membership, conditionally accept the invite and record activity in one transaction. For discovery, index `{emailNormalized:1,status:1,expiresAt:1}` and return only pending, unexpired invites for the verified email and active destination. Reject self-invitation. If already in the destination, keep the existing membership and role.
+
+Use separate, single-wedding transactions for create, accept, leave and logical removal. Leave checks the reviewed membership and locks the current wedding’s membership revision before counting remaining eligible admins. Delete only the caller’s membership and log departure. Read affected counts and revision from one consistent snapshot. Bind the review revision to that wedding and caller membership. Logical removal conditionally matches the reviewed revision and rechecks current admin authority, archives the wedding, releases all its memberships and logs removal atomically. Preserve planning records, assignee references and activity history.
+
+Acceptance inserts a fresh membership under the unique user index. Reject a different active membership without modifying either wedding. Never repoint a membership row to another wedding. A failed acceptance leaves any previously committed departure intact. Require a new pending invite for rejoining, even if historical accepted invites exist.
 
 **Example MongoDB document**
 
@@ -451,8 +456,11 @@ Reserve the address before sharing any guest links. It also protects old address
 | `venueName`, `venueAddress`, `mapsUrl` | String | O | Safe text; validated Google Maps URL where supplied |
 | `description`, `dressCode` | String | O | Safe text; guest view only if authorized |
 | `coverAssetId` | ID → mediaAssets | O | Same wedding, event-owned verified image |
-| `status` | Enum | R | `active`, `archived`; default active; never hard-delete event |
+| `status` | Enum | R | `active` (non-archived, including Completed) or `archived` (read-only) |
+| `completedAt` | Date | O | Set by End event and clear on reopen. Absent on legacy events. Activity logs retain both actions. |
 | `archivedAt` | Date | O | Required when archived |
+
+Derive display state in order: Archived, Completed when `completedAt` is present, Ongoing when `now >= startAt`, otherwise Upcoming. Today compares dates in the event timezone. Show the reminder only for Ongoing when `now - startAt > 24h`. End, reopen and archive use conditional writes against the current state.
 
 **Indexes:** `{weddingId:1,status:1,startAt:1,_id:1}`. Archive event regardless of linked tasks. Preserve all references, reject new task writes and hide archived event from active/guest schedules and reminders. Use shared write guard to serialize archival and dependent writes. Event end optional and may span multiple days; wedding date changes never reschedule events.
 
@@ -870,7 +878,7 @@ Track each recipient independently, even when sent through a single batch call. 
 
 **Purpose:** Private S3 file metadata.
 
-Used for wedding/event cover images, website images and gallery photos. No separate invitation card assets. Never store binaries or long-lived signed URLs.
+Used for wedding/event cover images, website images and gallery photos. An event has one optional `coverAssetId`. For a ready event cover, store the processed WebP type, dimensions and byte size. Replace or clear the reference conditionally and reclaim superseded private objects only after commit and a reference check. No separate invitation card assets. Never store binaries or long-lived signed URLs.
 
 | Field | Type | Req. | Rule / default |
 |---|---|:---:|---|
@@ -1084,7 +1092,7 @@ These are conceptual MongoDB filters, not application code or API contracts. IDs
 | Organizer reads one task | Resolve active event in current wedding first; `tasks: { _id: taskId, weddingId: currentWeddingId, eventId: authorizedEventId }` |
 | Tasks within an event | After same-wedding active event check, `tasks: { weddingId: currentWeddingId, eventId: authorizedEventId }` |
 | Consolidated task counts | Match current wedding and active event IDs; group by status/event, without independent root tasks |
-| Upcoming events | `events: { weddingId: currentWeddingId, status: 'active', startAt: { $gte: now } }`, sorted by startAt and _id |
+| Upcoming events | `events: { weddingId: currentWeddingId, status: 'active', completedAt: null, startAt: { $gt: now } }`, sorted by startAt and _id |
 | Guest's event list | `events: { weddingId: authorizedWeddingId, status: 'active', _id: { $in: currentGuestEventIds } }`, guest-safe projection |
 | Expense totals | First match current wedding and requested valid filters; then group/sum `amountMinor` |
 | Guest RSVP | Match wedding + guest + assigned event; verify active permissions/settings before upsert |
@@ -1121,7 +1129,7 @@ Keep transactions short. Avoid sending email, generating an S3 archive or making
 
 ### Retention and deletion
 
-The wedding date does not trigger automatic removal. Event archive preserves all linked history. Any admin may logically remove wedding after confirmation; no dual approval; hard purge/restoration/membership release remain separate design decisions.
+The wedding date does not trigger automatic removal. Event archive preserves all linked history. Any admin may logically remove wedding after confirmation; no dual approval; release memberships and retain historical records. Permanent purge remains open.
 
 | Record | Safe immediate behavior | Permanent disposition / follow-up |
 |---|---|---|
@@ -1130,7 +1138,7 @@ The wedding date does not trigger automatic removal. Event archive preserves all
 | Archived event | Hide from active schedules/tasks/RSVP, stop guest access and reminders; revoke corresponding QR | Preserve all tasks, expenses, vendors, responses, albums and history; keep expenses in wedding totals |
 | Removed vendor | No new association | Preserve financial records and historical reference |
 | Removed photo/album | Immediately restrict new access and uploads | Delete S3 object/variants and metadata only under approved policy; reconcile failures |
-| Wedding removal | Any admin can logically remove after confirmation; managers denied; block all access/sends | Retain underlying records and slug reservation; permanent purge/membership release not defined |
+| Wedding removal | Any admin can logically remove after confirmation; managers denied; block all access/sends | Retain underlying records and slug reservation; release current memberships, preserve historical references |
 | Auth tokens/logins/guest sessions | Reject expired or revoked credentials immediately | TTL cleanup on expiration; no TTL on active wedding, invitation or media records |
 | Raw CSV | Only transient processing/preview | Discard original file/unselected rows; no contact-sync store |
 
@@ -1176,7 +1184,7 @@ These rules supersede earlier recommendations. They apply across the product; te
 
 - **Event removal:** archive/soft-delete the event, never hard-delete it. Any number of linked tasks (including completed tasks) may remain attached. Keep all task, expense, vendor, RSVP, photo and activity records; exclude archived events and their tasks from active planning, guest schedules and reminders. Keep recorded expenses in wedding totals. Organizers can inspect retained history. No new tasks or other active event mutations on an archived event. Recheck the event state at write time to avoid concurrent archive/write races. No automatic restoration or new archive-management feature is required.
 - **Task transfer and assignment:** every task has exactly one event; no move/copy feature in the MVP. Recreate manually in another active event if needed. When an assignee leaves, retain the historical assignee reference/name, revoke their access and allow remaining organizers to update task status or explicitly reassign to a current member. Do not automatically clear the assignee or change status/deadline. New assignments require current membership.
-- **Wedding removal:** any current admin may delete the wedding after explicit confirmation; managers cannot. No partner co-approval or waiting period. Use a non-destructive logical removal as the MVP implementation choice (blocks all organizer/guest/QR access and future sends; retain underlying records); permanent purge, restoration and whether a removed-wedding membership is released for a new wedding remain separate lifecycle decisions. No change to the existing equal-partner membership-removal safeguard or last-admin rule.
+- **Wedding removal:** any current admin may delete the wedding after explicit confirmation; managers cannot. No partner co-approval or waiting period. Use a non-destructive logical removal as the MVP implementation choice (blocks all organizer/guest/QR access and future sends; retain underlying records); release all current memberships and retain historical references. Removed data is inaccessible and cannot be restored through the application. Permanent purge policy remains open. No change to the existing equal-partner membership-removal safeguard or last-admin rule.
 - **Dates:** event end date/time is optional; if specified, validate it is after start, with no same-day or maximum-duration restriction. Existing event dates and task deadlines do not automatically change when the wedding or event date changes.
 - **RSVP:** enabled by default, admin may disable; one simple response and allowed headcount per invited active event. Disabling blocks submissions and RSVP reminders but preserves prior responses privately; event reminders are independent. Archive removes the event from active RSVP totals, not history. Decline/nonresponse does not revoke invitations.
 - **Unified wedding website & digital invitations:** V0.3 ships one publishable personalized site with a default theme; V0.4 extends the same feature with theme choices/customization and livestreams. No separate invitation card feature, image/PDF card uploads, card designer, or generated card downloads. Admin publishes before sending/sharing; unpublished/draft site denies all guest access including RSVP and media via website; organizer preview remains private. Existing valid links resume on republication; event data is live, published presentation is separate. Sharing still uses individual guest links, email, WhatsApp and copy. A guessed slug does not authorize access.
@@ -1189,9 +1197,9 @@ This design deliberately does not finalize pending product decisions merely beca
 
 | Decision | Design impact | Resolve before |
 |---|---|---|
-| D-01: eligible wedding creators | Creator eligibility check; unique membership is already agreed | Account and wedding setup |
-| D-07a/b: remaining wedding lifecycle | Admin-only logical removal, no dual approval; determine restoration, purge and membership release | Before wedding removal shipping |
-| D-12: organizer invitation expiry, Google linking | Auth records and revocation support. Settled in V0.1: 30-day sliding JWT, 24-hour verification and 1-hour reset links, Argon2id | Account and wedding setup |
+| D-01: wedding creation (settled) | Verified account without an active membership. Insert the wedding and first Admin membership atomically. | Account and wedding setup |
+| D-07a/b: remaining wedding lifecycle | Admin-only logical removal, no dual approval; determine permanent purge policy | Before wedding removal shipping |
+| D-12: organizer lifecycle (settled) | Seven-day organizer invites, verified Google linking and email reset for Google-only accounts. See §§3.1–3.3 and 3.6. | Account and wedding setup |
 | D-15: timezone/overnight events and updates | UTC instants + IANA zone; India default proposed | Event and invitation design |
 | D-02: guest/expense export | No new collections needed; standard guest CSV import confirmed, export not approved | CSV import/export design |
 | D-06: Google Places storage terms and limits | Persist permitted Place ID and independent fields; provider selected | Vendor discovery |

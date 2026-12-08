@@ -4,8 +4,8 @@
 |---|---|
 | Last updated | 8 December 2026 |
 | Current release | [V0.1 Platform Foundation](PRD-V0.1-Foundation.md) |
-| Active branch | `feat/authentication` (V0.1 AUTH; branched from `main`) |
-| Overall state | Scaffold and public landing page are merged to `main`. AUTH is in progress and uncommitted on `feat/authentication`. Sign-up, login and logout work end to end against MongoDB Atlas, with a placeholder `/onboarding` page. Email verification is switched off, and password recovery has not been tried with real email yet. No other V0.1 feature is implemented yet. |
+| Latest merged feature | V0.1 AUTH ([PR #2](https://github.com/CodeRAFCE/dont-get-married/pull/2)) |
+| Overall state | Scaffold, landing page and AUTH are merged to `main`. The onboarding placeholder is ready for wedding creation and organizer invitation work. |
 
 This file is the running record of what has shipped. Update it in the same branch as the work it describes (see [How to keep this file current](#how-to-keep-this-file-current)). Product scope lives in the [Master PRD](MASTER-PRD.md); this file tracks delivery against it.
 
@@ -20,7 +20,7 @@ This file is the running record of what has shipped. Update it in the same branc
 | Release | Theme | Status |
 |---|---|---|
 | Groundwork | Scaffold, design system, landing page, engineering guidelines | ✅ Done and merged to `main` (PR #1) |
-| [V0.1](PRD-V0.1-Foundation.md) | Platform Foundation: AUTH, WED, ORG, DASH, EVT | 🟡 In progress: AUTH started on `feat/authentication` |
+| [V0.1](PRD-V0.1-Foundation.md) | Platform Foundation: AUTH, WED, ORG, DASH, EVT | 🟡 In progress: AUTH merged in PR #2. WED and ORG are next. |
 | [V0.2](PRD-V0.2-Planning.md) | Planning & Finances | ⬜ |
 | [V0.3](PRD-V0.3-Guests.md) | Guests & Invitations | ⬜ |
 | [V0.4](PRD-V0.4-Experience.md) | Digital Wedding Experience | ⬜ |
@@ -61,18 +61,18 @@ Requirement IDs are defined in the [V0.1 PRD](PRD-V0.1-Foundation.md).
 
 | Area | Scope | Status | Notes |
 |---|---|---|---|
-| AUTH | Register, sign in (email and Google), password recovery, post-login routing | 🟡 | 8 Dec: `/verify-email` (built from the new mockups), its backend, and Google sign-in in a popup are built and tested automatically, awaiting a manual run with real email and Google. See [AUTH additions, 8 December](#auth-additions-8-december-2026). Screens and backend are connected (see [AUTH screens](#auth-screens), [AUTH backend](#auth-backend) and [AUTH end-to-end flow](#auth-end-to-end-flow)). Sign-up, login, logout and route protection were checked manually in the browser. Email verification is off, password recovery waits for Resend, and Google sign-in is not built. Decisions in [AUTH decisions](#auth-decisions-agreed-7-december-2026). D-01 and D-12 are still open. |
+| AUTH | Registration, email and Google sign-in, recovery and post-login routing | ✅ | Implementation merged in [PR #2](https://github.com/CodeRAFCE/dont-get-married/pull/2). Automated coverage includes verification and the Google callback. The recorded manual run covers sign-up, login, logout and route protection. Live email and Google smoke-test results are unrecorded. |
 | WED | Create or join one wedding, guided onboarding, settings | ⬜ | Onboarding mockups exist in `design/`. |
 | ORG | Organizer invitations and the admin and manager roles | ⬜ | Depends on AUTH and WED. |
 | DASH | Wedding dashboard (countdown, events, next ceremony) | ⬜ | Dashboard mockups exist. The landing page only shows a static preview. |
 | EVT | Create and manage ceremonies; stable event identities | ⬜ | Depends on WED. |
 | LOG | Activity recording (UI ships in V0.2) | ⬜ | Must start with the first mutating feature. |
 
-**Not started anywhere:** wedding, membership and event models, authorization for wedding-scoped resources, and Google sign-in.
+**Upcoming foundation work:** wedding, membership and event models and authorization for wedding-scoped resources.
 
 ### AUTH screens
 
-✅ Finished on `feat/authentication` and connected to the backend, not yet committed.
+✅ AUTH screens and backend integration merged in PR #2.
 
 - **Routes:** `/login`, `/register`, `/forgot-password` and `/reset-password` in the `(auth)` route group, built in `src/features/auth` from the `design/` mockups at desktop, tablet and mobile sizes.
 - **States:** every state in the mockups is wired: field errors, busy buttons, wrong credentials, unverified email with resend, account conflict, rate limits, server and network errors, Google cancelled or failed, the "Check your inbox" views with a masked email, the 60-second resend cooldown, and expired, used and updated reset links.
@@ -83,12 +83,12 @@ Requirement IDs are defined in the [V0.1 PRD](PRD-V0.1-Foundation.md).
 - **Integration seam:** the screens call `src/features/auth/client/auth-client.ts` only. It targets the [API design](API-DESIGN.md) endpoints and maps HTTP statuses to error codes.
 - **Security:** the reset token is removed from the address bar once read, the reset page sends no referrer and is not indexed, and only same-site `nextPath` values are followed after login.
 - **Shared UI:** shadcn `input` (with `default`, `md` and `lg` sizes) and `label` primitives, adapted to the theme tokens. `radix-ui` is added as a dependency.
-- **Known gaps:** `/verify-email` is paused until its design exists. `/terms`, `/privacy` and `/dashboard` return 404 until those pages ship. The reset screen calls `POST /api/auth/reset-password/check`, which still needs adding to the API design.
+- **Remaining screens:** Terms, Privacy and the wedding dashboard follow in later work.
 - **Open for the backend:** whether register answers 409 (the mockup's conflict banner) or a generic 202 (API design), and whether resending the verification email gets a cooldown.
 
 ### AUTH backend
 
-✅ Built on `feat/authentication` and called by the screens, not yet committed.
+✅ AUTH backend merged in PR #2.
 
 - **Endpoints** (`src/app/api/auth`, documented in [API design §2](API-DESIGN.md#2-authentication-and-account-lifecycle)):
   - `register`, `verify-email`, `resend-verification`, `login`, `me`, `logout`, `forgot-password`, `reset-password/check` and `reset-password`.
@@ -114,20 +114,18 @@ Requirement IDs are defined in the [V0.1 PRD](PRD-V0.1-Foundation.md).
 - **Tests:**
   - `tests/unit/auth-server.test.ts` covers the JWT, password, token, origin guard, request parsing and schemas.
   - Three integration files in `tests/integration` (34 tests) run the route handlers against an in-memory MongoDB replica set, with email captured in an outbox.
-- **Known gaps:**
+- **Backend notes from 7 December** (Google sign-in and verification UI shipped in the 8 December additions):
   - **Resend not set up yet.** Atlas is connected and working. No email has been sent through Resend, because `RESEND_API_KEY` is not configured yet.
   - **Resend's test sender:** it only delivers to the Resend account owner's address.
-  - **No Google sign-in.**
-  - **No `/verify-email` page** (its design is pending).
   - **Client IP trust:** rate limits trust the first `x-forwarded-for` hop. Revisit when AWS hosting is chosen.
   - **CSRF tokens deferred:** protection relies on the origin check and `SameSite=Lax`.
   - **Ahead of the UI:** the e2e spec "shows the server error before the API exists" now passes only because the e2e server has no database configured. It should be revisited when the screens are connected.
 
-**Started, uncommitted on `feat/authentication`:** a development-only `GET /api/health/database` route (`src/app/api/health/database/route.ts`) that pings MongoDB and returns 200, 503, or 404 outside development, documented in the README. It is a connection check, not a product feature.
+**Merged in PR #2:** a development-only `GET /api/health/database` route (`src/app/api/health/database/route.ts`) that pings MongoDB and returns 200, 503, or 404 outside development, documented in the README. It is a connection check, not a product feature.
 
 ### AUTH end-to-end flow
 
-🟡 Working on `feat/authentication`, not yet committed. Checked manually in Chrome on 7 December 2026 against a MongoDB Atlas cluster.
+Manual Chrome check on 7 December 2026 against MongoDB Atlas. The following records the flow as it existed on that date.
 
 - **Flow:** sign up → "Your account is ready" → login (email filled in, "Account created" note) → `/onboarding` → sign out → login ("You've signed out").
 - **Email verification is off.** `EMAIL_VERIFICATION` defaults to off: new accounts are created already verified, no email is sent, and login skips the verification check. Set `EMAIL_VERIFICATION=required` to turn it back on; the integration tests do this.
@@ -152,7 +150,7 @@ Requirement IDs are defined in the [V0.1 PRD](PRD-V0.1-Foundation.md).
 
 ### AUTH additions, 8 December 2026
 
-🟡 Built on `feat/authentication`, not yet committed or tried by hand.
+✅ Merged in PR #2. The repository records automated coverage for these additions.
 
 - **`/verify-email`** follows `design/VerifyEmail*.dc.html`. With a link, it confirms the email from script after the page opens. Results: verified, already verified, expired (sends a fresh link without typing), invalid, and server error. Without a link, it waits for the account this browser just signed up with, offering "I've verified my email", resend with a 60 s cooldown, and "Sign up again". Sign-up and an unverified login now go to this page. The "invitation waiting" version waits for ORG.
 - **Backend:** the `mmm_verify_pending` cookie, `GET /api/auth/verification-status`, resend by `{token}` or `{}`, `alreadyVerified` and `maskedEmail` results. Details in [API design §2.1](API-DESIGN.md#21-implemented-behavior-v01-december-2026).
@@ -162,12 +160,12 @@ Requirement IDs are defined in the [V0.1 PRD](PRD-V0.1-Foundation.md).
 
 ### AUTH decisions agreed 7 December 2026
 
-These settle parts of D-12 and the password policy for the AUTH work. They are not yet reflected in the PRDs or the decision register.
+These historical notes describe the order of work on 7 December. The 8 December additions above and the Master PRD decision register record the subsequent decisions.
 
 - **Order of work:** build the UI first (login, sign up, forgot password, reset password) from the `design/` mockups. The backend follows right after.
 - **No mocks in the app.** The UI calls one auth client that targets the [API design](API-DESIGN.md) endpoints. Server-response states are verified in e2e by Playwright request interception only.
 - **Password rule:** 8 to 64 characters with at least one letter and one number, shown as a live checklist.
-- **Sessions:** should last a long time so users are not logged out often (input to D-12 session lifetime).
+- **Sessions:** 30 days with sliding renewal.
 - **Reset links:** single-use, consumed on password submit, not on link open, because email scanners open links (agreed in the approved AUTH UI plan). The reset screen checks the link without using it up.
 - **Terms and Privacy links:** stay clickable as designed. The pages themselves are added after the auth phase.
 - **`/verify-email`:** paused until its design is ready.
@@ -208,15 +206,13 @@ CI ([.github/workflows/ci.yml](../.github/workflows/ci.yml)) runs on every pull 
 
 `npm run lint` → `npm run typecheck` → `npm run format:check` → `npm test` → `npm run build` → `npm run test:e2e`
 
-Current coverage: 6 Vitest unit suites (button variants, database helper, auth validation, auth formatting, auth client, auth server), 3 Vitest integration suites for the auth API (in-memory MongoDB), and 3 Playwright files (landing, scaffold, auth). The health-check route has no tests yet. This file does not record pass or fail results; check the latest CI run for that.
+Current automated coverage includes AUTH unit tests, integration tests for registration, verification, recovery, sessions and Google callbacks, and Playwright screen coverage. See the latest CI run for execution results.
 
 ## Up next
 
-1. Commit the AUTH work on `feat/authentication` once the sign-up, login and logout flow is approved.
-2. Add `RESEND_API_KEY`, then test forgot password and reset password end to end.
-3. Build the `/verify-email` page once its design is ready, then turn on `EMAIL_VERIFICATION=required`.
-4. Settle the remaining decisions: **D-01** (who can create a wedding), and the open parts of **D-12** (organizer invite expiry). See the [decision register](MASTER-PRD.md#11-decision-register).
-5. Plan Google sign-in, then start WED (create or join a wedding, onboarding), including the first activity-log recording.
+1. Start WED with verified-account creation, the four-step onboarding wizard, wedding-scoped authorization and activity recording.
+2. Build ORG invitation discovery and separate accept, leave and remove operations. Cover seven-day expiry, concurrent Admin departures and stale removal reviews.
+3. Record a live-provider verification, password recovery and Google sign-in smoke test in the configured environment.
 
 ## How to keep this file current
 

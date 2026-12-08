@@ -171,7 +171,7 @@ Login / `/auth/me` response:
 }
 ```
 
-If no membership, `membership:null`, `nextPath` is safe organizer-invitation acceptance or `/onboarding` when eligible. Unverified users must verify before wedding management. Never accept arbitrary external redirect URLs. Registration or a Google account alone does not grant access to a wedding. Password-reset and verification pages present a user action rather than consuming the token on an email scanner's GET. Store only hashes of email action secrets. Revoked/expired tokens fail even if TTL cleanup has not occurred. Verify JWT claims, `authVersion`, login validity and current membership for protected requests. Google linking of existing password accounts, token lifetimes and renewal are still D-12 decisions; do not auto-link on matching email alone. No refresh API until renewal is settled. Do not expose raw JWT, password hash, token hash or OAuth provider credentials.
+If no membership, `membership:null`, `nextPath` is safe organizer-invitation acceptance or `/onboarding` when eligible. Unverified users must verify before wedding management. Never accept arbitrary external redirect URLs. Registration or a Google account alone does not grant access to a wedding. Password-reset and verification pages present a user action rather than consuming the token on an email scanner's GET. Store only hashes of email action secrets. Revoked/expired tokens fail even if TTL cleanup has not occurred. Verify JWT claims, `authVersion`, login validity and current membership for protected requests. Section 2.1 specifies the implemented Google linking safeguards, token lifetimes and sliding session renewal. Do not expose raw JWT, password hash, token hash or OAuth provider credentials.
 
 ### 2.1 Implemented behavior (V0.1, December 2026)
 
@@ -197,11 +197,15 @@ Collections: `weddings`, `weddingMembers`, `organizerInvites`, `activityLogs`. T
 | `POST /wedding` | U | `partnerOneName`, `partnerTwoName`, `weddingDate`, `title?`, `timezone?`, `location?`, `description?`, `coverAssetId?` | 201 wedding + creator membership |
 | `GET /wedding` | O | — | 200 authorized wedding details |
 | `PATCH /wedding` | A | Editable fields above; not IDs, status, slug or member role | 200 updated details |
-| `POST /wedding/archive` | A | `confirm:true` | 204 logical wedding removal; no hard purge |
+| `POST /wedding/leave` | O | `confirm:true`, expected current membership ID | 204 release caller membership and access. Return 409 for stale membership or if no eligible Admin would remain. |
+| `GET /wedding/removal-impact` | A | — | 200 current wedding’s `memberCount`, `eventCount`, counts by other affected planning record type as released, and opaque `revision`. Read-only. |
+| `POST /wedding/archive` | A | `confirm:true`, `revision` from the reviewed impact | 204 logical removal and release of all memberships. A stale or mismatched revision returns 409 with no changes. Fetch and confirm a fresh review. |
 | `GET /organizers` | O | `cursor?`, `limit?` | 200 current safe member list; management details only for A |
 | `GET /organizer-invitations` | A | `status?`, pagination | 200 invite status list, never raw token |
 | `POST /organizer-invitations` | A | `email`, `role` | 201 pending invitation + truthful email outcome |
-| `POST /organizer-invitations/accept` | U | `token` | 200 membership; matching verified email only |
+| `GET /account/organizer-invitations` | U | Pagination | 200 pending, unexpired invitations for the verified email, with safe wedding label and invited role |
+| `POST /organizer-invitations/preview` | U | Email-link `token` or inbox `inviteId` | 200 verified invite summary and eligibility: may accept, already joined, or must depart first |
+| `POST /organizer-invitations/accept` | U | Invite reference and explicit acceptance | 200 membership and dashboard path. Another active membership returns 409. Existing destination membership remains unchanged. |
 | `POST /organizer-invitations/:inviteId/revoke` | A | — | 204 revoke pending invite |
 | `PATCH /organizers/:memberId` | A | `role` | 200 changed member if permitted by role policy |
 | `DELETE /organizers/:memberId` | A | — | 204 remove permitted member (not unilateral equal partner removal) |
@@ -221,7 +225,11 @@ Create wedding:
 
 Return the created wedding DTO (`id`, names, title, date, timezone, location, status), caller membership and `nextPath:"/dashboard"`. Optional onboarding steps use the existing wedding/member/media operations; no separate onboarding collection. A new wedding may start without a cover and attach a verified cover after creation.
 
-**Business rules:** one current wedding per registered account, enforced atomically with creation/join. Independent weddings for other families are supported. Creator eligibility D-01 remains proposed (verified unassigned user). If already a member, return `409 ALREADY_WEDDING_MEMBER`; do not auto-transfer. Duplicate invite acceptance for the same already joined membership may return current success, never create another role/membership. Invite email failure is reported without making a second invitation automatically. Revoke manager access on subsequent requests; retain former task assignee and activity references. No zero-admin wedding and no unilateral equal-partner removal; exact protected role-change rules must be settled before enabling such changes. Any admin may logically remove the wedding after explicit confirmation, without second-admin approval. Archived wedding denies organizer, guest, QR access and sending; underlying records remain. Membership release, restoration and hard purge remain open; no restore/purge endpoint. Changing the wedding date never reschedules events or changes a locked slug.
+**Business rules:** one current wedding per registered account, enforced atomically with creation/join. Independent weddings for other families are supported. Under D-01 any verified account without an active membership may create a wedding. On wedding creation by an existing member, return `409 ALREADY_WEDDING_MEMBER`; do not auto-transfer. Duplicate invite acceptance for the same already joined membership may return current success, never create another role/membership. Invite email failure is reported without making a second invitation automatically. Revoke manager access on subsequent requests; retain former task assignee and activity references. No zero-admin wedding and no unilateral equal-partner removal; exact protected role-change rules must be settled before enabling such changes. Any admin may logically remove the wedding after explicit confirmation, without second-admin approval. Archived wedding denies organizer, guest, QR access and sending; underlying records remain. Release all current memberships and retain history. Removed data cannot be accessed or restored through the app. Permanent purge remains open. Changing the wedding date never reschedules events or changes a locked slug.
+
+Preview validates the invitation for the caller’s verified email before offering departure guidance. Accept independently rechecks email, pending status, seven-day expiry from issuance, destination status, invited role and absence of a different active membership. Reject self-invitation. An unavailable or mismatched invite reveals no wedding details. A consumed invite cannot readmit a former member.
+
+Leave and archive require their own confirmations and operate only on the reviewed current wedding. Recheck the reviewed membership and admin safeguards at write time. Archive also verifies the reviewed removal impact, revokes everyone’s access and releases all active memberships. Neither operation consumes an invitation. After departure the client may return to the invite for separate acceptance. Failure there leaves the account without a membership.
 
 ## 4. Events and dashboard
 
@@ -229,10 +237,12 @@ Collections: `events`, `weddings`, `activityLogs`; dependent records remain link
 
 | Method and path | Access | Input | Result |
 |---|---|---|---|
-| `GET /events` | O | `status?` (`active` default, `archived`), `from?`, `to?`, pagination | 200 chronological events |
+| `GET /events` | O | `status?` (`active` default, `upcoming`, `ongoing`, `completed`, `archived`), `from?`, `to?`, pagination | 200 chronological events |
 | `POST /events` | O | `name`, `startAt`, `timezone?`, `endAt?`, `venueName?`, `venueAddress?`, `mapsUrl?`, `description?`, `dressCode?`, `coverAssetId?` | 201 event |
 | `GET /events/:eventId` | O | — | 200 event, including archived history |
 | `PATCH /events/:eventId` | O | Editable event fields | 200 active event updated |
+| `POST /events/:eventId/end` | O | — | 200 Completed event, requires Ongoing |
+| `POST /events/:eventId/reopen` | O | — | 200 time-derived state, requires Completed and non-archived |
 | `POST /events/:eventId/archive` | O | `confirm:true` | 200 archived event; preserve linked records |
 | `GET /dashboard` | O | — | 200 available wedding summary and upcoming items |
 
@@ -250,6 +260,8 @@ Create event:
 ```
 
 End time/date is optional; if supplied it must follow the start. Overnight and multi-day events are valid, no maximum-duration restriction. Venue may be absent. Same-day events and events after the main wedding date are valid. New events never automatically invite existing guests. Once gallery is available, create the default event album idempotently. Cover uploads for newly created events use their assigned ID after creation.
+
+Event DTOs expose `lifecycleState`, `isToday` (starts later today in the event timezone) and organizer-only `showCompletionReminder` (Ongoing for strictly over 24 hours since start). `active` includes all non-archived events. Dashboard `eventCount` counts those events and `upcomingEvents` selects only Upcoming, ordered by start. Return 409 for incompatible lifecycle actions. End/reopen leave task states, guest visibility and photo permissions intact.
 
 Archive is not hard deletion and is allowed even when tasks exist. The service returns the archived event and, where implemented, linked-record counts in the organizer view before confirmation. Retain tasks, expenses, vendors, RSVP, photos and logs. Archived events are excluded from guest schedules and streams, future reminders, active RSVP and task progress; expenses remain in wedding expenditure. No new tasks/active event mutations. Direct archived resource organizer history reads are permitted. Repeated archive is safe. Serialize archive with dependent writes; never silently detach children. No event restore API is required.
 
@@ -622,7 +634,7 @@ Accept only supported YouTube video/live URLs, parse and validate the video iden
 
 ## 14. Media uploads and protected reads
 
-Collection: `mediaAssets`. Private S3 objects; actual bytes stay outside MongoDB. These APIs apply to wedding covers, event covers, website images and gallery photographs. No invitation-card/PDF media purpose. All supported file formats, size/count quotas, compression, original retention and bulk download limits remain D-09; validate against configurable approved values, not arbitrary assumptions.
+Collection: `mediaAssets`. Private S3 objects; actual bytes stay outside MongoDB. These APIs apply to wedding covers, event covers, website images and gallery photographs. No invitation-card/PDF media purpose. For `eventCover`, verify JPEG/JPG or PNG input up to 5 MB. Convert to WebP within 1600 × 900 px preserving aspect ratio, verify stored size ≤1 MB and reject failures before attachment. PATCH the event with a verified same-event `coverAssetId` to replace, or `null` to remove. Guard against stale replacement, retain the prior cover on failure and clean up unreferenced assets after commit. The fallback is bundled ceremony-specific SVG artwork. Other media limits, original retention and bulk downloads remain under D-09.
 
 ### 14.1 Upload flow
 
@@ -801,14 +813,14 @@ These do not change the approved architecture, but must be resolved before the c
 
 | Decision | Current status |
 |---|---|
-| D-01 creator eligibility | Proposed verified unassigned account; one wedding per organizer confirmed |
-| D-07 wedding lifecycle | Any admin can remove after confirmation; logical archive selected; restoration, membership release and hard purge open |
+| D-01 creator eligibility | Settled. Any verified account without active membership may create. |
+| D-07 wedding lifecycle | Any admin can remove after confirmation; logical archive selected; memberships released, application restoration excluded, permanent purge open |
 | D-07 member role safeguards | No zero admins or unilateral partner removal; exact allowed role changes pending |
-| D-12 authentication/invitation lifecycle | Exact JWT lifetime/renewal, verification/reset/invite durations and Google account linking pending |
+| D-12 authentication/invitation lifecycle | Organizer sessions and Google linking follow §2.1. Organizer invites expire seven days after issuance. Guest link/session policy remains open. |
 | D-02 export | Standard guest CSV import confirmed; guest and expense export not approved |
 | D-06 provider limits | Google Places selected; terms, allowed storage, attribution and quota verification pending |
 | D-14 email/notifications | Manual sends and honest outcomes confirmed; exact provider quota, retry window and retroactive alerts pending |
-| D-09 media | File types, size/count limits, compression, originals, archive size and retention details pending |
+| D-09 media | Gallery formats/quotas, originals, archive size and retention pending. Event cover limits are defined in §14 |
 | D-10 website | Unified experience, publish-only access confirmed; final themes and customization details pending |
 | D-08 QR | Album-only view/upload confirmed; independent QR behavior on website unpublish and expiry policy pending |
 | API choices for review | Routes, response conventions, proposed pagination defaults, preview proof/idempotency implementation, vendor status labels, pre-publication organizer RSVP policy and archive read UX |
