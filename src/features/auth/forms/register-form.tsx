@@ -7,17 +7,17 @@ import shared from "../auth.module.css";
 import { register } from "../client/auth-client";
 import { AlertActions } from "../components/alert-actions";
 import { EmailField } from "../components/email-field";
-import { FormAlert } from "../components/form-alert";
+import { FormAlert } from "@/components/forms/form-alert";
 import { FormHeading } from "../components/form-heading";
 import { GoogleButton } from "../components/google-button";
 import { GuestNote } from "../components/guest-note";
 import { OrDivider } from "../components/or-divider";
 import { PasswordField } from "../components/password-field";
 import { PasswordRequirements } from "../components/password-requirements";
-import { SubmitButton } from "../components/submit-button";
+import { SubmitButton } from "@/components/forms/submit-button";
 import { SwitchPrompt } from "../components/switch-prompt";
 import { TermsNote } from "../components/terms-note";
-import { TextField } from "../components/text-field";
+import { TextField } from "@/components/forms/text-field";
 import { FIELD_IDS } from "../constants";
 import {
   GUEST_NOTE,

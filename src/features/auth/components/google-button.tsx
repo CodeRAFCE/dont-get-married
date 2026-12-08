@@ -13,10 +13,10 @@ import {
   type GoogleResult,
 } from "../copy";
 import { safeNextPath } from "../format";
-import { AlertAction } from "./alert-action";
-import { FormAlert } from "./form-alert";
+import { AlertAction } from "@/components/forms/alert-action";
+import { FormAlert } from "@/components/forms/form-alert";
 import { GoogleMark } from "./google-mark";
-import { Spinner } from "./spinner";
+import { Spinner } from "@/components/forms/spinner";
 
 type GoogleButtonProps = {
   intent: GoogleIntent;

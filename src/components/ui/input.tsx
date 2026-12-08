@@ -21,6 +21,8 @@ export const inputVariants = cva(
         md: "h-12 px-3.5 text-[0.9375rem]",
         /** Large form fields, such as the account screens. */
         lg: "h-13 px-4 text-base",
+        /** Roomy wizard fields, such as wedding setup: 50px, 16px text. */
+        roomy: "h-12.5 px-3.5 text-base",
       },
     },
     defaultVariants: { size: "default" },

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { logout } from "../client/auth-client";
 import { loginUrl } from "../format";
-import { Spinner } from "./spinner";
+import { Spinner } from "@/components/forms/spinner";
 
 /**
  * Ends this device's login on the server, then reloads into the login page so

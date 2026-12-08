@@ -7,6 +7,11 @@
   margin-bottom: 0.5rem;
 }
 
+/* The wizard design has no minimum label row height. */
+.labelRow[data-size="roomy"] {
+  min-height: 0;
+}
+
 .control {
   position: relative;
 }

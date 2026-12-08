@@ -3,7 +3,7 @@ import { CircleAlert, type LucideIcon } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { errorIdFor } from "../constants";
+import { errorIdFor } from "./field-ids";
 import styles from "./text-field.module.css";
 
 export type TextFieldProps = Omit<
@@ -12,7 +12,8 @@ export type TextFieldProps = Omit<
 > & {
   id: string;
   label: string;
-  icon: LucideIcon;
+  /** Leading icon inside the field; omit for a plain input. */
+  icon?: LucideIcon;
   error?: string;
   /** Content beside the label, such as a "Forgot password?" link. */
   labelAction?: React.ReactNode;
@@ -22,10 +23,12 @@ export type TextFieldProps = Omit<
   hintId?: string;
   /** Help shown under the field, such as password requirements. */
   children?: React.ReactNode;
+  /** `roomy` for the wedding setup wizard's taller fields. */
+  size?: "md" | "roomy";
   className?: string;
 };
 
-/** Labelled input with a leading icon and an accessible inline error. */
+/** Labelled input with an optional leading icon and an accessible inline error. */
 export function TextField({
   id,
   label,
@@ -35,6 +38,7 @@ export function TextField({
   trailing,
   hintId,
   children,
+  size = "md",
   className,
   ...inputProps
 }: TextFieldProps) {
@@ -44,22 +48,24 @@ export function TextField({
 
   return (
     <div className={className}>
-      <div className={styles.labelRow}>
+      <div className={styles.labelRow} data-size={size}>
         <Label htmlFor={id}>{label}</Label>
         {labelAction}
       </div>
       <div className={styles.control}>
-        <Icon
-          className={styles.icon}
-          data-invalid={error ? "" : undefined}
-          aria-hidden="true"
-        />
+        {Icon && (
+          <Icon
+            className={styles.icon}
+            data-invalid={error ? "" : undefined}
+            aria-hidden="true"
+          />
+        )}
         <Input
           id={id}
-          size="md"
+          size={size}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={cn("pl-11.5", trailing && "pr-14")}
+          className={cn(Icon && "pl-11.5", trailing && "pr-14")}
           {...inputProps}
         />
         {trailing}

@@ -1,7 +1,7 @@
 import { Mail, RotateCw } from "lucide-react";
 import { ROUTES } from "@/lib/routes";
 import type { AlertAction as AlertActionKind } from "../copy";
-import { AlertAction } from "./alert-action";
+import { AlertAction } from "@/components/forms/alert-action";
 
 type AlertActionsProps = {
   action?: AlertActionKind;

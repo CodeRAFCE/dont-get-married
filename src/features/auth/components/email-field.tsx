@@ -1,5 +1,5 @@
 import { Mail } from "lucide-react";
-import { TextField, type TextFieldProps } from "./text-field";
+import { TextField, type TextFieldProps } from "@/components/forms/text-field";
 
 type EmailFieldProps = Omit<
   TextFieldProps,

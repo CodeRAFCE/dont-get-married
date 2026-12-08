@@ -6,7 +6,7 @@ import {
   TriangleAlert,
   type LucideIcon,
 } from "lucide-react";
-import type { AlertContent, AlertKind } from "../copy";
+import type { AlertKind, AlertMessage } from "./alert";
 import styles from "./form-alert.module.css";
 
 const icons: Record<AlertKind, LucideIcon> = {
@@ -17,18 +17,32 @@ const icons: Record<AlertKind, LucideIcon> = {
 };
 
 type FormAlertProps = {
-  alert: AlertContent | null;
+  alert: AlertMessage | null;
   /** Buttons or links that resolve the alert, such as "Try again". */
   children?: ReactNode;
   className?: string;
+  /**
+   * "kind" picks an icon per alert kind (auth designs); "circle" always shows
+   * the circled exclamation (onboarding designs).
+   */
+  iconStyle?: "kind" | "circle";
 };
 
 /**
  * Message about the whole form. The live region stays mounted so screen
  * readers announce each new alert.
  */
-export function FormAlert({ alert, children, className }: FormAlertProps) {
-  const Icon = alert ? icons[alert.kind] : null;
+export function FormAlert({
+  alert,
+  children,
+  className,
+  iconStyle = "kind",
+}: FormAlertProps) {
+  const Icon = !alert
+    ? null
+    : iconStyle === "circle"
+      ? CircleAlert
+      : icons[alert.kind];
 
   return (
     <div aria-live="polite" className={className}>

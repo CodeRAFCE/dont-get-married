@@ -4,8 +4,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import shared from "../auth.module.css";
 import { resendVerification } from "../client/auth-client";
-import { FormAlert } from "../components/form-alert";
-import { Spinner } from "../components/spinner";
+import { FormAlert } from "@/components/forms/form-alert";
+import { Spinner } from "@/components/forms/spinner";
 import { StatusPanel } from "../components/status-panel";
 import {
   VERIFY_LINK_LIFETIME_NOTE,
