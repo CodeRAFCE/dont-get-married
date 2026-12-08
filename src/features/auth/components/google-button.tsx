@@ -79,6 +79,7 @@ export function GoogleButton({
       const data = event.data as { status?: unknown; nextPath?: unknown };
       if (data?.status === "success") {
         waiting.current = false;
+        setAlert(null);
         window.location.assign(safeNextPath(data.nextPath));
         return;
       }
@@ -91,14 +92,15 @@ export function GoogleButton({
     return () => channel.close();
   }, [intent]);
 
-  // Closing the popup returns focus here; stop showing "Connecting…" then.
+  // Closing the popup returns focus here. Google's pages cut the link to the
+  // popup, so focus is the only signal: treat it as cancelled, but keep
+  // listening in case the popup was still open and reports back later.
   useEffect(() => {
     function onFocus() {
       window.setTimeout(() => {
-        if (waiting.current) {
-          waiting.current = false;
-          setConnecting(false);
-        }
+        if (!waiting.current) return;
+        setConnecting(false);
+        setAlert(googleAlert(intent, "cancelled"));
       }, 1000);
     }
     function onPageShow(event: PageTransitionEvent) {
@@ -110,7 +112,7 @@ export function GoogleButton({
       window.removeEventListener("focus", onFocus);
       window.removeEventListener("pageshow", onPageShow);
     };
-  }, []);
+  }, [intent]);
 
   function start() {
     setAlert(null);

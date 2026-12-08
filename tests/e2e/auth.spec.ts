@@ -133,6 +133,47 @@ test.describe("login", () => {
     await expect(page.getByText("Google sign-in was cancelled")).toBeVisible();
     await expect(page).toHaveURL(/\/login$/);
   });
+
+  test("shows a failed Google start in this tab, not the popup", async ({
+    page,
+  }) => {
+    // Use up the Google start limit so the real start route fails, without
+    // ever reaching Google.
+    for (let attempt = 0; attempt <= 30; attempt++) {
+      await page.request.get("/api/auth/google/start?intent=register", {
+        maxRedirects: 0,
+      });
+    }
+    await page.goto("/register");
+    const popupOpened = page.waitForEvent("popup");
+    await page.getByRole("button", { name: "Continue with Google" }).click();
+    const popup = await popupOpened;
+    await popup.waitForEvent("close");
+    await expect(
+      page.getByText("We couldn't connect your Google account"),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Continue with Google" }),
+    ).toBeEnabled();
+  });
+
+  test("explains a Google popup closed before finishing", async ({ page }) => {
+    await page
+      .context()
+      .route("**/api/auth/google/start**", (route) =>
+        route.fulfill({ contentType: "text/html", body: "<p>Google</p>" }),
+      );
+    await page.goto("/login");
+    const popupOpened = page.waitForEvent("popup");
+    await page.getByRole("button", { name: "Continue with Google" }).click();
+    const popup = await popupOpened;
+    await popup.close();
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await expect(page.getByText("Google sign-in was cancelled")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Continue with Google" }),
+    ).toBeEnabled();
+  });
 });
 
 test.describe("register", () => {

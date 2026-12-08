@@ -3,6 +3,7 @@ import { GOOGLE_RESULT_PARAM } from "@/features/auth/constants";
 import { returnPathFrom } from "@/features/auth/format";
 import { AUTH_RATE_LIMITS } from "@/features/auth/rate-limits";
 import { googleAuthorizeUrl } from "@/features/auth/services/google-oauth";
+import { googlePopupPage } from "@/features/auth/services/google-popup-page";
 import { getAuthConfig } from "@/lib/auth/config";
 import { setOAuthStateCookie } from "@/lib/auth/oauth-state";
 import { generateToken } from "@/lib/auth/tokens";
@@ -52,6 +53,20 @@ export async function GET(request: NextRequest) {
       getAuthConfig().appOrigin,
     );
     back.searchParams.set(GOOGLE_RESULT_PARAM, "failed");
+    // A popup reports the failure to the page that opened it and closes,
+    // rather than loading the sign-in form inside the popup.
+    if (mode === "popup") {
+      return new NextResponse(
+        googlePopupPage({ status: "failed" }, back.toString()),
+        {
+          headers: {
+            ...NO_STORE_HEADERS,
+            "Content-Type": "text/html; charset=utf-8",
+            "Referrer-Policy": "no-referrer",
+          },
+        },
+      );
+    }
     return NextResponse.redirect(back, {
       status: 303,
       headers: NO_STORE_HEADERS,
