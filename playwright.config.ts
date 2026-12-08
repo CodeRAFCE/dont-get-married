@@ -10,7 +10,8 @@ export default defineConfig({
   use: { baseURL },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: `npm run start -- --hostname ${host} --port ${port}`,
+    // Production build on an in-memory database with one seeded organizer.
+    command: `node tests/e2e/support/server.mjs ${host} ${port}`,
     url: baseURL,
   },
 });

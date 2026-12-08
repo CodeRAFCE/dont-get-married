@@ -1,0 +1,88 @@
+.header {
+  display: flex;
+  height: 4.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--hairline-faint);
+  padding-inline: clamp(1rem, 3vw, 2rem);
+  background: var(--background);
+}
+
+.brand {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.mark {
+  width: 2.125rem;
+  height: 2.125rem;
+  color: var(--primary);
+}
+
+.label {
+  border-left: 1px solid var(--neutral);
+  padding-left: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.email {
+  padding-right: 0.375rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.link {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.375rem;
+  border: 0;
+  border-radius: 0.5625rem;
+  padding-inline: 0.625rem;
+  background: transparent;
+  color: var(--foreground-soft);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link:hover {
+  background: var(--section-warm);
+  color: var(--foreground);
+}
+
+.link:disabled {
+  cursor: progress;
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Phones: logo and action only. Matches 640px across onboarding. */
+@media (max-width: 640px) {
+  .header {
+    height: 3.75rem;
+  }
+
+  .label,
+  .email {
+    display: none;
+  }
+}

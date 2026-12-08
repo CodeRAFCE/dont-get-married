@@ -1,0 +1,15 @@
+.miniLink {
+  border: 0;
+  border-radius: 0.25rem;
+  padding: 0;
+  background: none;
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.miniLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

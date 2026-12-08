@@ -1,0 +1,24 @@
+.cover {
+  position: relative;
+  display: flex;
+  height: 9.375rem;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--section-blush);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.art {
+  width: 70%;
+  max-width: 20rem;
+  margin-bottom: -1.625rem;
+  color: color-mix(in srgb, var(--accent), var(--primary) 10%);
+}

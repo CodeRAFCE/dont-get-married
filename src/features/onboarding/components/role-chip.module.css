@@ -1,0 +1,17 @@
+.chip {
+  border-radius: 0.375rem;
+  padding: 0.1875rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chip[data-tone="role"] {
+  background: var(--section-blush);
+  color: var(--primary);
+}
+
+.chip[data-tone="wait"] {
+  background: var(--section-warm);
+  color: var(--foreground-soft);
+}

@@ -4,7 +4,7 @@ import { OnboardingPage } from "@/features/onboarding/onboarding-page";
 import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Onboarding · Make My Marriage",
+  title: "Set up your wedding · Make My Marriage",
   robots: { index: false },
 };
 

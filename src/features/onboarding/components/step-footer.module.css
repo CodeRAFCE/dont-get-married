@@ -1,0 +1,40 @@
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+  border-top: 1px solid var(--hairline-faint);
+  padding-top: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* Phones: full-width buttons, primary on top, Back last. Matches 640px. */
+@media (max-width: 640px) {
+  .footer {
+    flex-wrap: wrap;
+    margin-top: 1.75rem;
+  }
+
+  .actions {
+    width: 100%;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    margin-left: 0;
+  }
+
+  .actions > * {
+    width: 100%;
+  }
+
+  .back {
+    order: 2;
+    width: 100%;
+  }
+}

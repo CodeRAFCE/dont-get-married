@@ -1,0 +1,79 @@
+.card {
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.body {
+  padding: 1.125rem 1.375rem 1.25rem;
+}
+
+.kicker {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.names {
+  margin-top: 0.25rem;
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.names em {
+  color: var(--primary);
+  font-style: italic;
+}
+
+.names[data-pending] {
+  color: color-mix(in srgb, var(--muted-foreground), var(--surface) 45%);
+}
+
+.line {
+  margin-top: 0.375rem;
+  color: var(--foreground-soft);
+  font-size: 0.84375rem;
+}
+
+.countdown {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+}
+
+.countdown b {
+  color: var(--primary);
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.countdown span {
+  font-size: 0.84375rem;
+  font-weight: 600;
+}
+
+.countdown[data-pending] b {
+  color: color-mix(in srgb, var(--neutral), var(--input) 30%);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.625rem;
+  color: var(--muted-foreground);
+  font-size: 0.78125rem;
+}
+
+.meta svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
