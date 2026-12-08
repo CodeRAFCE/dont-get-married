@@ -30,6 +30,12 @@ Anything left out is listed below.
 - `ResetPasswordTablet.dc.html` — Reset password · Tablet 768
 - `ResetPasswordMobile.dc.html` — Reset password · Mobile 390
 
+### Verify email
+
+- `VerifyEmail.dc.html` — Verify email · Desktop 1440
+- `VerifyEmailTablet.dc.html` — Verify email · Tablet 768
+- `VerifyEmailMobile.dc.html` — Verify email · Mobile 390
+
 ### Sign up
 
 - `Signup.dc.html` — Sign up · Desktop 1440
