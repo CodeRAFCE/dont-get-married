@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Last updated | 7 December 2026 |
+| Last updated | 8 December 2026 |
 | Current release | [V0.1 Platform Foundation](PRD-V0.1-Foundation.md) |
 | Active branch | `feat/authentication` (V0.1 AUTH; branched from `main`) |
 | Overall state | Scaffold and public landing page are merged to `main`. AUTH is in progress and uncommitted on `feat/authentication`. Sign-up, login and logout work end to end against MongoDB Atlas, with a placeholder `/onboarding` page. Email verification is switched off, and password recovery has not been tried with real email yet. No other V0.1 feature is implemented yet. |
@@ -61,7 +61,7 @@ Requirement IDs are defined in the [V0.1 PRD](PRD-V0.1-Foundation.md).
 
 | Area | Scope | Status | Notes |
 |---|---|---|---|
-| AUTH | Register, sign in (email and Google), password recovery, post-login routing | 🟡 | Screens and backend are connected (see [AUTH screens](#auth-screens), [AUTH backend](#auth-backend) and [AUTH end-to-end flow](#auth-end-to-end-flow)). Sign-up, login, logout and route protection were checked manually in the browser. Email verification is off, password recovery waits for Resend, and Google sign-in is not built. Decisions in [AUTH decisions](#auth-decisions-agreed-7-december-2026). D-01 and D-12 are still open. |
+| AUTH | Register, sign in (email and Google), password recovery, post-login routing | 🟡 | 8 Dec: `/verify-email` (built from the new mockups), its backend, and Google sign-in in a popup are built and tested automatically, awaiting a manual run with real email and Google. See [AUTH additions, 8 December](#auth-additions-8-december-2026). Screens and backend are connected (see [AUTH screens](#auth-screens), [AUTH backend](#auth-backend) and [AUTH end-to-end flow](#auth-end-to-end-flow)). Sign-up, login, logout and route protection were checked manually in the browser. Email verification is off, password recovery waits for Resend, and Google sign-in is not built. Decisions in [AUTH decisions](#auth-decisions-agreed-7-december-2026). D-01 and D-12 are still open. |
 | WED | Create or join one wedding, guided onboarding, settings | ⬜ | Onboarding mockups exist in `design/`. |
 | ORG | Organizer invitations and the admin and manager roles | ⬜ | Depends on AUTH and WED. |
 | DASH | Wedding dashboard (countdown, events, next ceremony) | ⬜ | Dashboard mockups exist. The landing page only shows a static preview. |
@@ -150,6 +150,16 @@ Requirement IDs are defined in the [V0.1 PRD](PRD-V0.1-Foundation.md).
   - **Forgot and reset password** were not tested end to end, pending Resend setup.
   - **No automated tests yet** for the onboarding page, route protection or the sign-out redirect. These were checked manually only.
 
+### AUTH additions, 8 December 2026
+
+🟡 Built on `feat/authentication`, not yet committed or tried by hand.
+
+- **`/verify-email`** follows `design/VerifyEmail*.dc.html`. With a link, it confirms the email from script after the page opens. Results: verified, already verified, expired (sends a fresh link without typing), invalid, and server error. Without a link, it waits for the account this browser just signed up with, offering "I've verified my email", resend with a 60 s cooldown, and "Sign up again". Sign-up and an unverified login now go to this page. The "invitation waiting" version waits for ORG.
+- **Backend:** the `mmm_verify_pending` cookie, `GET /api/auth/verification-status`, resend by `{token}` or `{}`, `alreadyVerified` and `maskedEmail` results. Details in [API design §2.1](API-DESIGN.md#21-implemented-behavior-v01-december-2026).
+- **Google sign-in:** direct OAuth with PKCE, nonce and an encrypted state cookie, no new dependencies. It opens in a popup and falls back to a full-page redirect when popups are blocked. Either button creates a verified account for a new Google identity. Sign-in works both ways: Google links to an existing password account with the same email (an unverified account loses its password and logins first), and a Google-only account can add a password through forgot-password. An email linked to a different Google account is refused (`account-exists`).
+- **Tests:** integration (verify flow, verification status, Google callback with Google mocked) and e2e (every verify-email state, the redirects from sign-up and login).
+- **To try it:** set `EMAIL_VERIFICATION=required` and `EMAIL_FROM`, and make `APP_BASE_URL` the exact origin you browse and register in Google Cloud.
+
 ### AUTH decisions agreed 7 December 2026
 
 These settle parts of D-12 and the password policy for the AUTH work. They are not yet reflected in the PRDs or the decision register.
@@ -205,7 +215,7 @@ Current coverage: 6 Vitest unit suites (button variants, database helper, auth v
 1. Commit the AUTH work on `feat/authentication` once the sign-up, login and logout flow is approved.
 2. Add `RESEND_API_KEY`, then test forgot password and reset password end to end.
 3. Build the `/verify-email` page once its design is ready, then turn on `EMAIL_VERIFICATION=required`.
-4. Settle the remaining decisions: **D-01** (who can create a wedding), and the open parts of **D-12** (organizer invite expiry, Google account linking). See the [decision register](MASTER-PRD.md#11-decision-register).
+4. Settle the remaining decisions: **D-01** (who can create a wedding), and the open parts of **D-12** (organizer invite expiry). See the [decision register](MASTER-PRD.md#11-decision-register).
 5. Plan Google sign-in, then start WED (create or join a wedding, onboarding), including the first activity-log recording.
 
 ## How to keep this file current
