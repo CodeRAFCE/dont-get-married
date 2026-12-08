@@ -61,7 +61,7 @@ Requirement IDs are defined in the [V0.1 PRD](PRD-V0.1-Foundation.md).
 
 | Area | Scope | Status | Notes |
 |---|---|---|---|
-| AUTH | Registration, email and Google sign-in, recovery and post-login routing | ✅ | Implementation merged in [PR #2](https://github.com/CodeRAFCE/dont-get-married/pull/2). Automated coverage includes verification and the Google callback. The recorded manual run covers sign-up, login, logout and route protection. Live email and Google smoke-test results are unrecorded. |
+| AUTH | Registration, email and Google sign-in, recovery and post-login routing | ✅ | Implementation merged in [PR #2](https://github.com/CodeRAFCE/dont-get-married/pull/2). Automated coverage includes verification and the Google callback. Manual run on 8 December 2026 with live Resend email and a real Google account: sign-up, unverified login, email verification and reused link, password reset with reused link and old/new passwords, logout, route protection, and Google sign-in linking to the existing account through the popup. |
 | WED | Create or join one wedding, guided onboarding, settings | ⬜ | Onboarding mockups exist in `design/`. |
 | ORG | Organizer invitations and the admin and manager roles | ⬜ | Depends on AUTH and WED. |
 | DASH | Wedding dashboard (countdown, events, next ceremony) | ⬜ | Dashboard mockups exist. The landing page only shows a static preview. |
@@ -212,7 +212,6 @@ Current automated coverage includes AUTH unit tests, integration tests for regis
 
 1. Start WED with verified-account creation, the four-step onboarding wizard, wedding-scoped authorization and activity recording.
 2. Build ORG invitation discovery and separate accept, leave and remove operations. Cover seven-day expiry, concurrent Admin departures and stale removal reviews.
-3. Record a live-provider verification, password recovery and Google sign-in smoke test in the configured environment.
 
 ## How to keep this file current
 

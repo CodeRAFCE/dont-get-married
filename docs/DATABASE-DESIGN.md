@@ -303,6 +303,7 @@ Admins publish validated configuration and lock slug atomically. Event data, RSV
   "status": "active",
   "createdByUserId": { "$oid": "000000000000000000000002" },
   "membershipRevision": 0,
+  "removalImpactRevision": 0,
   "accessRevision": 0,
   "budgetMinor": 100000000,
   "expenseCategories": [
