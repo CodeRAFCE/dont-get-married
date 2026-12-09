@@ -82,16 +82,18 @@ function reducer(state: WizardState, action: WizardAction): WizardState {
 
 /**
  * The wizard's position. Step 1 creates the wedding once; later steps are
- * optional and can be skipped. The step is mirrored in `?step=` so a reload
- * keeps it; the completion card is not, so reloading it shows step 4.
+ * optional and can be skipped. Once the wedding exists the step is mirrored in
+ * `?step=`, and the onboarding page reads it back after a reload: it starts
+ * the wizard at `resumeStep` with the wedding already created. The completion
+ * card is not mirrored, so reloading it resumes at step 4.
  */
-export function useSetupWizard() {
-  const [state, dispatch] = useReducer(reducer, {
-    step: 1,
-    maxStep: 1,
-    created: false,
-    skipped: [],
-  });
+export function useSetupWizard(resumeStep?: StepNumber) {
+  const [state, dispatch] = useReducer(
+    reducer,
+    resumeStep
+      ? { step: resumeStep, maxStep: resumeStep, created: true, skipped: [] }
+      : { step: 1, maxStep: 1, created: false, skipped: [] },
+  );
 
   useEffect(() => {
     if (!state.created || state.step === "done") return;

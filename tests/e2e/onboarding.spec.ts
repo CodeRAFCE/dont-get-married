@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
+import { ORGANIZER_INVITATIONS_AVAILABLE } from "../../src/features/wedding/constants";
 import account from "./support/e2e-account.json";
 
 /**
@@ -187,9 +188,9 @@ test("offers a pending invitation instead of the generic join hint", async ({
   });
   await expect(hint).toContainText("You're invited to Meera & Arjun's wedding");
   await expect(hint).toContainText("Meera Kapoor invited you as a manager.");
-  await expect(
-    hint.getByRole("link", { name: "View invitation" }),
-  ).toBeVisible();
+  await expect(hint.getByRole("link", { name: "View invitation" })).toHaveCount(
+    0,
+  );
   await expect(page.getByText("Joining an existing wedding?")).toHaveCount(0);
 });
 
@@ -290,186 +291,210 @@ test("checks, uploads, replaces and removes the cover photo", async ({
   await expect(page.getByText("Drag a photo here")).toBeVisible();
 });
 
-test("invites the partner and handles duplicates and failed emails", async ({
+test("can finish onboarding while invitations are unavailable", async ({
   page,
 }) => {
   await mockApis(page);
   await page.goto("/onboarding");
   await createWedding(page);
-  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("button", { name: "Skip for now" }).click();
   await expect(
-    page.getByRole("heading", { level: 1, name: "Better together." }),
-  ).toBeVisible();
-
-  const email = page.getByLabel("Partner's email");
-  const send = page.getByRole("button", { name: "Send invitation" });
-  await email.fill(account.email);
-  await send.click();
-  await expect(
-    page.getByText("That’s your own email. Enter your partner’s address."),
-  ).toBeVisible();
-
-  await email.fill("kabir.existing@example.com");
-  await send.click();
-  await expect(
-    page.getByText("An invitation is already pending for this email"),
-  ).toBeVisible();
-
-  await email.fill("kabir.bounce@example.com");
-  await send.click();
-  await expect(
-    page
-      .getByRole("alert")
-      .filter({ hasText: "We couldn’t email the invitation" }),
-  ).toBeVisible();
-
-  await email.fill("kabir@example.com");
-  await send.click();
-  await expect(
-    page.getByText("Awaiting acceptance", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByText("Invited as admin · they'll get an email to accept"),
-  ).toBeVisible();
-  await expect(page.getByRole("button", { name: "Skip for now" })).toHaveCount(
-    0,
-  );
-  await page.getByRole("button", { name: "Continue" }).click();
-  await expect(
-    page.getByRole("heading", {
-      level: 1,
-      name: "Bring your loved ones closer.",
+    page.getByText("Organizer invitations are temporarily unavailable.", {
+      exact: false,
     }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Send invitation" }),
+  ).toHaveCount(0);
+  await page.getByRole("button", { name: "Skip for now" }).click();
+  await expect(page.getByRole("button", { name: "Add email" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Skip for now" }).click();
+  await expect(page.getByText("Your wedding space is ready")).toBeVisible();
 });
 
-test("sends family invitations, retries only failed ones and finishes", async ({
-  page,
-}) => {
-  await mockApis(page);
-  const posted: string[] = [];
-  page.on("request", (request) => {
-    if (
-      request.method() === "POST" &&
-      request.url().endsWith("/api/organizer-invitations")
-    ) {
-      posted.push(String(request.postDataJSON()?.email));
+test.describe("invitation delivery when joining is available", () => {
+  test.skip(!ORGANIZER_INVITATIONS_AVAILABLE, "Waiting for the joining API");
+  test("invites the partner and handles duplicates and failed emails", async ({
+    page,
+  }) => {
+    await mockApis(page);
+    await page.goto("/onboarding");
+    await createWedding(page);
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Better together." }),
+    ).toBeVisible();
+
+    const email = page.getByLabel("Partner's email");
+    const send = page.getByRole("button", { name: "Send invitation" });
+    await email.fill(account.email);
+    await send.click();
+    await expect(
+      page.getByText("That’s your own email. Enter your partner’s address."),
+    ).toBeVisible();
+
+    await email.fill("kabir.existing@example.com");
+    await send.click();
+    await expect(
+      page.getByText("An invitation is already pending for this email"),
+    ).toBeVisible();
+
+    await email.fill("kabir.bounce@example.com");
+    await send.click();
+    await expect(
+      page
+        .getByRole("alert")
+        .filter({ hasText: "We couldn’t email the invitation" }),
+    ).toBeVisible();
+
+    await email.fill("kabir@example.com");
+    await send.click();
+    await expect(
+      page.getByText("Awaiting acceptance", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Invited as admin · they'll get an email to accept"),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Skip for now" }),
+    ).toHaveCount(0);
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "Bring your loved ones closer.",
+      }),
+    ).toBeVisible();
+  });
+
+  test("sends family invitations, retries only failed ones and finishes", async ({
+    page,
+  }) => {
+    await mockApis(page);
+    const posted: string[] = [];
+    page.on("request", (request) => {
+      if (
+        request.method() === "POST" &&
+        request.url().endsWith("/api/organizer-invitations")
+      ) {
+        posted.push(String(request.postDataJSON()?.email));
+      }
+    });
+    await page.goto("/onboarding");
+    await createWedding(page);
+    await page.getByRole("button", { name: "Skip for now" }).click();
+    await page.getByRole("button", { name: "Skip for now" }).click();
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "Bring your loved ones closer.",
+      }),
+    ).toBeVisible();
+
+    const email = page.getByLabel("Family member's email");
+    for (const address of [
+      "meera@example.com",
+      "rohan.bounce@example.com",
+      "dadi@example.com",
+    ]) {
+      await email.fill(address);
+      await email.press("Enter");
     }
-  });
-  await page.goto("/onboarding");
-  await createWedding(page);
-  await page.getByRole("button", { name: "Skip for now" }).click();
-  await page.getByRole("button", { name: "Skip for now" }).click();
-  await expect(
-    page.getByRole("heading", {
-      level: 1,
-      name: "Bring your loved ones closer.",
-    }),
-  ).toBeVisible();
-
-  const email = page.getByLabel("Family member's email");
-  for (const address of [
-    "meera@example.com",
-    "rohan.bounce@example.com",
-    "dadi@example.com",
-  ]) {
-    await email.fill(address);
+    await email.fill("meera@example.com");
     await email.press("Enter");
-  }
-  await email.fill("meera@example.com");
-  await email.press("Enter");
-  await expect(
-    page.getByText("This email is already in your list."),
-  ).toBeVisible();
-  await email.fill("");
+    await expect(
+      page.getByText("This email is already in your list."),
+    ).toBeVisible();
+    await email.fill("");
 
-  const list = page.getByRole("list", { name: "Family members to invite" });
-  await expect(list.getByText("Not sent yet")).toHaveCount(3);
-  await page.getByRole("button", { name: "Send 3 invitations" }).click();
-  await expect(page.getByText("2 sent, 1 couldn’t be sent")).toBeVisible();
-  await expect(list.getByText("Invitation sent")).toHaveCount(2);
-  await expect(list.getByText("Couldn't send")).toHaveCount(1);
+    const list = page.getByRole("list", { name: "Family members to invite" });
+    await expect(list.getByText("Not sent yet")).toHaveCount(3);
+    await page.getByRole("button", { name: "Send 3 invitations" }).click();
+    await expect(page.getByText("2 sent, 1 couldn’t be sent")).toBeVisible();
+    await expect(list.getByText("Invitation sent")).toHaveCount(2);
+    await expect(list.getByText("Couldn't send")).toHaveCount(1);
 
-  posted.length = 0;
-  await page.unroute("**/api/organizer-invitations");
-  await page.route("**/api/organizer-invitations", (route) =>
-    json(route, 201, { data: { emailDelivery: "sent" } }),
-  );
-  await page.getByRole("button", { name: "Retry failed (1)" }).click();
-  await expect(page.getByText("3 invitations sent")).toBeVisible();
-  expect(posted).toEqual(["rohan.bounce@example.com"]);
+    posted.length = 0;
+    await page.unroute("**/api/organizer-invitations");
+    await page.route("**/api/organizer-invitations", (route) =>
+      json(route, 201, { data: { emailDelivery: "sent" } }),
+    );
+    await page.getByRole("button", { name: "Retry failed (1)" }).click();
+    await expect(page.getByText("3 invitations sent")).toBeVisible();
+    expect(posted).toEqual(["rohan.bounce@example.com"]);
 
-  await page.getByRole("button", { name: "Finish setup" }).click();
-  await expect(page.getByText("Your wedding space is ready")).toBeVisible();
-  await expect(
-    page.getByText("No cover photo yet, using the arch design"),
-  ).toBeVisible();
-  await expect(page.getByText("Partner not invited yet")).toBeVisible();
-  await expect(
-    page.getByText("3 family members invited as managers"),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Go to dashboard" }),
-  ).toHaveAttribute("href", "/dashboard");
-});
-
-test("asks whether to send queued family invitations before finishing", async ({
-  page,
-}) => {
-  await mockApis(page);
-  await page.goto("/onboarding");
-  await createWedding(page);
-  await page.getByRole("button", { name: "Skip for now" }).click();
-  await page.getByRole("button", { name: "Skip for now" }).click();
-
-  const email = page.getByLabel("Family member's email");
-  const finishSetup = page.getByRole("button", { name: "Finish setup" });
-  const sendAndFinish = page.getByRole("button", { name: "Send and finish" });
-  const withoutSending = page.getByRole("button", {
-    name: "Finish without sending",
+    await page.getByRole("button", { name: "Finish setup" }).click();
+    await expect(page.getByText("Your wedding space is ready")).toBeVisible();
+    await expect(
+      page.getByText("No cover photo yet, using the arch design"),
+    ).toBeVisible();
+    await expect(page.getByText("Partner not invited yet")).toBeVisible();
+    await expect(
+      page.getByText("3 family members invited as managers"),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Go to dashboard" }),
+    ).toHaveAttribute("href", "/dashboard");
   });
-  await expect(finishSetup).toBeVisible();
 
-  for (const address of ["meera@example.com", "rohan.bounce@example.com"]) {
-    await email.fill(address);
+  test("asks whether to send queued family invitations before finishing", async ({
+    page,
+  }) => {
+    await mockApis(page);
+    await page.goto("/onboarding");
+    await createWedding(page);
+    await page.getByRole("button", { name: "Skip for now" }).click();
+    await page.getByRole("button", { name: "Skip for now" }).click();
+
+    const email = page.getByLabel("Family member's email");
+    const finishSetup = page.getByRole("button", { name: "Finish setup" });
+    const sendAndFinish = page.getByRole("button", { name: "Send and finish" });
+    const withoutSending = page.getByRole("button", {
+      name: "Finish without sending",
+    });
+    await expect(finishSetup).toBeVisible();
+
+    for (const address of ["meera@example.com", "rohan.bounce@example.com"]) {
+      await email.fill(address);
+      await email.press("Enter");
+    }
+    await expect(finishSetup).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: "Skip for now" }),
+    ).toHaveCount(0);
+    await expect(withoutSending).toBeVisible();
+
+    // A failed send keeps the step open with the choice still offered.
+    await sendAndFinish.click();
+    await expect(page.getByText("1 sent, 1 couldn’t be sent")).toBeVisible();
+    await expect(sendAndFinish).toBeVisible();
+    await expect(withoutSending).toBeVisible();
+
+    await withoutSending.click();
+    await expect(page.getByText("Your wedding space is ready")).toBeVisible();
+    await expect(
+      page.getByText("1 family member invited as manager"),
+    ).toBeVisible();
+  });
+
+  test("sends queued family invitations and finishes in one step", async ({
+    page,
+  }) => {
+    await mockApis(page);
+    await page.goto("/onboarding");
+    await createWedding(page);
+    await page.getByRole("button", { name: "Skip for now" }).click();
+    await page.getByRole("button", { name: "Skip for now" }).click();
+
+    const email = page.getByLabel("Family member's email");
+    await email.fill("meera@example.com");
     await email.press("Enter");
-  }
-  await expect(finishSetup).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Skip for now" })).toHaveCount(
-    0,
-  );
-  await expect(withoutSending).toBeVisible();
-
-  // A failed send keeps the step open with the choice still offered.
-  await sendAndFinish.click();
-  await expect(page.getByText("1 sent, 1 couldn’t be sent")).toBeVisible();
-  await expect(sendAndFinish).toBeVisible();
-  await expect(withoutSending).toBeVisible();
-
-  await withoutSending.click();
-  await expect(page.getByText("Your wedding space is ready")).toBeVisible();
-  await expect(
-    page.getByText("1 family member invited as manager"),
-  ).toBeVisible();
-});
-
-test("sends queued family invitations and finishes in one step", async ({
-  page,
-}) => {
-  await mockApis(page);
-  await page.goto("/onboarding");
-  await createWedding(page);
-  await page.getByRole("button", { name: "Skip for now" }).click();
-  await page.getByRole("button", { name: "Skip for now" }).click();
-
-  const email = page.getByLabel("Family member's email");
-  await email.fill("meera@example.com");
-  await email.press("Enter");
-  await page.getByRole("button", { name: "Send and finish" }).click();
-  await expect(page.getByText("Your wedding space is ready")).toBeVisible();
-  await expect(
-    page.getByText("1 family member invited as manager"),
-  ).toBeVisible();
+    await page.getByRole("button", { name: "Send and finish" }).click();
+    await expect(page.getByText("Your wedding space is ready")).toBeVisible();
+    await expect(
+      page.getByText("1 family member invited as manager"),
+    ).toBeVisible();
+  });
 });
 
 test("marks skipped steps and lets finished steps be revisited", async ({
@@ -490,9 +515,16 @@ test("marks skipped steps and lets finished steps be revisited", async ({
     .getByRole("button", { name: "Step 1: Wedding details (completed)" })
     .click();
   await expect(page.getByLabel("Partner one")).toHaveValue("Ananya");
-  await expect(
-    page.getByRole("button", { name: "Save and continue" }),
-  ).toBeVisible();
+  await page.getByLabel("Location").fill("");
+  const patch = page.waitForRequest(
+    (request) =>
+      request.method() === "PATCH" && request.url().endsWith("/api/wedding"),
+  );
+  await page.getByRole("button", { name: "Save and continue" }).click();
+  expect((await patch).postDataJSON()).toMatchObject({
+    location: "",
+    description: "",
+  });
 });
 
 test("fits a 390px phone with the primary action above Back", async ({

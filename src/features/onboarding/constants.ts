@@ -10,12 +10,13 @@ export const COVER_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 export const COVER_ACCEPT = COVER_TYPES.join(",");
 export const COVER_MAX_BYTES = 10 * 1024 * 1024;
 
-export const DESCRIPTION_MAX = 280;
+/** These limits are enforced by the wedding API, which owns them. */
+export {
+  DEFAULT_TIMEZONE,
+  DESCRIPTION_MAX_LENGTH as DESCRIPTION_MAX,
+  WEDDING_DATE_MAX_YEARS,
+} from "@/features/wedding/constants";
 
-/** The main wedding date may be at most this many years ahead. */
-export const WEDDING_DATE_MAX_YEARS = 5;
-
-export const DEFAULT_TIMEZONE = "Asia/Kolkata";
 export const TIMEZONES = [
   { value: "Asia/Kolkata", label: "India · IST (UTC+5:30)" },
   { value: "Asia/Dubai", label: "UAE · GST (UTC+4)" },

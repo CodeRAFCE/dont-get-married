@@ -36,15 +36,15 @@ type DetailsStepProps = {
 
 type DetailsAlert = { message: AlertMessage; action: "retry" | "dashboard" };
 
-function toInput(details: WeddingDetails): WeddingInput {
+function toInput(details: WeddingDetails, created: boolean): WeddingInput {
   return {
     partnerOneName: details.partnerOne.trim(),
     partnerTwoName: details.partnerTwo.trim(),
     title: effectiveTitle(details).trim(),
     weddingDate: details.weddingDate,
     timezone: details.timezone,
-    location: details.location.trim() || undefined,
-    description: details.description.trim() || undefined,
+    location: details.location.trim() || (created ? "" : undefined),
+    description: details.description.trim() || (created ? "" : undefined),
   };
 }
 
@@ -70,7 +70,7 @@ export function DetailsStep(props: DetailsStepProps) {
     setAlert(null);
     if (Object.keys(found).length > 0) return;
     props.onBusyChange(true);
-    const input = toInput(details);
+    const input = toInput(details, created);
     const result = created
       ? await updateWedding(input)
       : await createWedding(input);

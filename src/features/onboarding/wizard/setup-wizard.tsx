@@ -18,7 +18,7 @@ import { CoverStep } from "../steps/cover-step";
 import { DetailsStep } from "../steps/details-step";
 import { FamilyStep } from "../steps/family-step";
 import { PartnerStep } from "../steps/partner-step";
-import type { WeddingDetails } from "../types";
+import type { OnboardingResume, WeddingDetails } from "../types";
 import { SetupStepper } from "./setup-stepper";
 import styles from "./setup-wizard.module.css";
 
@@ -33,12 +33,17 @@ const EMPTY_DETAILS: WeddingDetails = {
   description: "",
 };
 
-type SetupWizardProps = { fullName: string; email: string };
+type SetupWizardProps = {
+  fullName: string;
+  email: string;
+  /** Resumes an existing wedding at a later step, with its details filled in. */
+  resume?: OnboardingResume;
+};
 
 /** The four-step wedding setup and its completion card. */
-export function SetupWizard({ fullName, email }: SetupWizardProps) {
-  const wizard = useSetupWizard();
-  const [details, setDetails] = useState(EMPTY_DETAILS);
+export function SetupWizard({ fullName, email, resume }: SetupWizardProps) {
+  const wizard = useSetupWizard(resume?.step);
+  const [details, setDetails] = useState(resume?.details ?? EMPTY_DETAILS);
   const [busy, setBusy] = useState(false);
   const today = useLocalToday() ?? localToday();
   const invitation = usePendingInvitation();

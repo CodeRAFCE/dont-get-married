@@ -1,3 +1,4 @@
+import { defaultWeddingTitle } from "@/features/wedding/title";
 import { addYears, daysBetween } from "@/lib/dates";
 import {
   COVER_MAX_BYTES,
@@ -10,11 +11,7 @@ import type { WeddingDetails } from "./types";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** "Ananya & Kabir’s Wedding", once both names are filled in. */
-export function suggestTitle(partnerOne: string, partnerTwo: string) {
-  const a = partnerOne.trim();
-  const b = partnerTwo.trim();
-  return a && b ? `${a} & ${b}’s Wedding` : "";
-}
+export const suggestTitle = defaultWeddingTitle;
 
 /** The title shown and saved: the user's own, or the suggestion. */
 export function effectiveTitle(details: WeddingDetails) {

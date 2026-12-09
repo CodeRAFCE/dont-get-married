@@ -9,6 +9,7 @@ import { FormNote } from "../components/form-note";
 import { InviteEmailForm } from "../components/invite-email-form";
 import { StepFooter } from "../components/step-footer";
 import { StepHeading } from "../components/step-heading";
+import { ORGANIZER_INVITATIONS_AVAILABLE } from "@/features/wedding/constants";
 import { FIELD_IDS } from "../constants";
 import { FAMILY, familySendLabel, FOOTER } from "../copy";
 import type { FamilyInvites } from "../hooks/use-family-invites";
@@ -50,56 +51,63 @@ export function FamilyStep({
   return (
     <section className={shared.pane} aria-labelledby="step-4-heading">
       <StepHeading step={4} id="step-4-heading" />
-      <div className={shared.form}>
-        <FormNote icon={Users}>
-          <b>{FAMILY.noteStrong}</b>
-          {FAMILY.noteAfter}
-        </FormNote>
-        <InviteEmailForm
-          id={FIELD_IDS.familyEmail}
-          label={FAMILY.label}
-          placeholder={FAMILY.placeholder}
-          value={family.input}
-          error={family.inputError}
-          busy={busy}
-          onChange={family.setInput}
-          onSubmit={family.add}
-        >
-          <Button type="submit" variant="outline" size="cta" disabled={busy}>
-            <Plus aria-hidden="true" />
-            {FAMILY.add}
-          </Button>
-        </InviteEmailForm>
-        <div>
-          <FamilyInviteList
-            rows={family.rows}
+      {ORGANIZER_INVITATIONS_AVAILABLE ? (
+        <div className={shared.form}>
+          <FormNote icon={Users}>
+            <b>{FAMILY.noteStrong}</b>
+            {FAMILY.noteAfter}
+          </FormNote>
+          <InviteEmailForm
+            id={FIELD_IDS.familyEmail}
+            label={FAMILY.label}
+            placeholder={FAMILY.placeholder}
+            value={family.input}
+            error={family.inputError}
             busy={busy}
-            onRemove={family.remove}
-          />
-          <FormAlert
-            alert={family.alert}
-            iconStyle="circle"
-            className={family.alert ? "mt-6" : undefined}
-          />
-          {showSend && (
-            <div className={styles.sendRow}>
-              <span>
-                {family.hasFailed ? FAMILY.hintRetry : FAMILY.hintMore}
-              </span>
-              <Button
-                size="md"
-                disabled={busy}
-                onClick={() => void family.sendAll()}
-              >
-                {busy && <Spinner />}
-                {busy
-                  ? FAMILY.sending
-                  : familySendLabel(family.queued, family.hasFailed)}
-              </Button>
-            </div>
-          )}
+            onChange={family.setInput}
+            onSubmit={family.add}
+          >
+            <Button type="submit" variant="outline" size="cta" disabled={busy}>
+              <Plus aria-hidden="true" />
+              {FAMILY.add}
+            </Button>
+          </InviteEmailForm>
+          <div>
+            <FamilyInviteList
+              rows={family.rows}
+              busy={busy}
+              onRemove={family.remove}
+            />
+            <FormAlert
+              alert={family.alert}
+              iconStyle="circle"
+              className={family.alert ? "mt-6" : undefined}
+            />
+            {showSend && (
+              <div className={styles.sendRow}>
+                <span>
+                  {family.hasFailed ? FAMILY.hintRetry : FAMILY.hintMore}
+                </span>
+                <Button
+                  size="md"
+                  disabled={busy}
+                  onClick={() => void family.sendAll()}
+                >
+                  {busy && <Spinner />}
+                  {busy
+                    ? FAMILY.sending
+                    : familySendLabel(family.queued, family.hasFailed)}
+                </Button>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      ) : (
+        <p>
+          Organizer invitations are temporarily unavailable. You can finish
+          setting up your wedding.
+        </p>
+      )}
       <StepFooter onBack={onBack}>
         {askBeforeFinish ? (
           <>

@@ -1,3 +1,4 @@
+import { ORGANIZER_INVITATIONS_AVAILABLE } from "@/features/wedding/constants";
 import Link from "next/link";
 import { ArrowRight, Mail, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -24,10 +25,12 @@ export function JoinHint(props: JoinHintProps) {
           <b>{JOIN_HINT.title}</b>
           {JOIN_HINT.body}
         </div>
-        <Link className={styles.link} href={ROUTES.joinWedding}>
-          {JOIN_HINT.action}
-          <ArrowRight aria-hidden="true" />
-        </Link>
+        {ORGANIZER_INVITATIONS_AVAILABLE && (
+          <Link className={styles.link} href={ROUTES.joinWedding}>
+            {JOIN_HINT.action}
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        )}
       </aside>
     );
   }
@@ -46,13 +49,15 @@ export function JoinHint(props: JoinHintProps) {
         <b>{inviteHintTitle(invitation.coupleLabel)}</b>
         {inviteHintBody(invitation.inviterName, invitation.role)}
       </div>
-      <Button asChild size="md" className={styles.button}>
-        <Link
-          href={`${ROUTES.joinWedding}?invite=${encodeURIComponent(invitation.id)}`}
-        >
-          {JOIN_HINT.inviteAction}
-        </Link>
-      </Button>
+      {ORGANIZER_INVITATIONS_AVAILABLE && (
+        <Button asChild size="md" className={styles.button}>
+          <Link
+            href={`${ROUTES.joinWedding}?invite=${encodeURIComponent(invitation.id)}`}
+          >
+            {JOIN_HINT.inviteAction}
+          </Link>
+        </Button>
+      )}
     </aside>
   );
 }
