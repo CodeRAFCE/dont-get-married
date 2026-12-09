@@ -18,9 +18,7 @@ export function POST(request: NextRequest) {
     const input = await parseJsonBody(request, registerSchema);
     const result = await registerAccount(input);
     const response = jsonData(result, 201);
-    if (result.verificationEmail !== "skipped") {
-      await setPendingVerificationCookie(response, result.user.id);
-    }
+    await setPendingVerificationCookie(response, result.user.id);
     return response;
   });
 }

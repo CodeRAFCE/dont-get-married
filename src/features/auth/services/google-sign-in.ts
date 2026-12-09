@@ -1,7 +1,7 @@
 import "server-only";
 import { connectToDatabase } from "@/lib/database/connect";
 import { AuthLogin } from "../models/auth-login";
-import { normalizeEmail, User } from "../models/user";
+import { hasVerifiedMailbox, normalizeEmail, User } from "../models/user";
 import type { GoogleProfile } from "./google-oauth";
 import { createLogin, type IssuedSessionToken } from "./session";
 import { getAccountContext, type AccountContext } from "./account-context";
@@ -41,12 +41,16 @@ async function linkGoogleToEmailAccount(
   }
 
   const now = new Date();
-  const unverified = !user.emailVerifiedAt;
+  const unverified = !hasVerifiedMailbox(user);
   const linked = await User.findOneAndUpdate(
     { _id: user._id, googleSubject: { $exists: false } },
     unverified
       ? {
-          $set: { googleSubject: subject, emailVerifiedAt: now },
+          $set: {
+            googleSubject: subject,
+            emailVerifiedAt: now,
+            mailboxConfirmed: true,
+          },
           $unset: { passwordHash: "" },
           $inc: { authVersion: 1 },
         }
@@ -96,6 +100,7 @@ export async function signInWithGoogle(
         emailNormalized: normalizeEmail(profile.email),
         googleSubject: profile.subject,
         emailVerifiedAt: new Date(),
+        mailboxConfirmed: true,
       });
     } catch (error) {
       if (!isDuplicateKeyError(error)) throw error;
@@ -106,6 +111,25 @@ export async function signInWithGoogle(
   }
 
   if (user.status !== "active") return { ok: false, result: "failed" };
+  if (!hasVerifiedMailbox(user)) {
+    // A legacy linked password and its sessions may predate mailbox proof.
+    const confirmed = await User.findOneAndUpdate(
+      {
+        _id: user._id,
+        googleSubject: profile.subject,
+        mailboxConfirmed: { $ne: true },
+      },
+      {
+        $set: { mailboxConfirmed: true, emailVerifiedAt: new Date() },
+        $unset: { passwordHash: "" },
+        $inc: { authVersion: 1 },
+      },
+      { returnDocument: "after" },
+    );
+    user = confirmed ?? (await User.findById(user._id));
+    if (!user || !hasVerifiedMailbox(user) || user.status !== "active")
+      return { ok: false, result: "failed" };
+  }
   const session = await createLogin(user);
   return { ok: true, context: getAccountContext(user), session };
 }

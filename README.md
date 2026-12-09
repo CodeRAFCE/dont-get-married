@@ -19,7 +19,7 @@ The build and smoke tests run without credentials. When working on database-back
 - `APP_BASE_URL`: the app's own URL, such as `http://127.0.0.1:3000`. Auth requests must come from this origin, and emailed links point to it.
 - `RESEND_API_KEY`: from your Resend account. Without `EMAIL_FROM`, mail goes from Resend's test sender, which only delivers to the Resend account owner's address.
 - `EMAIL_FROM`: a sender on a domain verified in Resend, such as `"Make My Marriage <no-reply@example.com>"`.
-- `EMAIL_VERIFICATION=required`: new accounts must open the emailed link before they can log in. When unset, accounts start verified and no email is sent.
+- Password registration requires email verification. Legacy accounts with only a verification timestamp must reset their password by email or sign in with verified Google before using organizer features.
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: from a Google Cloud OAuth client of type "Web application". Add `APP_BASE_URL` as an authorized JavaScript origin and `<APP_BASE_URL>/api/auth/google/callback` as an authorized redirect URI. Open the app at exactly `APP_BASE_URL` (`localhost` and `127.0.0.1` are different origins).
 
 Other integration variables are reserved for later features.

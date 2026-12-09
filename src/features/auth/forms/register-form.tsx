@@ -27,7 +27,6 @@ import {
 } from "../copy";
 import { useFormFields } from "../hooks/use-form-fields";
 import { registerSchema, validateForm } from "../validation";
-import { AccountCreated } from "./account-created";
 
 const FIELDS = {
   fullName: FIELD_IDS.fullName,
@@ -46,7 +45,6 @@ export function RegisterForm({
   const [pending, setPending] = useState(false);
   const [showUnmet, setShowUnmet] = useState(false);
   const [alert, setAlert] = useState<AlertContent | null>(null);
-  const [createdEmail, setCreatedEmail] = useState<string | null>(null);
 
   async function submit() {
     if (pending) return;
@@ -62,12 +60,7 @@ export function RegisterForm({
     const result = await register(parsed.data);
     setPending(false);
     if (result.ok) {
-      if (result.data.verificationEmail === "skipped") {
-        setCreatedEmail(parsed.data.email);
-      } else {
-        // The server remembered the new account; the verify screen waits for it.
-        window.location.assign(ROUTES.verifyEmail);
-      }
+      window.location.assign(ROUTES.verifyEmail);
       return;
     }
     const { error } = result;
@@ -81,8 +74,6 @@ export function RegisterForm({
     event.preventDefault();
     void submit();
   }
-
-  if (createdEmail) return <AccountCreated email={createdEmail} />;
 
   return (
     <div className={shared.rise}>

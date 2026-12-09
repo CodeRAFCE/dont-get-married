@@ -93,7 +93,10 @@ describe("Google sign-in", () => {
 
   it("links Google to a verified password account and keeps its password", async () => {
     await registerAccount("asha@gmail.com");
-    await User.updateOne({}, { $set: { emailVerifiedAt: new Date() } });
+    await User.updateOne(
+      {},
+      { $set: { emailVerifiedAt: new Date(), mailboxConfirmed: true } },
+    );
     const before = await User.findOne().lean();
 
     const response = await signIn();

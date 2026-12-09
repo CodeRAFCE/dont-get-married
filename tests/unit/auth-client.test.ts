@@ -111,10 +111,10 @@ describe("auth client", () => {
 
   it("reads whether registration sent a verification email", async () => {
     const input = { ...credentials, fullName: "Priya" };
-    respond(201, { data: { verificationEmail: "skipped" } });
+    respond(201, { data: { verificationEmail: "failed" } });
     expect(await register(input)).toEqual({
       ok: true,
-      data: { verificationEmail: "skipped" },
+      data: { verificationEmail: "failed" },
     });
     respond(201);
     expect(await register(input)).toEqual({

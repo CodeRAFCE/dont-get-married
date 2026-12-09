@@ -28,6 +28,7 @@ await mongoose.connection.collection("users").insertOne({
   fullName: account.fullName,
   email: account.email,
   emailNormalized: account.email.toLowerCase(),
+  mailboxConfirmed: true,
   emailVerifiedAt: new Date(),
   passwordHash: await hash(account.password),
   status: "active",

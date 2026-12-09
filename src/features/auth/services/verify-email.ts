@@ -5,7 +5,7 @@ import { hashToken } from "@/lib/auth/tokens";
 import { ROUTES } from "@/lib/routes";
 import { maskEmail } from "../format";
 import { AuthToken } from "../models/auth-token";
-import { User } from "../models/user";
+import { User, hasVerifiedMailbox } from "../models/user";
 import {
   consumeEmailToken,
   TOKEN_EXPIRED_ERROR,
@@ -29,7 +29,7 @@ async function explainUnusable(token: string) {
     status: "active",
   }).lean();
   if (!user) throw TOKEN_INVALID_ERROR();
-  if (user.emailVerifiedAt) {
+  if (hasVerifiedMailbox(user)) {
     return {
       status: "alreadyVerified" as const,
       maskedEmail: maskEmail(user.email),
@@ -67,7 +67,9 @@ export async function verifyEmail(token: string) {
       );
       if (!user) throw TOKEN_INVALID_ERROR();
       email = user.email;
-      if (!user.emailVerifiedAt) {
+      if (!hasVerifiedMailbox(user)) {
+        user.mailboxConfirmed = true;
+        if (user.emailVerifiedAt) throw TOKEN_INVALID_ERROR();
         user.emailVerifiedAt = new Date();
         await user.save({ session });
       }

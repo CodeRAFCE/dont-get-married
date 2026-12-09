@@ -1,5 +1,5 @@
 import "server-only";
-import { isEmailVerificationRequired } from "@/lib/auth/config";
+import { hasVerifiedMailbox } from "@/features/auth/models/user";
 import { verifyAgainstDummy, verifyPassword } from "@/lib/auth/password";
 import { connectToDatabase } from "@/lib/database/connect";
 import { ApiError } from "@/lib/http/responses";
@@ -34,7 +34,7 @@ export class EmailNotVerifiedError extends ApiError {
 /**
  * Password sign-in (FR-AUTH-002). Unknown emails, disabled accounts and wrong
  * passwords give the same 401 in about the same time. A correct password on
- * an unverified account gives 403 without a session, while verification is on.
+ * an unverified account gives 403 without a session.
  */
 export async function loginWithPassword(input: LoginInput, ip: string) {
   await connectToDatabase();
@@ -52,7 +52,14 @@ export async function loginWithPassword(input: LoginInput, ip: string) {
     throw invalidCredentials();
   }
 
-  if (isEmailVerificationRequired() && !user.emailVerifiedAt) {
+  if (!hasVerifiedMailbox(user)) {
+    if (user.emailVerifiedAt) {
+      throw new ApiError(
+        403,
+        "PASSWORD_RESET_REQUIRED",
+        "Reset your password by email to confirm your account.",
+      );
+    }
     throw new EmailNotVerifiedError(user._id.toString());
   }
 

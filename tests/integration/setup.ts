@@ -8,6 +8,3 @@ vi.mock("@/lib/email/send-email", async () => {
   const { sendEmailMock } = await import("./helpers/email-outbox");
   return { sendEmail: sendEmailMock };
 });
-
-// The suites cover the full verification flow, which is off by default.
-process.env.EMAIL_VERIFICATION = "required";

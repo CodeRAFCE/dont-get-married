@@ -13,6 +13,8 @@ const userSchema = new Schema(
     email: { type: String, required: true, trim: true },
     emailNormalized: { type: String, required: true },
     emailVerifiedAt: { type: Date },
+    // Legacy registrations could set emailVerifiedAt without mailbox proof.
+    mailboxConfirmed: { type: Boolean },
     passwordHash: { type: String },
     googleSubject: { type: String },
     status: {
@@ -45,4 +47,10 @@ export const User: Model<UserFields> =
 /** Trim and lowercase only; no provider-specific alias stripping. */
 export function normalizeEmail(email: string) {
   return email.trim().toLowerCase();
+}
+
+export function hasVerifiedMailbox(
+  user: Pick<UserFields, "emailVerifiedAt" | "mailboxConfirmed">,
+) {
+  return Boolean(user.emailVerifiedAt && user.mailboxConfirmed);
 }

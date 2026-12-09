@@ -86,6 +86,10 @@ export function LoginForm({
     if (error.code === "VALIDATION_ERROR" && reportServerErrors(error.fields)) {
       return;
     }
+    if (error.code === "PASSWORD_RESET_REQUIRED") {
+      window.location.assign(ROUTES.forgotPassword);
+      return;
+    }
     if (error.code === "EMAIL_NOT_VERIFIED") {
       // The server remembered this account; the verify screen waits for it.
       window.location.assign(ROUTES.verifyEmail);

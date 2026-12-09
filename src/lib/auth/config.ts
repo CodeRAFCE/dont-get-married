@@ -36,12 +36,3 @@ export function getAuthConfig(): AuthConfig {
     secureCookies: baseUrl.protocol === "https:",
   };
 }
-
-/**
- * Email verification is off until the verification screen ships: new
- * accounts are marked verified and login skips the check. Set
- * `EMAIL_VERIFICATION=required` to turn it on.
- */
-export function isEmailVerificationRequired() {
-  return process.env.EMAIL_VERIFICATION?.trim() === "required";
-}
