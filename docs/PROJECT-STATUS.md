@@ -5,7 +5,7 @@
 | Last updated | 9 December 2026 |
 | Current release | [V0.1 Platform Foundation](PRD-V0.1-Foundation.md) |
 | Latest merged feature | V0.1 AUTH ([PR #2](https://github.com/CodeRAFCE/dont-get-married/pull/2)) |
-| Overall state | Scaffold, landing page and AUTH are merged to `main`. On `feat/wedding-onboarding` (not yet merged), the four-step onboarding wizard and the workspace shell with its dashboard are built as screens only. No wedding, membership, invitation, media or event API exists yet, so none of it works against a real backend. |
+| Overall state | Scaffold, landing page and AUTH are merged to `main`. On `feat/wedding-onboarding` (not yet merged), the wedding API, the onboarding wizard and the dashboard work end to end against MongoDB: an organizer can sign up, verify, create a wedding and land on a dashboard showing it. Organizer invitations are built but switched off until the join page exists, and cover photos are hidden until a media API exists. No event API exists yet. |
 
 This file is the running record of what has shipped. Update it in the same branch as the work it describes (see [How to keep this file current](#how-to-keep-this-file-current)). Product scope lives in the [Master PRD](MASTER-PRD.md); this file tracks delivery against it.
 
@@ -20,7 +20,7 @@ This file is the running record of what has shipped. Update it in the same branc
 | Release | Theme | Status |
 |---|---|---|
 | Groundwork | Scaffold, design system, landing page, engineering guidelines | ✅ Done and merged to `main` (PR #1) |
-| [V0.1](PRD-V0.1-Foundation.md) | Platform Foundation: AUTH, WED, ORG, DASH, EVT | 🟡 In progress: AUTH merged in PR #2. WED and DASH screens are built on `feat/wedding-onboarding`. The WED, ORG and EVT backends are next. |
+| [V0.1](PRD-V0.1-Foundation.md) | Platform Foundation: AUTH, WED, ORG, DASH, EVT | 🟡 In progress: AUTH merged in PR #2. On `feat/wedding-onboarding`, wedding creation and onboarding work end to end and the dashboard reads the real wedding. ORG joining, covers and EVT are next. |
 | [V0.2](PRD-V0.2-Planning.md) | Planning & Finances | ⬜ |
 | [V0.3](PRD-V0.3-Guests.md) | Guests & Invitations | ⬜ |
 | [V0.4](PRD-V0.4-Experience.md) | Digital Wedding Experience | ⬜ |
@@ -61,28 +61,50 @@ Requirement IDs are defined in the [V0.1 PRD](PRD-V0.1-Foundation.md).
 
 | Area | Scope | Status | Notes |
 |---|---|---|---|
-| AUTH | Registration, email and Google sign-in, recovery and post-login routing | ✅ | Implementation merged in [PR #2](https://github.com/CodeRAFCE/dont-get-married/pull/2). Automated coverage includes verification and the Google callback. Manual run on 8 December 2026 with live Resend email and a real Google account: sign-up, unverified login, email verification and reused link, password reset with reused link and old/new passwords, logout, route protection, and Google sign-in linking to the existing account through the popup. |
-| WED | Create or join one wedding, guided onboarding, settings | 🟡 | Onboarding wizard UI built on `feat/wedding-onboarding`, with no backend. No wedding or membership model, no `/api/wedding`, no settings page, no wedding removal. See [WED onboarding screens](#wed-onboarding-screens). |
-| ORG | Organizer invitations and the admin and manager roles | ⬜ | The wizard's invite steps and the Join hint call invitation endpoints that do not exist. Depends on WED. |
-| DASH | Wedding dashboard (countdown, events, next ceremony) | 🟡 | Workspace shell and new-wedding dashboard built, with no data behind them. `loadDashboard()` always returns "no wedding". See [DASH workspace shell](#dash-workspace-shell-and-dashboard). |
+| AUTH | Registration, email and Google sign-in, recovery and post-login routing | ✅ | On 9 December 2026, the project owner confirmed that email/password login and Google sign-up work on `feat/wedding-onboarding` with mailbox verification required. The 8 December manual run also covered email verification, password reset, logout, route protection and Google sign-in linking to an existing account. The initial AUTH implementation merged in [PR #2](https://github.com/CodeRAFCE/dont-get-married/pull/2). |
+| WED | Create or join one wedding, guided onboarding, settings | 🟡 | On `feat/wedding-onboarding`: `POST`/`PATCH /api/wedding`, wedding and membership models with the one-wedding limit, and the onboarding wizard connected to them, including resume after a refresh. Manually tested on 9 December 2026, including negative cases. Not built: joining a wedding, the settings page, wedding removal and cover photos. See [WED onboarding](#wed-onboarding). |
+| ORG | Organizer invitations and the admin and manager roles | 🟡 | `POST /api/organizer-invitations` and `GET /api/account/organizer-invitations` are built, with integration tests. They stay switched off (`ORGANIZER_INVITATIONS_AVAILABLE = false`, the API answers 503 and the wizard hides its invite forms) until `/join-wedding` can accept invitations. Accept, leave and remove are not built. |
+| DASH | Wedding dashboard (countdown, events, next ceremony) | 🟡 | Workspace shell and new-wedding dashboard built. `loadDashboard()` reads the caller's real wedding and membership, so the header, date, location and countdown are live. Events and the next ceremony wait for EVT. See [DASH workspace shell](#dash-workspace-shell-and-dashboard). |
 | EVT | Create and manage ceremonies; stable event identities | ⬜ | Depends on WED. The dashboard has an empty placeholder panel and the sidebar links to `/events`, which does not exist yet. |
 | LOG | Activity recording (UI ships in V0.2) | ⬜ | Must start with the first mutating feature. |
 
-**Upcoming foundation work:** wedding, membership and event models and authorization for wedding-scoped resources.
+**Upcoming foundation work:** event models, joining a wedding, and authorization for the remaining wedding-scoped resources.
 
-### WED onboarding screens
+### WED onboarding
 
-🟡 Screens built on `feat/wedding-onboarding` (commit `aba7b7a`), not merged and not connected to a backend.
+🟡 Built on `feat/wedding-onboarding` and connected to the wedding API, not merged. Screens in commit `aba7b7a`, API in `3767fd9`, resume and held invitations in `6ea7057`, and the fixes from the 9 December manual test in `ec51674`, `100b7fc` and `a708baf`.
 
 - **Route:** `/onboarding`, built in `src/features/onboarding` from the `design/Onboarding*.dc.html` mockups. The page renders a four-step wizard: wedding details, cover photo, invite your partner, invite family. Only step one is required. Skipped steps are marked and finished steps can be revisited. A "setup complete" screen closes the flow.
 - **Join hint:** step one shows the "Join a wedding" hint first. When the verified email has a pending invitation, it shows that invitation instead.
-- **Cover photo:** the upload flow checks the file, uploads it, and supports replacing and removing the photo, with the failure states from the mockups.
-- **Invitations:** the partner invite handles duplicates and failed emails. Family invites can be queued, sent together, and retried individually when some fail.
+- **Cover photo:** hidden behind `COVER_UPLOADS_AVAILABLE = false` in `src/features/wedding/constants.ts`. Step 2 explains that covers are temporarily unavailable and offers only Back and Skip. The upload flow (checks, upload, replace, remove, failure states) is still in the code for when the media API exists; the wedding API rejects `coverAssetId` with 422 until then.
+- **Invitations:** the partner invite handles duplicates and failed emails. Family invites can be queued, sent together, and retried individually when some fail. Both forms are hidden while `ORGANIZER_INVITATIONS_AVAILABLE` is off.
+- **Wedding API:** `POST /api/wedding` creates the wedding, its admin membership and an activity record in one transaction; a unique membership index keeps each account to one wedding, even under concurrent requests (a second create answers 409). `PATCH /api/wedding` saves edits, and clearing the location or description sticks. A title left blank, or never edited in the wizard, is derived from the couple's names.
+- **Step 1 validation:** both names (up to 80 characters), title and location (up to 120), description (up to 280), and a date from today up to five years ahead in the wedding's time zone. The form checks the same limits as the API, caps the inputs, shows any API field error on its field, and moves focus to the first invalid field.
+- **Resume:** an admin with a wedding who opens `/onboarding?step=2` to `?step=4` continues with their details filled in. Plain `/onboarding` and `?step=1` send anyone with a wedding to the dashboard.
 - **Layout:** the wizard is checked at a 390px phone width, with the primary action above Back.
-- **Integration seam:** the screens call `src/features/onboarding/client/onboarding-client.ts` only. It targets `POST` and `PATCH /api/wedding`, `GET /api/account/organizer-invitations`, `POST /api/organizer-invitations`, and `POST /api/media/uploads` with its `/complete` step. None of these routes exist yet, so creating a wedding returns an error.
+- **Integration seam:** the screens call `src/features/onboarding/client/onboarding-client.ts` only. Its wedding and invitation routes exist; `POST /api/media/uploads` and its `/complete` step do not.
 - **Shared code:** `src/lib/dates.ts` and `src/lib/initials.ts`, and a `useSignOut` hook that replaces the old sign-out button.
-- **Tests:** a Playwright spec (`tests/e2e/onboarding.spec.ts`) that simulates every server reply with `page.route`, and unit tests for the formatting helpers (`tests/unit/onboarding-format.test.ts`). Nothing has been run against a real backend.
-- **Not covered:** the Join wedding pages (`/join-wedding`, Account Settings) are not built. Resuming the wizard after a refresh is deferred until the wedding backend is planned.
+- **Tests:** a Playwright spec (`tests/e2e/onboarding.spec.ts`) that simulates server replies with `page.route`; unit tests for validation and formatting (`tests/unit/onboarding-format.test.ts`) and resume (`tests/unit/onboarding-resume.test.ts`); and integration tests for the wedding and invitation APIs against an in-memory MongoDB (`tests/integration/wedding.test.ts`, `organizer-invitations.test.ts`). The cover upload e2e test is skipped while covers are hidden.
+- **Not built:** the Join wedding pages (`/join-wedding`, Account Settings) and Wedding Settings.
+
+### WED onboarding manual test, 9 December 2026
+
+Manual Chrome run against MongoDB Atlas and live Resend email, from sign-up to the dashboard, covering the forms' negative cases as well as the happy path.
+
+- **Found and fixed:**
+  - A truncated verification or reset link showed "Something went wrong on our side. Your link still works" instead of "This link can't be used" (`ec51674`).
+  - Step 1 did not check name, title or location length, so an over-long value reached the API and came back as a generic server error; API field errors were never shown on their fields; two long names produced an automatic title over the 120-character limit that the API rejected; focus stayed put on errors; and the preview card overflowed with long names (`100b7fc`).
+  - Step 2 offered a cover upload whose API does not exist, failing with a misleading "connection dropped" error. Hidden behind a flag (`a708baf`).
+- **Passed:**
+  - **Login:** empty and invalid fields, unknown account and wrong password (same generic message), unverified account sent to the verify screen, off-site `next` values ignored.
+  - **Register:** empty fields, whitespace-only name, invalid email, weak and over-long passwords, 101-character name, duplicate email regardless of case and spaces, show-password toggle, focus on the first invalid field.
+  - **Verify email:** "I've verified" before verifying, resend cooldown, used and unknown links, opening a link twice ("Already verified").
+  - **Forgot and reset password:** neutral confirmation for unknown emails, empty, weak and mismatched passwords, successful reset, the old session signed out, reused link rejected, old password refused and new password accepted.
+  - **Onboarding:** empty and whitespace-only names, past and too-distant dates, field limits, skipping ahead blocked, invalid cover file type and size, editing after creation, resume after a refresh, a second wedding refused with 409.
+  - **Guards:** signed-out visitors redirected from `/dashboard` and `/onboarding`, `POST /api/wedding` answers 401 when signed out, signed-in visitors redirected from `/login` and `/register`, logout and the Back button.
+- **Open:**
+  - A title the API derives from long names is saved without the 120-character limit (a 133-character title was stored). Decide whether to cut it to 120.
+  - Two simultaneous creates from the wizard were not tried by hand; the integration tests cover the one-wedding limit under concurrent requests.
 
 ### DASH workspace shell and dashboard
 
@@ -90,9 +112,9 @@ Requirement IDs are defined in the [V0.1 PRD](PRD-V0.1-Foundation.md).
 
 - **Shell:** `src/features/workspace` provides the sidebar, topbar, profile menu with sign-out, a quick-actions menu, and a no-access page for a membership removed while the session is still valid. The sidebar shows Dashboard and Events, and hides admin-only entries from managers. Organizers and Wedding Settings are not added yet. A `dropdown-menu` primitive was added to `src/components/ui`, along with shared form components and workspace design tokens (commit `c128076`).
 - **Dashboard:** `/dashboard` (`src/features/dashboard`) shows the wedding header, the countdown, a setup card and an upcoming-events panel, with loading and error states. The countdown logic is in `countdown.ts`.
-- **Placeholder data source:** `loadDashboard()` in `src/features/dashboard/services/load-dashboard.ts` returns "no wedding" for every account, so `/dashboard` always redirects to `/onboarding`. The real wedding and membership reads arrive with the WED backend.
+- **Data source:** `loadDashboard()` in `src/features/dashboard/services/load-dashboard.ts` reads the caller's wedding and membership. Accounts without a wedding are sent to `/onboarding`.
 - **Not built:** the events list and next-ceremony data (EVT), and the `/events`, `/account` and `/join-wedding` pages that the navigation and menus link to.
-- **Tests:** two e2e specs (signed-out redirect, and no-wedding redirect to onboarding) and unit tests for the countdown. The populated dashboard has no automated coverage, because no wedding can be created yet.
+- **Tests:** two e2e specs (signed-out redirect, and no-wedding redirect to onboarding) and unit tests for the countdown. The populated dashboard has no automated coverage yet; it was checked by hand on 9 December 2026.
 
 ### AUTH screens
 
@@ -152,7 +174,7 @@ Requirement IDs are defined in the [V0.1 PRD](PRD-V0.1-Foundation.md).
 Manual Chrome check on 7 December 2026 against MongoDB Atlas. The following records the flow as it existed on that date.
 
 - **Flow:** sign up → "Your account is ready" → login (email filled in, "Account created" note) → `/onboarding` → sign out → login ("You've signed out").
-- **Email verification is off.** `EMAIL_VERIFICATION` defaults to off: new accounts are created already verified, no email is sent, and login skips the verification check. Set `EMAIL_VERIFICATION=required` to turn it back on; the integration tests do this.
+- During the 7 December check, password registration marked new accounts verified without sending email. The 9 December branch requires mailbox proof for organizer access.
 - **Placeholder onboarding:** `/onboarding` (`src/features/onboarding`) shows the signed-in name and email, a logo link home and a sign-out button. The real WED onboarding replaces it.
 - **Route protection:**
   - Organizer pages call `requirePageSession(path)` (`src/features/auth/services/require-page-session.ts`). Signed-out visitors go to `/login?notice=login-required&next=<path>` and come back to that page after logging in.
@@ -180,7 +202,7 @@ Manual Chrome check on 7 December 2026 against MongoDB Atlas. The following reco
 - **Backend:** the `mmm_verify_pending` cookie, `GET /api/auth/verification-status`, resend by `{token}` or `{}`, `alreadyVerified` and `maskedEmail` results. Details in [API design §2.1](API-DESIGN.md#21-implemented-behavior-v01-december-2026).
 - **Google sign-in:** direct OAuth with PKCE, nonce and an encrypted state cookie, no new dependencies. It opens in a popup and falls back to a full-page redirect when popups are blocked. Either button creates a verified account for a new Google identity. Sign-in works both ways: Google links to an existing password account with the same email (an unverified account loses its password and logins first), and a Google-only account can add a password through forgot-password. An email linked to a different Google account is refused (`account-exists`).
 - **Tests:** integration (verify flow, verification status, Google callback with Google mocked) and e2e (every verify-email state, the redirects from sign-up and login).
-- **To try it:** set `EMAIL_VERIFICATION=required` and `EMAIL_FROM`, and make `APP_BASE_URL` the exact origin you browse and register in Google Cloud.
+- For the current local setup, including the email sender and Google callback origin, see the [README](../README.md).
 
 ### AUTH decisions agreed 7 December 2026
 
@@ -230,13 +252,13 @@ CI ([.github/workflows/ci.yml](../.github/workflows/ci.yml)) runs on every pull 
 
 `npm run lint` → `npm run typecheck` → `npm run format:check` → `npm test` → `npm run build` → `npm run test:e2e`
 
-Current automated coverage includes AUTH unit tests, integration tests for registration, verification, recovery, sessions and Google callbacks, and Playwright screen coverage. On `feat/wedding-onboarding`, it also includes onboarding and dashboard e2e specs and unit tests, which simulate the wedding API because it does not exist yet. There are no integration tests for wedding, membership, invitation or event behavior. See the latest CI run for execution results.
+Current automated coverage includes AUTH unit tests, integration tests for registration, verification, recovery, sessions and Google callbacks, and Playwright screen coverage. On `feat/wedding-onboarding`, it also includes integration tests for the wedding and organizer invitation APIs, and onboarding and dashboard e2e specs and unit tests. The e2e specs simulate API replies. There are no tests for event behavior yet. On 9 December 2026, the unit tests (85), lint, typecheck and the e2e suite (39 passed, 5 skipped behind the cover and invitation flags) passed locally. See the latest CI run for execution results.
 
 ## Up next
 
-1. Build the WED backend that the finished onboarding screens call: wedding and membership models, verified-account wedding creation with the one-wedding limit, wedding-scoped authorization and activity recording. Make `loadDashboard()` read real data.
-2. Build ORG invitation discovery and separate accept, leave and remove operations. Cover seven-day expiry, concurrent Admin departures and stale removal reviews.
-3. Decide how the wedding and event cover photo is stored and processed (the onboarding screens expect `/api/media/uploads`). Obtain approval before provisioning any cloud storage.
+1. Build `/join-wedding` and the ORG accept, leave and remove operations, then turn `ORGANIZER_INVITATIONS_AVAILABLE` on. Cover seven-day expiry, concurrent Admin departures and stale removal reviews.
+2. Decide how the wedding and event cover photo is stored and processed, build `/api/media/uploads`, and turn `COVER_UPLOADS_AVAILABLE` on. Obtain approval before provisioning any cloud storage.
+3. Decide whether a title derived from long names is cut to 120 characters.
 4. Build EVT (models, API and the `/events` screens), then finish the dashboard's event count and next ceremony.
 5. Build Account Settings and Join wedding, and the admin-only Wedding Settings and Organizers pages.
 6. Merge `feat/wedding-onboarding` and run the V0.1 acceptance criteria (AC-10-xx).
