@@ -16,7 +16,13 @@ import {
 import { StepFooter } from "../components/step-footer";
 import { StepHeading } from "../components/step-heading";
 import { DETAILS, DETAILS_ALERTS } from "../copy";
-import { effectiveTitle, validateDetails, type DetailsErrors } from "../format";
+import { FIELD_IDS } from "../constants";
+import {
+  DETAILS_API_FIELDS,
+  validateDetails,
+  type DetailsErrors,
+  type DetailsField,
+} from "../format";
 import shared from "../onboarding.module.css";
 import type { PendingInvitation, WeddingDetails } from "../types";
 import { DetailsFields } from "./details-fields";
@@ -40,12 +46,39 @@ function toInput(details: WeddingDetails, created: boolean): WeddingInput {
   return {
     partnerOneName: details.partnerOne.trim(),
     partnerTwoName: details.partnerTwo.trim(),
-    title: effectiveTitle(details).trim(),
+    // Untouched, the API derives the title from the names; sending the
+    // suggestion could exceed the title limit for long names.
+    title: details.titleEdited ? details.title.trim() : "",
     weddingDate: details.weddingDate,
     timezone: details.timezone,
     location: details.location.trim() || (created ? "" : undefined),
     description: details.description.trim() || (created ? "" : undefined),
   };
+}
+
+/** The API's field messages in the form's terms, or `null` if none map. */
+function detailsErrorsFrom(fields?: Record<string, string>) {
+  const errors: DetailsErrors = {};
+  for (const [name, message] of Object.entries(fields ?? {})) {
+    const field = DETAILS_API_FIELDS[name];
+    if (field && typeof message === "string") errors[field] = message;
+  }
+  return Object.keys(errors).length > 0 ? errors : null;
+}
+
+/** Field order on screen, so focus lands on the topmost problem. */
+const FIELD_ORDER: readonly DetailsField[] = [
+  "partnerOne",
+  "partnerTwo",
+  "title",
+  "weddingDate",
+  "location",
+  "description",
+];
+
+function focusFirstError(errors: DetailsErrors) {
+  const first = FIELD_ORDER.find((field) => errors[field]);
+  if (first) document.getElementById(FIELD_IDS[first])?.focus();
 }
 
 /** Step 1, the only required step: creates the wedding, or saves changes. */
@@ -68,7 +101,10 @@ export function DetailsStep(props: DetailsStepProps) {
     const found = validateDetails(details, props.today);
     setErrors(found);
     setAlert(null);
-    if (Object.keys(found).length > 0) return;
+    if (Object.keys(found).length > 0) {
+      focusFirstError(found);
+      return;
+    }
     props.onBusyChange(true);
     const input = toInput(details, created);
     const result = created
@@ -80,7 +116,11 @@ export function DetailsStep(props: DetailsStepProps) {
       return;
     }
     const { code } = result.error;
-    if (code === "ALREADY_WEDDING_MEMBER") {
+    const fieldErrors = detailsErrorsFrom(result.error.fields);
+    if (code === "VALIDATION_ERROR" && fieldErrors) {
+      setErrors(fieldErrors);
+      focusFirstError(fieldErrors);
+    } else if (code === "ALREADY_WEDDING_MEMBER") {
       setAlert({ message: DETAILS_ALERTS.conflict, action: "dashboard" });
     } else if (code === "NETWORK_ERROR") {
       setAlert({ message: DETAILS_ALERTS.network, action: "retry" });

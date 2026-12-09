@@ -95,6 +95,7 @@ export const DETAILS_ERRORS = {
   dateMissing: "Choose the main wedding date.",
   datePast: "Choose a date from today onwards.",
   dateTooFar: "Choose a date within the next five years.",
+  tooLong: (max: number) => `Use ${max} characters or fewer.`,
 };
 
 export const DETAILS_ALERTS = {

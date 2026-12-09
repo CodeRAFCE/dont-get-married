@@ -7,6 +7,9 @@ import { TextareaField } from "../components/textarea-field";
 import {
   DESCRIPTION_MAX,
   FIELD_IDS,
+  LOCATION_MAX_LENGTH,
+  NAME_MAX_LENGTH,
+  TITLE_MAX_LENGTH,
   TIMEZONES,
   WEDDING_DATE_MAX_YEARS,
 } from "../constants";
@@ -36,7 +39,12 @@ export function DetailsFields({
   const canUseSuggestion =
     details.titleEdited && Boolean(suggestion) && details.title !== suggestion;
   const optional = <span className={shared.optional}>{DETAILS.optional}</span>;
-  const name = { autoComplete: "off", autoCapitalize: "words", readOnly: busy };
+  const name = {
+    autoComplete: "off",
+    autoCapitalize: "words",
+    maxLength: NAME_MAX_LENGTH,
+    readOnly: busy,
+  };
 
   return (
     <>
@@ -68,6 +76,8 @@ export function DetailsFields({
         label={DETAILS.title}
         placeholder={DETAILS.titlePlaceholder}
         value={effectiveTitle(details)}
+        error={errors.title}
+        maxLength={TITLE_MAX_LENGTH}
         autoComplete="off"
         readOnly={busy}
         hintId={FIELD_IDS.titleHelp}
@@ -130,6 +140,8 @@ export function DetailsFields({
         placeholder={DETAILS.locationPlaceholder}
         autoComplete="address-level2"
         value={details.location}
+        error={errors.location}
+        maxLength={LOCATION_MAX_LENGTH}
         readOnly={busy}
         onChange={(event) => onChange({ location: event.target.value })}
       />

@@ -3,6 +3,10 @@ import { addYears, daysBetween } from "@/lib/dates";
 import {
   COVER_MAX_BYTES,
   COVER_TYPES,
+  DESCRIPTION_MAX,
+  LOCATION_MAX_LENGTH,
+  NAME_MAX_LENGTH,
+  TITLE_MAX_LENGTH,
   WEDDING_DATE_MAX_YEARS,
 } from "./constants";
 import { COVER_ERRORS, DETAILS_ERRORS, EMAIL_ERRORS } from "./copy";
@@ -31,16 +35,51 @@ export function formatFileSize(bytes: number) {
   return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 
-export type DetailsErrors = Partial<
-  Record<"partnerOne" | "partnerTwo" | "weddingDate", string>
->;
+export type DetailsField =
+  | "partnerOne"
+  | "partnerTwo"
+  | "title"
+  | "weddingDate"
+  | "location"
+  | "description";
 
-/** Step 1 rules: both names, and a date from today up to five years ahead. */
+export type DetailsErrors = Partial<Record<DetailsField, string>>;
+
+/** Same limits as the wedding API, so the form catches them first. */
+const DETAILS_LIMITS = {
+  partnerOne: NAME_MAX_LENGTH,
+  partnerTwo: NAME_MAX_LENGTH,
+  location: LOCATION_MAX_LENGTH,
+  description: DESCRIPTION_MAX,
+} as const;
+
+/** Wedding API field names, mapped to the form's own. */
+export const DETAILS_API_FIELDS: Record<string, DetailsField> = {
+  partnerOneName: "partnerOne",
+  partnerTwoName: "partnerTwo",
+  title: "title",
+  weddingDate: "weddingDate",
+  location: "location",
+  description: "description",
+};
+
+/**
+ * Step 1 rules: both names, a date from today up to five years ahead, and
+ * every text field within the wedding API's limits.
+ */
 export function validateDetails(
   details: WeddingDetails,
   today: string,
 ): DetailsErrors {
   const errors: DetailsErrors = {};
+  for (const [field, max] of Object.entries(DETAILS_LIMITS)) {
+    if (details[field as keyof typeof DETAILS_LIMITS].trim().length > max) {
+      errors[field as DetailsField] = DETAILS_ERRORS.tooLong(max);
+    }
+  }
+  if (details.titleEdited && details.title.trim().length > TITLE_MAX_LENGTH) {
+    errors.title = DETAILS_ERRORS.tooLong(TITLE_MAX_LENGTH);
+  }
   if (!details.partnerOne.trim()) errors.partnerOne = DETAILS_ERRORS.partnerOne;
   if (!details.partnerTwo.trim()) errors.partnerTwo = DETAILS_ERRORS.partnerTwo;
   if (!details.weddingDate) errors.weddingDate = DETAILS_ERRORS.dateMissing;

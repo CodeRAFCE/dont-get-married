@@ -83,6 +83,44 @@ describe("validateDetails", () => {
         .weddingDate,
     ).toBe(DETAILS_ERRORS.dateTooFar);
   });
+
+  it("holds text fields to the wedding API's limits", () => {
+    const ok = details({
+      weddingDate: TODAY,
+      partnerOne: "a".repeat(80),
+      location: "l".repeat(120),
+      description: "d".repeat(280),
+    });
+    expect(validateDetails(ok, TODAY)).toEqual({});
+    expect(
+      validateDetails(
+        details({
+          weddingDate: TODAY,
+          partnerTwo: "b".repeat(81),
+          location: "l".repeat(121),
+          description: "d".repeat(281),
+        }),
+        TODAY,
+      ),
+    ).toEqual({
+      partnerTwo: DETAILS_ERRORS.tooLong(80),
+      location: DETAILS_ERRORS.tooLong(120),
+      description: DETAILS_ERRORS.tooLong(280),
+    });
+  });
+
+  it("checks only a title the user typed, not a long suggestion", () => {
+    const longNames = { partnerOne: "a".repeat(60), partnerTwo: "b".repeat(60) };
+    expect(
+      validateDetails(details({ weddingDate: TODAY, ...longNames }), TODAY),
+    ).toEqual({});
+    expect(
+      validateDetails(
+        details({ weddingDate: TODAY, title: "t".repeat(121), titleEdited: true }),
+        TODAY,
+      ).title,
+    ).toBe(DETAILS_ERRORS.tooLong(120));
+  });
 });
 
 describe("daysUntilWedding", () => {
