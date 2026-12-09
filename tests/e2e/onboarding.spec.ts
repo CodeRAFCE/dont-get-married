@@ -1,5 +1,8 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
-import { ORGANIZER_INVITATIONS_AVAILABLE } from "../../src/features/wedding/constants";
+import {
+  COVER_UPLOADS_AVAILABLE,
+  ORGANIZER_INVITATIONS_AVAILABLE,
+} from "../../src/features/wedding/constants";
 import account from "./support/e2e-account.json";
 
 /**
@@ -197,6 +200,7 @@ test("offers a pending invitation instead of the generic join hint", async ({
 test("checks, uploads, replaces and removes the cover photo", async ({
   page,
 }) => {
+  test.skip(!COVER_UPLOADS_AVAILABLE, "Waiting for the media upload API");
   await mockApis(page);
   await page.goto("/onboarding");
   await createWedding(page);
@@ -291,12 +295,21 @@ test("checks, uploads, replaces and removes the cover photo", async ({
   await expect(page.getByText("Drag a photo here")).toBeVisible();
 });
 
-test("can finish onboarding while invitations are unavailable", async ({
+test("can finish onboarding while covers and invitations are unavailable", async ({
   page,
 }) => {
   await mockApis(page);
   await page.goto("/onboarding");
   await createWedding(page);
+  if (!COVER_UPLOADS_AVAILABLE) {
+    await expect(
+      page.getByText("Cover photos are temporarily unavailable.", {
+        exact: false,
+      }),
+    ).toBeVisible();
+    await expect(page.locator('input[type="file"]')).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Continue" })).toHaveCount(0);
+  }
   await page.getByRole("button", { name: "Skip for now" }).click();
   await expect(
     page.getByText("Organizer invitations are temporarily unavailable.", {
@@ -543,8 +556,11 @@ test("fits a 390px phone with the primary action above Back", async ({
     }),
   ).toBeHidden();
 
+  // Step 2's primary action: Continue, or Skip while covers are unavailable.
   const continueBox = await page
-    .getByRole("button", { name: "Continue" })
+    .getByRole("button", {
+      name: COVER_UPLOADS_AVAILABLE ? "Continue" : "Skip for now",
+    })
     .boundingBox();
   const backBox = await page
     .getByRole("button", { name: "Back" })

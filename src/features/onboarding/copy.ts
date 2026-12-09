@@ -134,6 +134,8 @@ export const COVER = {
   help: "No photo? Your workspace keeps its soft arch design. You can add one any time in Wedding Settings.",
   uploaded: "Cover photo uploaded.",
   progressLabel: "Upload progress",
+  unavailable:
+    "Cover photos are temporarily unavailable. Your workspace keeps its soft arch design, and you can finish setting up your wedding.",
 };
 
 export function coverMeta(
