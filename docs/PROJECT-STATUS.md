@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Last updated | 8 December 2026 |
+| Last updated | 9 December 2026 |
 | Current release | [V0.1 Platform Foundation](PRD-V0.1-Foundation.md) |
 | Latest merged feature | V0.1 AUTH ([PR #2](https://github.com/CodeRAFCE/dont-get-married/pull/2)) |
-| Overall state | Scaffold, landing page and AUTH are merged to `main`. The onboarding placeholder is ready for wedding creation and organizer invitation work. |
+| Overall state | Scaffold, landing page and AUTH are merged to `main`. On `feat/wedding-onboarding` (not yet merged), the four-step onboarding wizard and the workspace shell with its dashboard are built as screens only. No wedding, membership, invitation, media or event API exists yet, so none of it works against a real backend. |
 
 This file is the running record of what has shipped. Update it in the same branch as the work it describes (see [How to keep this file current](#how-to-keep-this-file-current)). Product scope lives in the [Master PRD](MASTER-PRD.md); this file tracks delivery against it.
 
@@ -20,7 +20,7 @@ This file is the running record of what has shipped. Update it in the same branc
 | Release | Theme | Status |
 |---|---|---|
 | Groundwork | Scaffold, design system, landing page, engineering guidelines | ✅ Done and merged to `main` (PR #1) |
-| [V0.1](PRD-V0.1-Foundation.md) | Platform Foundation: AUTH, WED, ORG, DASH, EVT | 🟡 In progress: AUTH merged in PR #2. WED and ORG are next. |
+| [V0.1](PRD-V0.1-Foundation.md) | Platform Foundation: AUTH, WED, ORG, DASH, EVT | 🟡 In progress: AUTH merged in PR #2. WED and DASH screens are built on `feat/wedding-onboarding`. The WED, ORG and EVT backends are next. |
 | [V0.2](PRD-V0.2-Planning.md) | Planning & Finances | ⬜ |
 | [V0.3](PRD-V0.3-Guests.md) | Guests & Invitations | ⬜ |
 | [V0.4](PRD-V0.4-Experience.md) | Digital Wedding Experience | ⬜ |
@@ -45,14 +45,14 @@ The public home page at `/`, built under `src/features/landing` following the [f
 - **Sections:** hero, plan, invite, celebrate, journey, story, closing.
 - **Navigation:** sticky header with a mobile menu, footer, smooth anchor scrolling with Lenis. Reduced-motion preferences are respected.
 - **Product previews:** dashboard, planning, guest list, invitation, QR sharing, livestream and memories, drawn from typed sample data in `previews/sample-wedding.ts`.
-- **Account buttons are placeholders on `main`.** Sign in and sign up open a dialog explaining that accounts are not available yet. On `feat/authentication` the dialog is removed and the buttons link to `/register` and `/login`.
+- **Account buttons** link to `/register` and `/login`. The "accounts are not available yet" dialog from the first landing release was removed with AUTH (PR #2).
 - **Responsive:** checked for horizontal overflow by the e2e suite.
 - **Tests:** six Playwright specs in `tests/e2e/landing.spec.ts` (local fonts and overflow, mobile menu, full-card links, anchor scrolling, smooth scrolling and reduced motion), plus an unknown-route 404 check.
 
 ### Design and documentation ✅
 
 - Product docs: [Master PRD](MASTER-PRD.md), PRDs for V0.1–V0.5, [system architecture](SYSTEM-ARCHITECTURE.md), [API design](API-DESIGN.md), [database design](DATABASE-DESIGN.md) and [design guidelines](DESIGN.md).
-- UI mockups in `design/` for the landing page, login, signup, forgot password, reset password, onboarding and dashboard, each at mobile, tablet and desktop sizes. These are reference only and are excluded from lint and format.
+- UI mockups in `design/` for the landing page, login, signup, forgot password, reset password, verify email, onboarding and dashboard (including the new-wedding dashboard), plus Account Settings, Events, Event Details, Event Form and the Join wedding variants (invite, resume, settings and switch). Most exist at mobile, tablet and desktop sizes. These are reference only and are excluded from lint and format.
 - Engineering rules in [AGENTS.md](../AGENTS.md) (git workflow, commit conventions, frontend structure), imported by [CLAUDE.md](../CLAUDE.md).
 
 ## V0.1 feature progress
@@ -62,13 +62,37 @@ Requirement IDs are defined in the [V0.1 PRD](PRD-V0.1-Foundation.md).
 | Area | Scope | Status | Notes |
 |---|---|---|---|
 | AUTH | Registration, email and Google sign-in, recovery and post-login routing | ✅ | Implementation merged in [PR #2](https://github.com/CodeRAFCE/dont-get-married/pull/2). Automated coverage includes verification and the Google callback. Manual run on 8 December 2026 with live Resend email and a real Google account: sign-up, unverified login, email verification and reused link, password reset with reused link and old/new passwords, logout, route protection, and Google sign-in linking to the existing account through the popup. |
-| WED | Create or join one wedding, guided onboarding, settings | ⬜ | Onboarding mockups exist in `design/`. |
-| ORG | Organizer invitations and the admin and manager roles | ⬜ | Depends on AUTH and WED. |
-| DASH | Wedding dashboard (countdown, events, next ceremony) | ⬜ | Dashboard mockups exist. The landing page only shows a static preview. |
-| EVT | Create and manage ceremonies; stable event identities | ⬜ | Depends on WED. |
+| WED | Create or join one wedding, guided onboarding, settings | 🟡 | Onboarding wizard UI built on `feat/wedding-onboarding`, with no backend. No wedding or membership model, no `/api/wedding`, no settings page, no wedding removal. See [WED onboarding screens](#wed-onboarding-screens). |
+| ORG | Organizer invitations and the admin and manager roles | ⬜ | The wizard's invite steps and the Join hint call invitation endpoints that do not exist. Depends on WED. |
+| DASH | Wedding dashboard (countdown, events, next ceremony) | 🟡 | Workspace shell and new-wedding dashboard built, with no data behind them. `loadDashboard()` always returns "no wedding". See [DASH workspace shell](#dash-workspace-shell-and-dashboard). |
+| EVT | Create and manage ceremonies; stable event identities | ⬜ | Depends on WED. The dashboard has an empty placeholder panel and the sidebar links to `/events`, which does not exist yet. |
 | LOG | Activity recording (UI ships in V0.2) | ⬜ | Must start with the first mutating feature. |
 
 **Upcoming foundation work:** wedding, membership and event models and authorization for wedding-scoped resources.
+
+### WED onboarding screens
+
+🟡 Screens built on `feat/wedding-onboarding` (commit `aba7b7a`), not merged and not connected to a backend.
+
+- **Route:** `/onboarding`, built in `src/features/onboarding` from the `design/Onboarding*.dc.html` mockups. The page renders a four-step wizard: wedding details, cover photo, invite your partner, invite family. Only step one is required. Skipped steps are marked and finished steps can be revisited. A "setup complete" screen closes the flow.
+- **Join hint:** step one shows the "Join a wedding" hint first. When the verified email has a pending invitation, it shows that invitation instead.
+- **Cover photo:** the upload flow checks the file, uploads it, and supports replacing and removing the photo, with the failure states from the mockups.
+- **Invitations:** the partner invite handles duplicates and failed emails. Family invites can be queued, sent together, and retried individually when some fail.
+- **Layout:** the wizard is checked at a 390px phone width, with the primary action above Back.
+- **Integration seam:** the screens call `src/features/onboarding/client/onboarding-client.ts` only. It targets `POST` and `PATCH /api/wedding`, `GET /api/account/organizer-invitations`, `POST /api/organizer-invitations`, and `POST /api/media/uploads` with its `/complete` step. None of these routes exist yet, so creating a wedding returns an error.
+- **Shared code:** `src/lib/dates.ts` and `src/lib/initials.ts`, and a `useSignOut` hook that replaces the old sign-out button.
+- **Tests:** a Playwright spec (`tests/e2e/onboarding.spec.ts`) that simulates every server reply with `page.route`, and unit tests for the formatting helpers (`tests/unit/onboarding-format.test.ts`). Nothing has been run against a real backend.
+- **Not covered:** the Join wedding pages (`/join-wedding`, Account Settings) are not built. Resuming the wizard after a refresh is deferred until the wedding backend is planned.
+
+### DASH workspace shell and dashboard
+
+🟡 Screens built on `feat/wedding-onboarding` (commit `5aa82a6`), not merged and with no data behind them.
+
+- **Shell:** `src/features/workspace` provides the sidebar, topbar, profile menu with sign-out, a quick-actions menu, and a no-access page for a membership removed while the session is still valid. The sidebar shows Dashboard and Events, and hides admin-only entries from managers. Organizers and Wedding Settings are not added yet. A `dropdown-menu` primitive was added to `src/components/ui`, along with shared form components and workspace design tokens (commit `c128076`).
+- **Dashboard:** `/dashboard` (`src/features/dashboard`) shows the wedding header, the countdown, a setup card and an upcoming-events panel, with loading and error states. The countdown logic is in `countdown.ts`.
+- **Placeholder data source:** `loadDashboard()` in `src/features/dashboard/services/load-dashboard.ts` returns "no wedding" for every account, so `/dashboard` always redirects to `/onboarding`. The real wedding and membership reads arrive with the WED backend.
+- **Not built:** the events list and next-ceremony data (EVT), and the `/events`, `/account` and `/join-wedding` pages that the navigation and menus link to.
+- **Tests:** two e2e specs (signed-out redirect, and no-wedding redirect to onboarding) and unit tests for the countdown. The populated dashboard has no automated coverage, because no wedding can be created yet.
 
 ### AUTH screens
 
@@ -144,7 +168,7 @@ Manual Chrome check on 7 December 2026 against MongoDB Atlas. The following reco
 - **Rate limits in the UI:** after too many failed logins, the button shows a countdown from the server's `Retry-After` header and stays disabled until it ends.
 - **Local MongoDB note:** on this Windows machine, Node's DNS could not resolve the `mongodb+srv://` address (`querySrv ECONNREFUSED`), although Compass could. Using Atlas's standard `mongodb://host1,host2,host3/...` connection string fixed it. This only affects this machine, not production.
 - **Known gaps:**
-  - **Google buttons** go to `/api/auth/google/start`, which returns 404. This is left as is until Google sign-in is built.
+  - **Google buttons** go to `/api/auth/google/start`, which returned 404 on 7 December. Resolved: Google sign-in was built on 8 December (see below), and popup failures and cancels are reported in the opening tab.
   - **Forgot and reset password** were not tested end to end, pending Resend setup.
   - **No automated tests yet** for the onboarding page, route protection or the sign-out redirect. These were checked manually only.
 
@@ -206,12 +230,16 @@ CI ([.github/workflows/ci.yml](../.github/workflows/ci.yml)) runs on every pull 
 
 `npm run lint` → `npm run typecheck` → `npm run format:check` → `npm test` → `npm run build` → `npm run test:e2e`
 
-Current automated coverage includes AUTH unit tests, integration tests for registration, verification, recovery, sessions and Google callbacks, and Playwright screen coverage. See the latest CI run for execution results.
+Current automated coverage includes AUTH unit tests, integration tests for registration, verification, recovery, sessions and Google callbacks, and Playwright screen coverage. On `feat/wedding-onboarding`, it also includes onboarding and dashboard e2e specs and unit tests, which simulate the wedding API because it does not exist yet. There are no integration tests for wedding, membership, invitation or event behavior. See the latest CI run for execution results.
 
 ## Up next
 
-1. Start WED with verified-account creation, the four-step onboarding wizard, wedding-scoped authorization and activity recording.
+1. Build the WED backend that the finished onboarding screens call: wedding and membership models, verified-account wedding creation with the one-wedding limit, wedding-scoped authorization and activity recording. Make `loadDashboard()` read real data.
 2. Build ORG invitation discovery and separate accept, leave and remove operations. Cover seven-day expiry, concurrent Admin departures and stale removal reviews.
+3. Decide how the wedding and event cover photo is stored and processed (the onboarding screens expect `/api/media/uploads`). Obtain approval before provisioning any cloud storage.
+4. Build EVT (models, API and the `/events` screens), then finish the dashboard's event count and next ceremony.
+5. Build Account Settings and Join wedding, and the admin-only Wedding Settings and Organizers pages.
+6. Merge `feat/wedding-onboarding` and run the V0.1 acceptance criteria (AC-10-xx).
 
 ## How to keep this file current
 
