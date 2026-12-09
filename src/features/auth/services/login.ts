@@ -64,5 +64,5 @@ export async function loginWithPassword(input: LoginInput, ip: string) {
   }
 
   const session = await createLogin(user);
-  return { context: getAccountContext(user), session };
+  return { context: await getAccountContext(user), session };
 }

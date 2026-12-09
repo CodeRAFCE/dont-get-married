@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { APP_ORIGIN } from "./test-database";
 
 type RequestOptions = {
+  method?: "POST" | "PATCH";
   cookie?: string;
   origin?: string | null;
   contentType?: string;
@@ -23,7 +24,7 @@ export function jsonRequest(
   if (options.cookie) headers.set("cookie", options.cookie);
 
   return new NextRequest(new URL(path, APP_ORIGIN), {
-    method: "POST",
+    method: options.method ?? "POST",
     headers,
     body: options.rawBody ?? JSON.stringify(body ?? {}),
   });

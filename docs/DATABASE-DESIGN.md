@@ -133,7 +133,8 @@ A user can exist before creating or joining a wedding. Google-only accounts do n
 | `fullName` | String | R | Trimmed non-empty Unicode display name |
 | `email` | String | R | Valid email for display/contact |
 | `emailNormalized` | String | R | Trim + lowercase, globally unique; no provider-specific alias stripping |
-| `emailVerifiedAt` | Date | O | Set only after verified email proof |
+| `emailVerifiedAt` | Date | O | Mailbox verification timestamp. Legacy records can contain an automatically assigned timestamp. |
+| `mailboxConfirmed` | Boolean | O | Set after email-link verification, password reset or verified Google sign-in. Required with `emailVerifiedAt` for organizer access. |
 | `passwordHash` | String | C | Required for password accounts; otherwise absent |
 | `googleSubject` | String | C | Stable verified Google subject for linked Google accounts |
 | `status` | Enum | R | `active`, `disabled`; default `active` (verification is separate) |
@@ -241,7 +242,7 @@ Generate random high-entropy email tokens; only hashes persist. Consume an unexp
 | `title` | String | R | Editable; suggested default from names |
 | `weddingDate` | Date-only string | R | Primary date; event dates independent |
 | `timezone` | String | R | IANA timezone; proposed default `Asia/Kolkata` (D-15) |
-| `location` | Object | O | `city`, `region`, `country` optional; default for vendor discovery |
+| `location` | String | O | Free text such as "Bengaluru, Karnataka" (max 120); default for vendor discovery. Changed from a `city`/`region`/`country` object in December 2026 to match the onboarding form; structure can return when vendor discovery needs it. |
 | `description` | String | O | Organizer-only unless explicitly selected as safe published content |
 | `coverAssetId` | ID → mediaAssets | O | Same wedding, verified wedding cover |
 | `slug` | String | O | Reserved before issuing guest links or publishing the website |
@@ -293,11 +294,7 @@ Admins publish validated configuration and lock slug atomically. Event data, RSV
   "title": "Rahul & Priya",
   "weddingDate": "2027-02-22",
   "timezone": "Asia/Kolkata",
-  "location": {
-    "city": "Bengaluru",
-    "region": "Karnataka",
-    "country": "India"
-  },
+  "location": "Bengaluru, Karnataka",
   "slug": "rahul-weds-priya-22feb2027",
   "slugLockedAt": { "$date": "2027-01-10T10:00:00Z" },
   "status": "active",
@@ -383,6 +380,8 @@ Only current memberships are stored here; task assignee references remain after 
 | `tokenHash` | String | R | Unique hash of random bearer token |
 | `status` | Enum | R | `pending`, `accepted`, `revoked`, `expired`; default `pending` |
 | `expiresAt` | Date | R | Issuance instant + 7 days. Reject at `now >= expiresAt`, regardless of cleanup. |
+| `email` | String | R | The address as the admin typed it, for display; `emailNormalized` is what matches |
+| `emailDelivery` | Enum | R | `sending`, `sent` or `failed`. A sender claims delivery for one minute using `deliveryClaimUntil` and completes only its own token attempt. A pending invitation whose email failed can be resent, which replaces `tokenHash` and `expiresAt`. |
 | `acceptedByUserId`, `acceptedAt` | ID, Date | C | Required when accepted |
 
 **Indexes:** unique `{tokenHash:1}`; unique partial `{weddingId:1,emailNormalized:1}` with filter `{status:"pending"}`; `{weddingId:1,createdAt:-1}`. Mark an expired pending invite expired before issuing a replacement; rotate token on explicit resend/reissue as appropriate. Do not TTL-delete history by default.

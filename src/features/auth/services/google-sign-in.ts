@@ -131,5 +131,5 @@ export async function signInWithGoogle(
       return { ok: false, result: "failed" };
   }
   const session = await createLogin(user);
-  return { ok: true, context: getAccountContext(user), session };
+  return { ok: true, context: await getAccountContext(user), session };
 }

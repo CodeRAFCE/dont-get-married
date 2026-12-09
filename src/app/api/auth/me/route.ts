@@ -16,7 +16,7 @@ export const runtime = "nodejs";
 export function GET(request: NextRequest) {
   return handleRoute(async () => {
     const session = await requireSession(request);
-    const response = jsonData(getAccountContext(session.user));
+    const response = jsonData(await getAccountContext(session.user));
     const renewed = await renewSessionIfStale(session);
     if (renewed) setSessionCookie(response, renewed.token, renewed.expiresAt);
     return response;

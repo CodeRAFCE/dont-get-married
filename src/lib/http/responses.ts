@@ -31,6 +31,24 @@ export function jsonData(data: unknown, status = 200) {
   return NextResponse.json({ data }, { status, headers: NO_STORE_HEADERS });
 }
 
+/** A list response: `data` plus the paging facts from docs/API-DESIGN.md §1.2. */
+export function jsonPage(
+  data: unknown[],
+  meta: { limit: number; nextCursor: string | null; hasMore: boolean },
+) {
+  return NextResponse.json({ data, meta }, { headers: NO_STORE_HEADERS });
+}
+
+/** `422 VALIDATION_ERROR` for a rule that needs data the schema cannot see. */
+export function validationError(fields: FieldMessages) {
+  return new ApiError(
+    422,
+    "VALIDATION_ERROR",
+    "Please check the highlighted fields.",
+    { fields },
+  );
+}
+
 export function noContent() {
   return new NextResponse(null, { status: 204, headers: NO_STORE_HEADERS });
 }

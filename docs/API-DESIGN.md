@@ -219,7 +219,7 @@ Create wedding:
   "weddingDate": "2027-02-22",
   "title": "Rahul & Priya",
   "timezone": "Asia/Kolkata",
-  "location": { "city": "Bengaluru", "region": "Karnataka", "country": "India" }
+  "location": "Bengaluru, Karnataka"
 }
 ```
 
@@ -230,6 +230,17 @@ Return the created wedding DTO (`id`, names, title, date, timezone, location, st
 Preview validates the invitation for the caller’s verified email before offering departure guidance. Accept independently rechecks email, pending status, seven-day expiry from issuance, destination status, invited role and absence of a different active membership. Reject self-invitation. An unavailable or mismatched invite reveals no wedding details. A consumed invite cannot readmit a former member.
 
 Leave and archive require their own confirmations and operate only on the reviewed current wedding. Recheck the reviewed membership and admin safeguards at write time. Archive also verifies the reviewed removal impact, revokes everyone’s access and releases all active memberships. Neither operation consumes an invitation. After departure the client may return to the invite for separate acceptance. Failure there leaves the account without a membership.
+
+### 3.1 Implemented behavior (onboarding backend, December 2026)
+
+Built so far: `POST /wedding`, `PATCH /wedding`, `POST /organizer-invitations` and `GET /account/organizer-invitations`. Everything else in this section, including `GET /wedding`, preview, accept, revoke, leave, archive and the organizer list, is not built yet.
+
+- **Create:** the response is the wedding DTO with `membership` and `nextPath: "/dashboard"` at the top level, so the client reads `data.id`. `location` is a free-text string (max 120). A blank title becomes "Name & Name’s Wedding". `timezone` defaults to `Asia/Kolkata` and must be a valid IANA zone. The date must be a real calendar date from today, in the wedding's time zone, to five years ahead; otherwise 422 on `weddingDate`. The wedding, the admin membership and its activity record commit in one transaction, and the unique index on `weddingMembers.userId` decides repeated or concurrent requests (409 `ALREADY_WEDDING_MEMBER`). Organizer sessions require confirmed mailbox ownership. Password login returns `EMAIL_NOT_VERIFIED` for a new unverified account and `PASSWORD_RESET_REQUIRED` for a legacy timestamp without proof.
+- **Update:** admin only (403 `FORBIDDEN` for a manager, 404 `NO_WEDDING` without a wedding). Unknown or server-managed fields are 422. `null` or an empty string clears `location` and `description`; an empty `title` returns to the default from the couple's names. The date range is re-checked only when the date changes. Saving identical values changes and records nothing. `coverAssetId` is rejected with 422 until the media upload API exists.
+- **Invite:** sending is gated until the join page and acceptance API ship. The admin endpoint currently returns 503 `INVITATIONS_UNAVAILABLE` before creating an invitation or sending email. When enabled, it is admin only, rate-limited to 50 per day per admin. The invitation lasts exactly seven days and is saved before the email is sent; `emailDelivery` is `sent` or `failed` and the invitation exists either way. Your own address is 422 on `email`; an address that is already an organizer of the wedding is 409 `ALREADY_ORGANIZER`; a pending invitation is 409 `INVITATION_PENDING`. If the pending invitation's email failed, inviting again resends it with a new link and expiry (200) and the old link stops working. An expired pending invitation is marked `expired` and replaced.
+- **List mine:** pending, unexpired invitations for the signed-in account's email, newest first, skipping archived weddings and the caller's own wedding. Each item has `id`, `role`, `expiresAt`, `wedding.coupleLabel` and `invitedBy.fullName`. Paged with `limit` (default 25, max 100) and an opaque `cursor`; a bad value is 400 `INVALID_QUERY` or `INVALID_CURSOR`. An unverified account cannot establish an organizer session.
+- **Dashboard and sign-in:** `/auth/me` and login now return the real membership and `nextPath: "/dashboard"` for a member. `/onboarding` redirects a member to `/dashboard`, except an admin opening `?step=2`, `3` or `4`, who resumes with the saved details filled in.
+- **Not restored on resume:** invitations already sent are not listed back into steps 3 and 4 until an organizer list endpoint exists, so re-sending to the same address shows as already invited.
 
 ## 4. Events and dashboard
 
