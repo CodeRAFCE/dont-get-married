@@ -110,13 +110,20 @@ describe("validateDetails", () => {
   });
 
   it("checks only a title the user typed, not a long suggestion", () => {
-    const longNames = { partnerOne: "a".repeat(60), partnerTwo: "b".repeat(60) };
+    const longNames = {
+      partnerOne: "a".repeat(60),
+      partnerTwo: "b".repeat(60),
+    };
     expect(
       validateDetails(details({ weddingDate: TODAY, ...longNames }), TODAY),
     ).toEqual({});
     expect(
       validateDetails(
-        details({ weddingDate: TODAY, title: "t".repeat(121), titleEdited: true }),
+        details({
+          weddingDate: TODAY,
+          title: "t".repeat(121),
+          titleEdited: true,
+        }),
         TODAY,
       ).title,
     ).toBe(DETAILS_ERRORS.tooLong(120));
