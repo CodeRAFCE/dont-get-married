@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "playwright-report/**",
     "test-results/**",
     "design/**",
+    // Local agent skills, installed by tooling and not part of the app.
+    ".agents/**",
   ]),
 ]);
 
