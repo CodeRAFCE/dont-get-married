@@ -38,6 +38,18 @@ src/features/<feature>/
 - Put design-system primitives in `src/components/ui` and brand assets such as the logo in `src/components/brand`. Promote feature code to `src/components` only when a second feature needs it.
 - For refactors that should not change the UI, verify with the e2e suite and a before-and-after screenshot comparison.
 
+## Definition of done
+
+Meet every item before handing work over for review. Work that skips one is not ready.
+
+1. **Read before writing.** Before any code, list the PRD section, the design files in `design/`, the API contract section and the existing helpers and components you will reuse. Never invent an endpoint, a response shape, an error code or a CSS class. If something the feature needs does not exist, stop and ask, or isolate the assumption in one client module with a comment naming it.
+2. **No mockup data in product code.** Names, emails, dates and places in designs are placeholders. User data comes from the server or the session.
+3. **Reuse before creating.** Check `src/components/ui`, `src/components/forms`, `src/components/brand`, `src/lib` and the feature services before writing a new primitive, helper or fetch wrapper. Use paths from `ROUTES` and shared constants, not string literals.
+4. **Run the checks and report their output:** `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm test` and `npm run test:e2e`. For UI work, also run `npm run build`.
+5. **Run the app and try every state,** including loading, empty, error, retry and permission cases, on mobile and desktop widths. Add or update a Playwright spec that covers them.
+6. **List assumptions and open questions** at the end of the hand-off instead of guessing silently, with the file where each assumption lives.
+7. **Keep hand-offs small:** one slice of roughly 20–30 changed files, so it can be reviewed and committed before the next one starts.
+
 ## Git workflow
 
 - Keep `main` stable and ready for deployment.
