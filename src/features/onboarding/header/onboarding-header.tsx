@@ -15,10 +15,16 @@ type OnboardingHeaderProps = {
   email: string;
   /** `finishLater` once the wedding exists and a wizard step is open. */
   action: "finishLater" | "signOut";
+  /** Page name beside the logo. Join a wedding reuses this header. */
+  label?: string;
 };
 
 /** Brand, the signed-in email, and Finish later or Sign out. */
-export function OnboardingHeader({ email, action }: OnboardingHeaderProps) {
+export function OnboardingHeader({
+  email,
+  action,
+  label = HEADER.label,
+}: OnboardingHeaderProps) {
   const { pending, failed, signOut } = useSignOut();
 
   return (
@@ -29,7 +35,7 @@ export function OnboardingHeader({ email, action }: OnboardingHeaderProps) {
         aria-label="Make My Marriage — home"
       >
         <ConnectedMark className={styles.mark} />
-        <span className={styles.label}>{HEADER.label}</span>
+        <span className={styles.label}>{label}</span>
       </Link>
       <div className={styles.right}>
         <span className={styles.email}>{email}</span>

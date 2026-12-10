@@ -1,0 +1,28 @@
+.kicker {
+  color: var(--primary);
+  font-size: 0.78125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin-top: 0.625rem;
+  font-family: var(--display);
+  font-size: clamp(1.875rem, 2.8vw, 2.375rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.04;
+}
+
+.heading em {
+  color: var(--primary);
+  font-style: italic;
+}
+
+.lead {
+  margin-top: 0.625rem;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.6;
+}

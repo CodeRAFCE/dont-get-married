@@ -1,0 +1,49 @@
+.main {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  padding: 2.25rem 1.25rem 4.5rem;
+}
+
+.column {
+  width: 100%;
+  max-width: 37.5rem;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+  padding: 1.875rem 2rem;
+  background: var(--surface);
+  box-shadow: 0 30px 60px -36px rgb(73 44 55 / 30%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Phones: tighter page and card padding. Matches the 640px breakpoint. */
+@media (max-width: 640px) {
+  .main {
+    padding: 1rem 0.75rem 6rem;
+  }
+
+  .card {
+    padding: 1.375rem 1.125rem 1.5rem;
+  }
+}

@@ -1,0 +1,103 @@
+.card {
+  display: grid;
+  align-items: center;
+  gap: 0.875rem;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: var(--surface);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+}
+
+.card:hover {
+  border-color: var(--neutral);
+  box-shadow: 0 14px 30px -26px rgb(73 44 55 / 50%);
+}
+
+.mark {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.75rem;
+  background: var(--section-blush);
+  place-items: center;
+}
+
+.markIcon {
+  width: 1.875rem;
+  height: 1.875rem;
+  color: var(--primary);
+}
+
+.text {
+  min-width: 0;
+}
+
+.names {
+  font-family: var(--display);
+  font-size: 1.4375rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0.75rem;
+  margin-top: 0.25rem;
+  color: var(--foreground-soft);
+  font-size: 0.8125rem;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+}
+
+.metaIcon {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.inviter {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+/* Phones: smaller mark, button full width below. Matches 640px elsewhere. */
+@media (max-width: 640px) {
+  .card {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    padding: 0.875rem;
+  }
+
+  .mark {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .button {
+    width: 100%;
+    grid-column: 1 / -1;
+  }
+}

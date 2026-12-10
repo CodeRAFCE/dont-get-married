@@ -1,0 +1,93 @@
+.ready {
+  margin-bottom: 1.375rem;
+}
+
+.wedding {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: 1.25rem;
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: var(--background);
+}
+
+.mark {
+  display: grid;
+  width: 3.75rem;
+  height: 3.75rem;
+  flex: none;
+  border-radius: 0.75rem;
+  background: var(--section-blush);
+  place-items: center;
+}
+
+.markIcon {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--primary);
+}
+
+.names {
+  font-family: var(--display);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.date {
+  margin-top: 2px;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.details {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1.125rem;
+  color: var(--foreground-soft);
+  font-size: 0.90625rem;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.rowIcon {
+  width: 1.0625rem;
+  height: 1.0625rem;
+  flex: none;
+  margin-top: 2px;
+  color: var(--muted-foreground);
+}
+
+.rowText {
+  min-width: 0;
+  flex: 1;
+}
+
+.strong {
+  color: var(--foreground);
+}
+
+.role {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.roleNote {
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.84375rem;
+  line-height: 1.5;
+}
+
+/* The live region stays mounted; space it only while it holds an alert. */
+.failed:not(:empty) {
+  margin-top: 1rem;
+}

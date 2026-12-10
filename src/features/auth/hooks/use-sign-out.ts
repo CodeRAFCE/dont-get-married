@@ -7,9 +7,10 @@ import { loginUrl } from "../format";
 /**
  * Ends this device's login on the server, then reloads into the login page so
  * no signed-in page stays in the client cache. Stays put if the server could
- * not be reached, because the login would still be active.
+ * not be reached, because the login would still be active. `next` sends the
+ * login page back there afterwards, such as an invitation for another email.
  */
-export function useSignOut() {
+export function useSignOut(next?: string) {
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -18,7 +19,7 @@ export function useSignOut() {
     setFailed(false);
     const result = await logout();
     if (result.ok) {
-      window.location.replace(loginUrl("signed-out"));
+      window.location.replace(loginUrl("signed-out", next));
       return;
     }
     setPending(false);

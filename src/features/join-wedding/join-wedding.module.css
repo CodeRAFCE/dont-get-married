@@ -1,0 +1,40 @@
+/* Feature tokens and primitives shared by the Join a wedding components. */
+.page {
+  --display: var(--font-display, "Cormorant Garamond Variable", Georgia, serif);
+
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  background: var(--background);
+}
+
+/*
+ * A row of buttons under a screen; give each `flex-auto`. Phones stack them
+ * full width with the main action on top.
+ */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 1.625rem;
+}
+
+.stack {
+  flex-direction: column;
+}
+
+/* Small centred line under the actions, such as "Signed in as …". */
+.footNote {
+  margin-top: 1.125rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Phones. Matches the 640px breakpoint used across onboarding. */
+@media (max-width: 640px) {
+  .actions:not(.stack) {
+    flex-direction: column-reverse;
+  }
+}
