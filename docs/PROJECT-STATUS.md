@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Last updated | 9 December 2026 |
+| Last updated | 11 December 2026 |
 | Current release | [V0.1 Platform Foundation](PRD-V0.1-Foundation.md) |
 | Latest merged feature | V0.1 AUTH ([PR #2](https://github.com/CodeRAFCE/dont-get-married/pull/2)) |
-| Overall state | Scaffold, landing page and AUTH are merged to `main`. On `feat/wedding-onboarding` (not yet merged), the wedding API, the onboarding wizard and the dashboard work end to end against MongoDB: an organizer can sign up, verify, create a wedding and land on a dashboard showing it. Organizer invitations are built but switched off until the join page exists, and cover photos are hidden until a media API exists. No event API exists yet. |
+| Overall state | Scaffold, landing page and AUTH are merged to `main`. On `feat/wedding-onboarding` (not yet merged), the wedding API, the onboarding wizard and the dashboard work end to end against MongoDB: an organizer can sign up, verify, create a wedding and land on a dashboard showing it. The join page and the invitation preview and accept APIs are built; sending invitations stays switched off until leave and remove exist, and cover photos are hidden until a media API exists. No event API exists yet. |
 
 This file is the running record of what has shipped. Update it in the same branch as the work it describes (see [How to keep this file current](#how-to-keep-this-file-current)). Product scope lives in the [Master PRD](MASTER-PRD.md); this file tracks delivery against it.
 
@@ -34,7 +34,7 @@ This file is the running record of what has shipped. Update it in the same branc
 - Next.js 16 App Router application with React 19, TypeScript, Tailwind CSS 4 and shadcn/ui primitives (`button`, `card`).
 - Contemporary Rosé theme and self-hosted fonts (Cormorant Garamond, Manrope) in `src/app/globals.css`.
 - Server-only MongoDB connection helper with Zod-validated config (`src/lib/database/connect.ts`). It is unit-tested with a mocked client. No database is provisioned and no models exist yet.
-- Route groups reserved with README files: `(auth)`, `(organizer)`, `(guest)`.
+- Route groups reserved: `(auth)`, `(organizer)`, `(guest)`. Their placeholder READMEs were removed on 11 December 2026; AGENTS.md says what goes in each.
 - Tooling: ESLint, Prettier, Vitest, Playwright, and a GitHub Actions workflow that runs every check on pull requests and pushes to `main`. Node version is pinned in `.node-version`.
 - `.env.example` lists the variables reserved for later features (MongoDB, Google sign-in, Resend, S3).
 
@@ -222,29 +222,7 @@ These historical notes describe the order of work on 7 December. The 8 December 
 
 ## AI permissions and guardrails
 
-Not a product feature. This is the project policy for what an AI coding assistant may do here. It is enforced by [.claude/settings.json](../.claude/settings.json) and mirrors the rules in [AGENTS.md](../AGENTS.md).
-
-**Status:** ✅ Added on 7 December 2026 and committed to `main`.
-
-| Behavior | Rule | Reason |
-|---|---|---|
-| Read-only git (`status`, `diff`, `log`, `show`, `branch`) | Allowed | Safe inspection. |
-| Validation scripts (`lint`, `typecheck`, `format`, `format:check`, `test`, `build`, `test:e2e`) | Allowed | Standard checks from the [README](../README.md). |
-| Editing `src/`, `tests/`, `docs/` | Allowed | Normal feature work. |
-| `git commit`, `push`, `merge`, `rebase`, `reset`, `cherry-pick`, `revert`, `tag`, `stash`, branch delete or rename | Ask first | AGENTS.md requires explicit approval for these. |
-| Installing or removing dependencies, `shadcn add` | Ask first | Changes `package.json` and the lockfile. |
-| `aws`, `stripe`, `vercel`, `mongosh`, AWS MCP server | Ask first | AGENTS.md requires approval before paid services or cloud provisioning. |
-| Editing `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.github/`, `package.json`, `package-lock.json` | Ask first | Project rules, CI and dependencies. |
-| Reading or writing `.env`, `.env.local`, other real env files and `*.pem` | Denied | Secrets stay out of the AI's context. `.env.example` remains readable. |
-| Force push, `reset --hard`, `git clean`, `--no-verify`, `--no-gpg-sign` | Denied | Destroys work or skips safeguards. |
-| Recursive force delete (`rm -rf`, `Remove-Item -Recurse`), `npm publish` | Denied | Irreversible or outward-facing. |
-| Anything not listed | Prompts by default | Claude Code's default mode asks before acting. |
-
-**Limits to know about:**
-
-- Rules match command text. They are a strong guardrail, not a sandbox. A determined command written another way, such as reading `.env.local` through a shell redirect, may not match a deny rule. Keep real secrets out of the repository folder where possible.
-- The file is shared through git so every contributor gets the same policy. For personal changes, use `.claude/settings.local.json`, which is git-ignored. Your user-level `~/.claude/settings.json` also applies and is combined with this file. A deny rule in either place wins.
-- To loosen a rule, edit `.claude/settings.json` in a reviewed change. Do not rely on one-off approvals.
+Not a product feature. What an AI coding assistant may run is enforced by [.claude/settings.json](../.claude/settings.json); the approvals it must ask for (git, paid services, cloud resources) are the Requirements in [AGENTS.md](../AGENTS.md). Added on 7 December 2026; on 11 December 2026 the pinned `npx shadcn@4.24.1 add` became allowed without a prompt.
 
 ## Quality gates
 
@@ -252,16 +230,11 @@ CI ([.github/workflows/ci.yml](../.github/workflows/ci.yml)) runs on every pull 
 
 `npm run lint` → `npm run typecheck` → `npm run format:check` → `npm test` → `npm run build` → `npm run test:e2e`
 
-Current automated coverage includes AUTH unit tests, integration tests for registration, verification, recovery, sessions and Google callbacks, and Playwright screen coverage. On `feat/wedding-onboarding`, it also includes integration tests for the wedding and organizer invitation APIs, and onboarding and dashboard e2e specs and unit tests. The e2e specs simulate API replies. There are no tests for event behavior yet. On 9 December 2026, the unit tests (85), lint, typecheck and the e2e suite (39 passed, 5 skipped behind the cover and invitation flags) passed locally. See the latest CI run for execution results.
+Current automated coverage includes AUTH unit tests, integration tests for registration, verification, recovery, sessions and Google callbacks, and Playwright screen coverage. On `feat/wedding-onboarding`, it also includes integration tests for the wedding and organizer invitation APIs, and onboarding and dashboard e2e specs and unit tests. The e2e specs simulate API replies. There are no tests for event behavior yet. On 11 December 2026, typecheck, lint, format, the unit and integration tests (216), the build and the e2e suite (48 passed, 5 skipped behind the cover and invitation flags) passed locally. See the latest CI run for execution results.
 
 ## Up next
 
-1. Build `/join-wedding` and the ORG accept, leave and remove operations, then turn `ORGANIZER_INVITATIONS_AVAILABLE` on. Cover seven-day expiry, concurrent Admin departures and stale removal reviews.
-2. Decide how the wedding and event cover photo is stored and processed, build `/api/media/uploads`, and turn `COVER_UPLOADS_AVAILABLE` on. Obtain approval before provisioning any cloud storage.
-3. Decide whether a title derived from long names is cut to 120 characters.
-4. Build EVT (models, API and the `/events` screens), then finish the dashboard's event count and next ceremony.
-5. Build Account Settings and Join wedding, and the admin-only Wedding Settings and Organizers pages.
-6. Merge `feat/wedding-onboarding` and run the V0.1 acceptance criteria (AC-10-xx).
+The slice roadmap is in [PLAN.md](PLAN.md).
 
 ## How to keep this file current
 
