@@ -57,7 +57,10 @@
       "PowerShell(npm.cmd run test:e2e)",
       "PowerShell(npm.cmd run test:e2e *)",
       "PowerShell(npx.cmd playwright test *)",
-      "PowerShell(npx.cmd tsc --noEmit)"
+      "PowerShell(npx.cmd tsc --noEmit)",
+
+      "Bash(npx shadcn@4.24.1 add *)",
+      "PowerShell(npx.cmd shadcn@4.24.1 add *)"
     ],
     "ask": [
       "Bash(git commit *)",
@@ -91,12 +94,10 @@
       "Bash(npm i *)",
       "Bash(npm uninstall *)",
       "Bash(npm update *)",
-      "Bash(npx shadcn* *)",
       "PowerShell(npm.cmd install *)",
       "PowerShell(npm.cmd i *)",
       "PowerShell(npm.cmd uninstall *)",
       "PowerShell(npm.cmd update *)",
-      "PowerShell(npx.cmd shadcn* *)",
 
       "Bash(aws *)",
       "Bash(stripe *)",
