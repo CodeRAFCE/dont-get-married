@@ -25,6 +25,8 @@ const weddingSchema = new Schema(
       required: true,
       default: "active",
     },
+    /** Set when an admin removes the wedding. */
+    archivedAt: { type: Date },
     // History only: the creator has no extra authority.
     createdByUserId: {
       type: Schema.Types.ObjectId,

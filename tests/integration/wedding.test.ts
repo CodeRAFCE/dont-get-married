@@ -279,10 +279,11 @@ describe("account context and dashboard", () => {
   it("sends a member to the dashboard from login and /api/auth/me", async () => {
     const cookie = await signedInAdmin("rahul@example.com");
     const weddingId = (await Wedding.findOne().lean())!._id.toString();
+    const memberId = (await WeddingMember.findOne().lean())!._id.toString();
 
     const response = await me(getRequest("/api/auth/me", cookie));
     expect((await body(response)).data).toMatchObject({
-      membership: { weddingId, role: "admin" },
+      membership: { id: memberId, weddingId, role: "admin" },
       nextPath: "/dashboard",
     });
 

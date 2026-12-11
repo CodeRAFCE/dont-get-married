@@ -10,7 +10,9 @@ import { setupTestDatabase } from "./helpers/test-database";
 import {
   accept,
   invite,
+  leave,
   listInvitations,
+  membershipIdOf,
   signedInAccount,
   signedInAdmin,
 } from "./helpers/weddings";
@@ -56,9 +58,10 @@ describe("POST /api/organizer-invitations/accept", () => {
     expect(savedInvite?.acceptedByUserId).toBeDefined();
     expect(savedInvite?.acceptedAt).toBeDefined();
 
-    // membershipRevision should be incremented
+    // Both revisions guard against stale membership and removal reviews
     const wedding = await Wedding.findOne().lean();
     expect(wedding?.membershipRevision).toBe(1);
+    expect(wedding?.removalImpactRevision).toBe(1);
 
     // Activity record created
     const activity = await ActivityLog.findOne({ action: "joined" }).lean();
@@ -250,10 +253,11 @@ describe("POST /api/organizer-invitations/accept", () => {
     const token = latestTokenFor("priya@example.com");
     const priya = await signedInAccount("priya@example.com");
     expect((await accept(priya, { token, confirm: true })).status).toBe(200);
-    // Leaving is not built yet: remove the membership directly.
-    await WeddingMember.deleteOne({
-      userId: await userId("priya@example.com"),
+    const left = await leave(priya, {
+      confirm: true,
+      membershipId: await membershipIdOf("priya@example.com"),
     });
+    expect(left.status).toBe(204);
 
     const response = await accept(priya, { token, confirm: true });
     expect(response.status).toBe(404);

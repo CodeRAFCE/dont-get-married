@@ -21,6 +21,10 @@ const MESSAGES = {
   role: "Choose admin or manager.",
   coverUnavailable: "Cover photos aren’t available yet.",
   confirmRequired: "Please confirm you want to accept this invitation.",
+  confirmLeave: "Please confirm you want to leave this wedding.",
+  confirmRemove: "Please confirm you want to remove this wedding.",
+  membershipId: "Reload the page and try again.",
+  revision: "Review what will be removed, then try again.",
 } as const;
 
 const tooLong = (max: number) => ({ error: `Use ${max} characters or fewer.` });
@@ -127,8 +131,27 @@ const acceptById = z.strictObject({
 });
 export const acceptInvitationSchema = z.union([acceptByToken, acceptById]);
 
+/** `POST /api/wedding/leave` */
+export const leaveWeddingSchema = z.strictObject({
+  confirm: z.literal(true, { error: MESSAGES.confirmLeave }),
+  membershipId: z
+    .string({ error: MESSAGES.membershipId })
+    .regex(/^[a-f0-9]{24}$/i, { error: MESSAGES.membershipId }),
+});
+
+/** `POST /api/wedding/archive`: `revision` comes from the removal impact. */
+export const archiveWeddingSchema = z.strictObject({
+  confirm: z.literal(true, { error: MESSAGES.confirmRemove }),
+  revision: z
+    .string({ error: MESSAGES.revision })
+    .min(1, { error: MESSAGES.revision })
+    .max(200, { error: MESSAGES.revision }),
+});
+
 export type CreateWeddingInput = z.infer<typeof createWeddingSchema>;
 export type UpdateWeddingInput = z.infer<typeof updateWeddingSchema>;
 export type SendInvitationInput = z.infer<typeof sendInvitationSchema>;
 export type PreviewInvitationInput = z.infer<typeof previewInvitationSchema>;
 export type AcceptInvitationInput = z.infer<typeof acceptInvitationSchema>;
+export type LeaveWeddingInput = z.infer<typeof leaveWeddingSchema>;
+export type ArchiveWeddingInput = z.infer<typeof archiveWeddingSchema>;

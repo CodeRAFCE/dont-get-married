@@ -5,6 +5,9 @@ import {
 import { POST as inviteRoute } from "@/app/api/organizer-invitations/route";
 import { POST as previewRoute } from "@/app/api/organizer-invitations/preview/route";
 import { POST as acceptRoute } from "@/app/api/organizer-invitations/accept/route";
+import { POST as leaveRoute } from "@/app/api/wedding/leave/route";
+import { GET as removalImpactRoute } from "@/app/api/wedding/removal-impact/route";
+import { POST as archiveRoute } from "@/app/api/wedding/archive/route";
 import { GET as listInvitationsRoute } from "@/app/api/account/organizer-invitations/route";
 import { User } from "@/features/auth/models/user";
 import { WeddingMember } from "@/features/wedding/models/wedding-member";
@@ -110,4 +113,46 @@ export function accept(
   return acceptRoute(
     jsonRequest("/api/organizer-invitations/accept", body, { cookie }),
   );
+}
+
+/** The current membership id of the account with this email, for leave. */
+export async function membershipIdOf(email: string) {
+  const user = await User.findOne({ emailNormalized: email }).lean();
+  const membership = await WeddingMember.findOne({ userId: user!._id }).lean();
+  return membership!._id.toString();
+}
+
+/** `POST /api/wedding/leave` as the given account. */
+export function leave(
+  cookie: string | undefined,
+  body: Record<string, unknown>,
+  options: { origin?: string | null } = {},
+) {
+  return leaveRoute(
+    jsonRequest("/api/wedding/leave", body, { cookie, ...options }),
+  );
+}
+
+/** `GET /api/wedding/removal-impact` as the given account. */
+export function removalImpact(cookie: string | undefined) {
+  return removalImpactRoute(getRequest("/api/wedding/removal-impact", cookie));
+}
+
+/** `POST /api/wedding/archive` as the given account. */
+export function archive(
+  cookie: string | undefined,
+  body: Record<string, unknown>,
+  options: { origin?: string | null } = {},
+) {
+  return archiveRoute(
+    jsonRequest("/api/wedding/archive", body, { cookie, ...options }),
+  );
+}
+
+/** Reads the removal impact and returns its revision, failing loudly. */
+export async function reviewedRevision(cookie: string) {
+  const response = await removalImpact(cookie);
+  if (response.status !== 200) throw new Error(`impact: ${response.status}`);
+  return ((await response.json()) as { data: { revision: string } }).data
+    .revision;
 }

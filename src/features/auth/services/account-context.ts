@@ -7,7 +7,12 @@ import type { UserFields } from "../models/user";
 
 export type AccountContext = {
   user: { id: string; fullName: string; email: string; emailVerified: boolean };
-  membership: { weddingId: string; role: "admin" | "manager" } | null;
+  /** `id` is what `POST /api/wedding/leave` expects as `membershipId`. */
+  membership: {
+    id: string;
+    weddingId: string;
+    role: "admin" | "manager";
+  } | null;
   nextPath: string;
 };
 
@@ -31,6 +36,7 @@ export async function getAccountContext(
     },
     membership: current
       ? {
+          id: current.membership._id.toString(),
           weddingId: current.wedding._id.toString(),
           role: current.membership.role,
         }

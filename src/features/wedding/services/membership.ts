@@ -10,6 +10,10 @@ import {
   type WeddingMemberRecord,
 } from "../models/wedding-member";
 
+/** The caller has no current membership, or its wedding was removed. */
+export const noWedding = () =>
+  new ApiError(404, "NO_WEDDING", "You don't have a wedding yet.");
+
 export type CurrentMembership = {
   membership: WeddingMemberRecord;
   wedding: WeddingRecord;
@@ -47,9 +51,7 @@ export async function requireOrganizer(
 ): Promise<CurrentMembership & { session: Session }> {
   const session = await requireSession(request);
   const current = await getCurrentMembership(session.user._id);
-  if (!current) {
-    throw new ApiError(404, "NO_WEDDING", "You don't have a wedding yet.");
-  }
+  if (!current) throw noWedding();
   if (options.role === "admin" && current.membership.role !== "admin") {
     throw new ApiError(403, "FORBIDDEN", "Only a wedding admin can do this.");
   }

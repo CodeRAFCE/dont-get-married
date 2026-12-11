@@ -254,6 +254,8 @@ Generate random high-entropy email tokens; only hashes persist. Consume an unexp
 | `removalImpactRevision` | Integer | R | Default 0. In the same transaction, increment on changes to membership or any affected record set included in removal review. |
 | `accessRevision` | Integer | R | Default 0; guard for event/guest/settings changes where necessary |
 
+**Revision bumps (implemented December 2026).** Accepting an invitation, leaving and archiving bump both `membershipRevision` and `removalImpactRevision` as the first write of their transaction. Event create and archive (EVT) and organizer removal or role changes must bump `removalImpactRevision` too when they ship. Creating a wedding starts both at 0; editing wedding details and sending invitations change neither.
+
 **Indexes:** unique partial `{slug:1}` for strings. The embedded settings below do not require separate collections. The creator is added to `weddingMembers` atomically with wedding creation. D-01 permits any verified user without an active membership to create.
 
 #### Embedded wedding settings

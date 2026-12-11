@@ -57,7 +57,7 @@ async function settle(user: SessionUser, ref: InvitationRef, error: unknown) {
  * Joins the invited wedding (FR-ORG-003). The checks are repeated at write
  * time: the invitation is accepted only while it is still pending, unexpired
  * and addressed to the caller, in the same transaction as the membership,
- * the membership revision and the activity record. The unique index on the
+ * the membership and removal-impact revisions and the activity record. The unique index on the
  * member's user keeps an account in one wedding. Accepting a wedding the
  * caller already belongs to succeeds without changing anything, and another
  * wedding's membership is a 409: joining never leaves a wedding.
@@ -96,7 +96,7 @@ export async function acceptInvitation(user: SessionUser, ref: InvitationRef) {
 
       const guarded = await Wedding.updateOne(
         { _id: wedding._id, status: "active" },
-        { $inc: { membershipRevision: 1 } },
+        { $inc: { membershipRevision: 1, removalImpactRevision: 1 } },
         { session },
       );
       if (!guarded.modifiedCount) throw new InvitationChanged();
