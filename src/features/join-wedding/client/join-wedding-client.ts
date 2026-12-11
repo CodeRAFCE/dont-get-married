@@ -8,15 +8,14 @@ import type {
 } from "../types";
 
 /**
- * Browser client for the organizer-invitation APIs in docs/API-DESIGN.md §3.
- * Only the list exists today. Preview and accept follow the proposed shapes
- * below until those routes ship, so the screens need no change then:
+ * Browser client for the organizer-invitation APIs in docs/API-DESIGN.md §3:
  *
  * - `POST /api/organizer-invitations/preview` with `{ token }` or
  *   `{ inviteId }` → `{ data: { invitation, eligibility } }`, where
  *   `eligibility` is `canAccept`, `alreadyJoined` or `mustDepart`.
  * - `POST /api/organizer-invitations/accept` with the same reference and
- *   `accept: true` → `{ data: { membership: { role }, nextPath } }`.
+ *   `confirm: true` → `{ data: { membership: { role }, nextPath } }`.
+ *   Another wedding's membership answers 409 `ALREADY_WEDDING_MEMBER`.
  * - An unusable invitation answers with one of the `UNAVAILABLE_CODES`.
  */
 
@@ -35,7 +34,6 @@ const UNAVAILABLE_CODES: Record<string, UnavailableReason> = {
   INVITATION_REVOKED: "revoked",
   INVITATION_EMAIL_MISMATCH: "wrongEmail",
   INVITATION_NOT_FOUND: "invalid",
-  ALREADY_JOINED: "alreadyJoined",
 };
 
 function record(value: unknown): Record<string, unknown> {
@@ -186,7 +184,7 @@ export function acceptInvitation(ref: InvitationRef) {
   return request(
     "POST",
     "/api/organizer-invitations/accept",
-    { ...ref, accept: true },
+    { ...ref, confirm: true },
     (data): Accepted => {
       const item = record(data);
       return {

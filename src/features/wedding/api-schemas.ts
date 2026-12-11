@@ -20,6 +20,7 @@ const MESSAGES = {
   timezoneInvalid: "Choose a valid time zone.",
   role: "Choose admin or manager.",
   coverUnavailable: "Cover photos aren’t available yet.",
+  confirmRequired: "Please confirm you want to accept this invitation.",
 } as const;
 
 const tooLong = (max: number) => ({ error: `Use ${max} characters or fewer.` });
@@ -106,6 +107,28 @@ export const listInvitationsQuerySchema = z.object({
   cursor: z.string().min(1).max(200).optional(),
 });
 
+/** `POST /api/organizer-invitations/preview` */
+const previewByToken = z.strictObject({
+  token: z.string().min(1).max(200),
+});
+const previewById = z.strictObject({
+  inviteId: z.string().min(1).max(200),
+});
+export const previewInvitationSchema = z.union([previewByToken, previewById]);
+
+/** `POST /api/organizer-invitations/accept` */
+const acceptByToken = z.strictObject({
+  token: z.string().min(1).max(200),
+  confirm: z.literal(true, { error: MESSAGES.confirmRequired }),
+});
+const acceptById = z.strictObject({
+  inviteId: z.string().min(1).max(200),
+  confirm: z.literal(true, { error: MESSAGES.confirmRequired }),
+});
+export const acceptInvitationSchema = z.union([acceptByToken, acceptById]);
+
 export type CreateWeddingInput = z.infer<typeof createWeddingSchema>;
 export type UpdateWeddingInput = z.infer<typeof updateWeddingSchema>;
 export type SendInvitationInput = z.infer<typeof sendInvitationSchema>;
+export type PreviewInvitationInput = z.infer<typeof previewInvitationSchema>;
+export type AcceptInvitationInput = z.infer<typeof acceptInvitationSchema>;

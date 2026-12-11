@@ -1,5 +1,10 @@
 import "server-only";
-import mongoose, { Schema, type InferSchemaType, type Model } from "mongoose";
+import mongoose, {
+  Schema,
+  type InferSchemaType,
+  type Model,
+  type Types,
+} from "mongoose";
 import { INVITE_STATUSES, ORGANIZER_ROLES } from "../constants";
 
 /**
@@ -51,6 +56,13 @@ organizerInviteSchema.index({ weddingId: 1, createdAt: -1 });
 export type OrganizerInviteFields = InferSchemaType<
   typeof organizerInviteSchema
 >;
+
+/** An invitation as read back from MongoDB with `.lean()`. */
+export type OrganizerInviteRecord = OrganizerInviteFields & {
+  _id: Types.ObjectId;
+  createdAt: Date;
+  updatedAt: Date;
+};
 
 export const OrganizerInvite: Model<OrganizerInviteFields> =
   (mongoose.models.OrganizerInvite as

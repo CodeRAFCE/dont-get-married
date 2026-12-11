@@ -63,7 +63,7 @@ describe("POST /api/organizer-invitations", () => {
 
     const message = outbox.findLast((item) => item.to === "Priya@Example.com");
     expect(message?.text).toContain("/join-wedding?token=");
-    expect(message?.text).toContain("Priya Sharma");
+    expect(message?.text).toContain("Rahul Sharma");
 
     // Only the digest is stored, never the emailed token.
     const token = latestTokenFor("Priya@Example.com");
@@ -217,8 +217,12 @@ describe("GET /api/account/organizer-invitations", () => {
         id: expect.any(String),
         role: "admin",
         expiresAt: expect.any(String),
-        wedding: { coupleLabel: "Rahul & Priya" },
-        invitedBy: { fullName: "Priya Sharma" },
+        createdAt: expect.any(String),
+        wedding: {
+          coupleLabel: "Rahul & Priya",
+          weddingDate: expect.any(String),
+        },
+        invitedBy: { fullName: "Rahul Sharma" },
       },
     ]);
     expect(meta).toEqual({ limit: 25, nextCursor: null, hasMore: false });

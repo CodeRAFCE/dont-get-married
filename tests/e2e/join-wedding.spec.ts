@@ -4,7 +4,8 @@ import account from "./support/e2e-account.json";
 /**
  * Sign-in is real (the e2e server seeds one organizer without a wedding).
  * The invitation list, preview and accept replies are simulated with
- * `page.route`, because preview and accept are not built yet.
+ * `page.route` in the shapes the real APIs return (covered by the
+ * organizer-invitation integration tests), so every state can be reached.
  */
 
 const LIST = "**/api/account/organizer-invitations";
@@ -101,6 +102,10 @@ test.describe("signed in", () => {
     await mockList(page, [ANANYA, MEERA]);
     let attempts = 0;
     await page.route(ACCEPT, (route) => {
+      expect(route.request().postDataJSON()).toEqual({
+        inviteId: "inv-ak",
+        confirm: true,
+      });
       attempts += 1;
       return attempts === 1
         ? json(route, 500, {})
@@ -191,6 +196,26 @@ test.describe("signed in", () => {
     ).toBeVisible();
     await expect(
       page.getByRole("button", { name: "Log in with the invited email" }),
+    ).toBeVisible();
+  });
+
+  test("explains a link to a wedding the account already joined", async ({
+    page,
+  }) => {
+    await mockList(page, []);
+    await page.route(PREVIEW, (route) =>
+      json(route, 200, {
+        data: { eligibility: "alreadyJoined", invitation: ANANYA },
+      }),
+    );
+    await page.goto("/join-wedding?entry=email&token=used");
+    await expect(
+      heading(page, "You're already part of this wedding"),
+    ).toBeVisible();
+    await expect(
+      page.getByText("You joined Ananya & Kabir's wedding earlier", {
+        exact: false,
+      }),
     ).toBeVisible();
   });
 

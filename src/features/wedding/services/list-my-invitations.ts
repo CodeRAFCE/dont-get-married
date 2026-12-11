@@ -8,7 +8,7 @@ import { ApiError } from "@/lib/http/responses";
 import { OrganizerInvite } from "../models/organizer-invite";
 import { Wedding } from "../models/wedding";
 import { WeddingMember } from "../models/wedding-member";
-import { coupleLabel } from "../title";
+import { toInvitationDto } from "./invitation-dto";
 
 type InviteRow = {
   _id: Types.ObjectId;
@@ -36,8 +36,8 @@ function decodeCursor(cursor: string) {
 /**
  * Pending, unexpired organizer invitations for the caller's verified email,
  * newest first. Invitations to archived weddings and to the caller's own
- * wedding are left out, and so are the details of anything else: each item
- * carries only the couple's label, the role and who invited them.
+ * wedding are left out. Each item carries the couple's label, the wedding
+ * date and place, the role, who invited them and when.
  */
 export async function listMyInvitations(
   user: SessionUser,
@@ -53,7 +53,14 @@ export async function listMyInvitations(
     .select("weddingId")
     .lean<{ weddingId: Types.ObjectId }>();
   const rows = await OrganizerInvite.aggregate<
-    InviteRow & { wedding: { partnerOneName: string; partnerTwoName: string } }
+    InviteRow & {
+      wedding: {
+        partnerOneName: string;
+        partnerTwoName: string;
+        weddingDate: string;
+        location?: string;
+      };
+    }
   >([
     {
       $match: {
@@ -79,7 +86,14 @@ export async function listMyInvitations(
         foreignField: "_id",
         pipeline: [
           { $match: { status: "active" } },
-          { $project: { partnerOneName: 1, partnerTwoName: 1 } },
+          {
+            $project: {
+              partnerOneName: 1,
+              partnerTwoName: 1,
+              weddingDate: 1,
+              location: 1,
+            },
+          },
         ],
         as: "wedding",
       },
@@ -108,15 +122,13 @@ export async function listMyInvitations(
     inviters.map((item) => [item._id.toString(), item]),
   );
 
-  const items = page.map((row) => ({
-    id: row._id.toString(),
-    role: row.role,
-    expiresAt: row.expiresAt.toISOString(),
-    wedding: { coupleLabel: coupleLabel(row.wedding) },
-    invitedBy: {
-      fullName: inviterById.get(row.invitedByUserId.toString())?.fullName ?? "",
-    },
-  }));
+  const items = page.map((row) =>
+    toInvitationDto(
+      row,
+      row.wedding,
+      inviterById.get(row.invitedByUserId.toString())?.fullName ?? "",
+    ),
+  );
 
   return {
     items,

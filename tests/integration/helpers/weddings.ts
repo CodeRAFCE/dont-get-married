@@ -3,6 +3,8 @@ import {
   POST as createWeddingRoute,
 } from "@/app/api/wedding/route";
 import { POST as inviteRoute } from "@/app/api/organizer-invitations/route";
+import { POST as previewRoute } from "@/app/api/organizer-invitations/preview/route";
+import { POST as acceptRoute } from "@/app/api/organizer-invitations/accept/route";
 import { GET as listInvitationsRoute } from "@/app/api/account/organizer-invitations/route";
 import { User } from "@/features/auth/models/user";
 import { WeddingMember } from "@/features/wedding/models/wedding-member";
@@ -88,4 +90,24 @@ export async function signedInManager(email: string, adminEmail: string) {
     joinedAt: new Date(),
   });
   return cookie;
+}
+
+/** `POST /api/organizer-invitations/preview` as the given account. */
+export function preview(
+  cookie: string | undefined,
+  body: { token?: string; inviteId?: string },
+) {
+  return previewRoute(
+    jsonRequest("/api/organizer-invitations/preview", body, { cookie }),
+  );
+}
+
+/** `POST /api/organizer-invitations/accept` as the given account. */
+export function accept(
+  cookie: string | undefined,
+  body: { token?: string; inviteId?: string; confirm?: boolean },
+) {
+  return acceptRoute(
+    jsonRequest("/api/organizer-invitations/accept", body, { cookie }),
+  );
 }
