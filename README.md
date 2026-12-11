@@ -47,12 +47,11 @@ npm run test:e2e
 
 ## Project layout
 
-- `src/app` holds pages, layouts and future API route handlers. The auth, organizer and guest groups document where their routes belong.
-- `src/features` is for feature-specific UI, validation, services and data access. Add modules as their release needs them.
-- `src/components/ui` holds shadcn/ui primitives. The theme in `src/app/globals.css` maps the Contemporary Rosé palette, semantic states and typography to Tailwind utilities. Fonts are served by the application.
-- `src/lib/database/connect.ts` is the shared server-only Mongoose connection helper.
-- `tests/unit` and `tests/e2e` hold the Vitest and Playwright smoke tests.
+- `src/app` holds pages, layouts and API route handlers.
+- `src/features` holds feature UI, validation, services and data access.
+- `src/components` and `src/lib` hold code shared across features. The theme in `src/app/globals.css` maps the Contemporary Rosé palette, semantic states and typography to Tailwind utilities.
+- `tests/unit`, `tests/integration` and `tests/e2e` hold the Vitest and Playwright tests.
 
-See [AGENTS.md](AGENTS.md) for the approved product, architecture, implementation and design references.
+[AGENTS.md](AGENTS.md) has the engineering rules and links to the product, architecture and design references.
 
 To add a shadcn/ui primitive when a feature needs it, run `npx shadcn@4.24.1 add <component>` and review the generated styles against the MMM theme.
