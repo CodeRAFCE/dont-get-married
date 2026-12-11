@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Last updated | 11 December 2026 |
-| Branch | `feat/wedding-onboarding`, pushed. Slice 2 is on `feat/leave-archive-wedding-apis`, branched from it, local only |
-| Current slice | 2: leave wedding and remove (archive) wedding APIs, committed; the owner's manual negative cases are still to run. Next: slice 3 |
+| Branch | `feat/wedding-onboarding`, pushed |
+| Current slice | 2: leave wedding and remove (archive) wedding APIs, committed and manually tested. Next: slice 3 |
 
 This is the working file for work in progress: the roadmap, the current slice, open decisions and local setup. [PROJECT-STATUS.md](PROJECT-STATUS.md) records what is finished. The workflow, task sizes and Definition of done are in [AGENTS.md](../AGENTS.md).
 
@@ -18,7 +18,7 @@ When a slice is committed, mark it in the roadmap and replace **Current slice** 
 |---|---|---|---|
 | 0 | Join a wedding UI (`/join-wedding`) | ✅ Committed (`e77201e`) | Manual testing in progress, below. |
 | 1 | ORG: preview and accept invitation APIs | ✅ Committed (`771c96f`) | Manual testing in progress, below. |
-| 2 | ORG: leave wedding and remove (archive) wedding APIs | ✅ Committed | `POST /wedding/leave`, `GET /wedding/removal-impact`, `POST /wedding/archive`. Backend only: no departure screen designs yet. Manual testing to run, below. |
+| 2 | ORG: leave wedding and remove (archive) wedding APIs | ✅ Committed (`e65d0db`) | `POST /wedding/leave`, `GET /wedding/removal-impact`, `POST /wedding/archive`. Backend only: no departure screen designs yet. Manual testing passed on 11 December. |
 | 3 | Turn on organizer invitations | ⬜ | Set `ORGANIZER_INVITATIONS_AVAILABLE = true`, run the 4 flag-gated onboarding e2e tests and add a real end-to-end invite → accept test. |
 | 4 | ~~Shared refactor~~ | Folded | Under AGENTS.md, a component moves to `src/components` in the slice that next reuses it. Candidates: `OnboardingHeader`, `FormNote`, `RoleChip` / `RoleBadge`, the heading block, `BusyButton` / `SubmitButton`. |
 | 5 | Media uploads and cover photos | ⬜ | Storage decision first. Approval needed before any cloud resource. |
@@ -63,7 +63,7 @@ To test expiry or withdrawal by hand, change the invitation's `expiresAt` or `st
 
 **Tier L** (membership invariants, concurrency, destructive action). Built by Claude, backend only: there are no departure or removal screen designs, so no UI is built and the join page's "Manage current membership" link is unchanged. Sources: PRD-V0.1 FR-WED-005, FR-ORG-004/005, the membership table under ORG, AC-10-06/07/10/16; API-DESIGN §1.3, §3; DATABASE-DESIGN §3.4–3.6, §5; Master PRD §3.1, D-07a.
 
-**Status: built and committed on 11 December 2026.** The plan and the four decisions at the end were approved as written. All checks pass with the flag `false`. Next: the owner runs the manual negative cases below; this section then gives way to slice 3.
+**Status: built and committed on 11 December 2026.** The plan and the four decisions at the end were approved as written. All checks pass with the flag `false`. On 11 December Claude ran the five manual cases below and 77 further negative checks over HTTP against the dev server (throwaway database, email off): no bugs found. The same day all five cases passed again in Chrome on localhost:3000 with two real accounts. Open: the "invalid link" screen tells a former member their used link "may be incomplete"; reword when that page is next touched. This section now gives way to slice 3.
 
 ### Contract
 
