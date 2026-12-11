@@ -1,67 +1,47 @@
 # Make My Marriage engineering guide
 
-- Use MongoDB Atlas Free (M0) and AWS Free Tier resources where available. Check quotas and expected usage before choosing infrastructure. Obtain approval before introducing paid services or provisioning cloud resources.
+These instructions apply to every coding agent in this repository. **Requirements** are mandatory. **Guidelines** are defaults: depart from one when it makes the code clearer, and say why in the hand-off.
 
-- Read the [Master PRD](docs/MASTER-PRD.md) and the release-specific PRD in `docs/` before implementing a feature. Start with [V0.1 Foundation](docs/PRD-V0.1-Foundation.md).
-- Follow the [system architecture](docs/SYSTEM-ARCHITECTURE.md), [API contracts](docs/API-DESIGN.md), [database design](docs/DATABASE-DESIGN.md) and [design guidelines](docs/DESIGN.md). Raise open product decisions before implementing behavior that depends on them.
-- Keep route entry points in `src/app`, feature code in `src/features` and shared UI in `src/components/ui`. Keep MongoDB and secrets on the server and enforce wedding and resource scope at protected server entry points and services.
-- Follow the setup and validation commands in [README.md](README.md).
+Setup and check commands are in [README.md](README.md).
 
-## Frontend code structure
+## Requirements
 
-Write modular, readable UI. Use `src/features/landing` as the reference layout.
+- **Security and scope.** Keep MongoDB and secrets on the server. Enforce authentication, authorization and wedding and resource scope at protected server entry points and services. Preserve the business invariants in the PRDs.
+- **Contracts.** The [system architecture](docs/SYSTEM-ARCHITECTURE.md), [API contracts](docs/API-DESIGN.md), [database design](docs/DATABASE-DESIGN.md), [design guidelines](docs/DESIGN.md) and release PRDs in `docs/` are authoritative. Never invent an endpoint, response shape, error code or CSS class; if something you need doesn't exist, stop and ask. Raise open product decisions before building behaviour that depends on them. When a contract changes, update its doc in the same change.
+- **Real data and real endpoints.** No mockup data in product code: user data comes from the server or the session. The UI calls only endpoints that exist on the branch. Playwright may intercept real endpoints to simulate failures, never to stand in for missing ones.
+- **Cost.** Use MongoDB Atlas Free (M0) and AWS Free Tier where available. Get approval before adding paid services or provisioning cloud resources.
+- **Verification.** Before a completed slice is committed, run `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm test`, `npm run build` and then `npm run test:e2e` (e2e serves the latest build). Keep security, authorization, integration and regression tests for the behaviour you change. Report pass or fail and paste only failures.
+- **Git safety.** Keep `main` deployable. Get explicit approval before committing, pushing, merging, deleting branches or rewriting history.
 
-```text
-src/features/<feature>/
-├── <feature>-page.tsx        # entry component: composes sections only
-├── <feature>.module.css      # tokens and primitives shared across the feature
-├── constants.ts              # shared ids, anchors and media queries
-├── <content>.ts              # typed copy lists and sample data
-├── components/               # pieces reused within the feature
-└── <group>/                  # one folder per UI area, such as sections/ or previews/
-    ├── <name>.tsx
-    └── <name>.module.css
-```
+## Guidelines
 
-- Keep `src/app` route files thin. They export metadata and render one feature entry component.
-- Put one component per file, named in kebab-case after the exported PascalCase component. Split a component when it mixes unrelated concerns or grows past roughly 150 lines. Keep folders one level deep inside a feature.
-- Entry components compose sections. Do not write section markup inline in them.
-- Turn repeated markup into a props-driven component instead of copying it.
-- Keep lists of copy and sample data in typed `.ts` files, not inside JSX. Drive variations such as statuses and optional content from data fields, never from array positions like `index === 2`.
-- Define each shared identifier once, such as element ids, anchors and breakpoints, in `constants.ts`. When CSS must repeat a value, add a comment on both sides naming the counterpart.
-- Co-locate a CSS Module named after each component. Use the feature-level stylesheet only for tokens and primitives used by several components.
-- Never style another component's internals from your stylesheet. Pass a `className` prop for placement, and avoid descendant and tag selectors that cross component boundaries.
-- Use Tailwind utilities for one-off spacing and design tokens. When an arbitrary value repeats, add a variant to the shared primitive instead, such as a `Button` size.
-- Combine classes with `cn()` from `@/lib/utils`, not template strings.
-- Prefer explicit union props such as `intent="login"` over boolean flags that change several behaviors.
-- Add `"use client"` only to the smallest component that needs state, effects or browser APIs. Keep static sections as server components.
-- Put design-system primitives in `src/components/ui` and brand assets such as the logo in `src/components/brand`. Promote feature code to `src/components` only when a second feature needs it.
-- For refactors that should not change the UI, verify with the e2e suite and a before-and-after screenshot comparison.
+Keep it simple. Build only what is requested and in the approved design: no speculative props, variants, hidden UI, feature flags for unfinished work, or layers without a concrete need. Reuse before creating. Don't refactor unrelated code. Don't create files only to satisfy a convention, and don't trade maintainability for a lower file count.
 
-## Git workflow
+### Workflow
 
-- Keep `main` stable and ready for deployment.
-- Use feature-based branches with lowercase, hyphenated names. Use one of these prefixes: `feat/`, `fix/`, `refactor/`, `chore/`, `docs/`, `test/`, `style/`, or `perf/`.
-- Follow Conventional Commits for commit messages.
-- Prefer small, meaningful changes within a feature branch. Keep related UI sections on the same branch.
-- Run applicable validation checks before merging.
-- Obtain explicit user approval before committing, pushing, merging, deleting branches, or modifying Git history.
+1. **Size the task by its actual complexity and risk.** S: small and low risk. M: moderate, such as an endpoint or a screen. L: high risk or architectural, such as permission rules, invariants, concurrency, money or data migrations.
+2. **Read only what the task needs:** the PRD requirement, the API and database sections, the design file and the nearby code. V0.2+ material isn't required reading until its release starts.
+3. **Plan in proportion.** S: state the change. M: list the expected files and why each new one is needed. L: write a plan in `docs/PLAN.md` with the contract, error cases and security rules. If a task needs more than 15 new files, explain why, propose a simpler option where feasible and wait for approval. This is a review checkpoint, not a file limit.
+4. **Build the backend first, or with the UI in the same slice.** Build screens only from approved designs in `design/`; without one, build the backend and ask.
+5. **Test in proportion.** While working, run targeted checks (typecheck, lint, affected tests) instead of repeating unrelated slow suites. M adds an integration test per new endpoint (success, validation, auth, permission) and Playwright coverage for new user-visible states. L adds negative, race and security cases, and the owner tests negative cases by hand. For screens, check loading, empty, error and permission states at mobile and desktop widths.
+6. **Hand off one reviewable slice** with the files changed, check results, and assumptions and open questions, naming the file each one lives in. Track work in `docs/PLAN.md`; update `docs/PROJECT-STATUS.md` when a feature is finished.
 
-## Commit conventions
+### Code organization
 
-Follow Conventional Commits using `<type>(<scope>): <description>`.
+- Keep `src/app` route files thin: metadata, session checks and initial data loading, then one feature entry component. Account pages go in `(auth)`, organizer pages in `(organizer)` and guest capability routes in `(guest)`. Prefer loading initial data on the server and calling APIs from the browser for mutations and refreshes, unless there is a reason not to.
+- Put feature code in `src/features/<feature>/`, starting from a `<feature>-page.tsx` entry component. Add `constants.ts`, `copy.ts`, `types.ts`, `client/`, `hooks/` or subfolders only when they earn their place, and prefer a shallow structure.
+- Split files by responsibility, cohesion, readability and genuine reuse. Closely related small components may share a file. About 200 lines is a prompt to reconsider, not a limit.
+- Share code that is genuinely reusable. Search `src/components`, `src/lib` and other features first; when a second feature needs a component, move it to `src/components` in that change. Don't build a generic abstraction for code that is only superficially similar. Primitives live in `src/components/ui` and brand assets in `src/components/brand`.
+- Style with Tailwind utilities and theme tokens. Use a CSS Module for keyframes, complex selectors, data-attribute variants or long rule sets; one module may serve several components. Keep shared animations and type styles in `globals.css` or a shared primitive. Never style another component's internals; pass `className`. Turn a repeated arbitrary value into a primitive variant. Combine classes with `cn()` from `@/lib/utils`.
+- Keep lists of copy and sample data in typed `.ts` files and single strings in the JSX. Drive variations from data fields, never array positions. Use `constants.ts` for identifiers shared across files, and `ROUTES` for paths.
+- Prefer explicit union props to boolean flags. Add `"use client"` only to the smallest component that needs it.
+- Share browser fetch plumbing instead of copying it into each feature client, and reuse the server's response types.
+- Verify refactors that should not change the UI with e2e and before-and-after screenshots.
 
-- Supported types are `feat`, `fix`, `refactor`, `style`, `docs`, `test`, `chore`, `perf`, `build`, `ci`, and `revert`.
-- Use a meaningful feature or module scope such as `landing`, `auth`, `onboarding`, `dashboard`, `ui`, `db`, `api`, `deps`, or `config`.
-- Write subjects in lowercase and use the imperative mood. Prefer subjects under 72 characters and omit the final period.
-- Keep each commit focused on one logical change. Add a body when additional technical context is necessary.
-- Suggest commit messages that describe the actual changes. Obtain explicit user approval before committing, pushing, or merging.
+### Git conventions
 
-Example commit subject
-
-```text
-feat(landing): implement responsive hero section
-```
+- Branch per change with a lowercase, hyphenated name and one of these prefixes: `feat/`, `fix/`, `refactor/`, `chore/`, `docs/`, `test/`, `style/`, `perf/`.
+- Commit with Conventional Commits, `<type>(<scope>): <description>`, such as `feat(landing): implement responsive hero section`. Types: `feat`, `fix`, `refactor`, `style`, `docs`, `test`, `chore`, `perf`, `build`, `ci`, `revert`. Use a feature or module scope such as `auth`, `onboarding`, `api`, `db` or `config`. Write a lowercase, imperative subject under 72 characters with no final period. Keep each commit to one logical change and add a body when context helps.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
