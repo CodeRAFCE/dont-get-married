@@ -1,8 +1,5 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
-import {
-  COVER_UPLOADS_AVAILABLE,
-  ORGANIZER_INVITATIONS_AVAILABLE,
-} from "../../src/features/wedding/constants";
+import { COVER_UPLOADS_AVAILABLE } from "../../src/features/wedding/constants";
 import account from "./support/e2e-account.json";
 
 /**
@@ -191,9 +188,9 @@ test("offers a pending invitation instead of the generic join hint", async ({
   });
   await expect(hint).toContainText("You're invited to Meera & Arjun's wedding");
   await expect(hint).toContainText("Meera Kapoor invited you as a manager.");
-  await expect(hint.getByRole("link", { name: "View invitation" })).toHaveCount(
-    0,
-  );
+  await expect(
+    hint.getByRole("link", { name: "View invitation" }),
+  ).toHaveAttribute("href", "/join-wedding?invite=inv-1");
   await expect(page.getByText("Joining an existing wedding?")).toHaveCount(0);
 });
 
@@ -295,9 +292,7 @@ test("checks, uploads, replaces and removes the cover photo", async ({
   await expect(page.getByText("Drag a photo here")).toBeVisible();
 });
 
-test("can finish onboarding while covers and invitations are unavailable", async ({
-  page,
-}) => {
+test("can finish onboarding while covers are unavailable", async ({ page }) => {
   await mockApis(page);
   await page.goto("/onboarding");
   await createWedding(page);
@@ -312,28 +307,31 @@ test("can finish onboarding while covers and invitations are unavailable", async
   }
   await page.getByRole("button", { name: "Skip for now" }).click();
   await expect(
-    page.getByText("Organizer invitations are temporarily unavailable.", {
-      exact: false,
+    page.getByRole("heading", { level: 1, name: "Better together." }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Skip for now" }).click();
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Bring your loved ones closer.",
     }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Send invitation" }),
-  ).toHaveCount(0);
-  await page.getByRole("button", { name: "Skip for now" }).click();
-  await expect(page.getByRole("button", { name: "Add email" })).toHaveCount(0);
   await page.getByRole("button", { name: "Skip for now" }).click();
   await expect(page.getByText("Your wedding space is ready")).toBeVisible();
 });
 
-test.describe("invitation delivery when joining is available", () => {
-  test.skip(!ORGANIZER_INVITATIONS_AVAILABLE, "Waiting for the joining API");
+test.describe("invitation delivery", () => {
   test("invites the partner and handles duplicates and failed emails", async ({
     page,
   }) => {
     await mockApis(page);
     await page.goto("/onboarding");
     await createWedding(page);
-    await page.getByRole("button", { name: "Continue" }).click();
+    await page
+      .getByRole("button", {
+        name: COVER_UPLOADS_AVAILABLE ? "Continue" : "Skip for now",
+      })
+      .click();
     await expect(
       page.getByRole("heading", { level: 1, name: "Better together." }),
     ).toBeVisible();

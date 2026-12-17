@@ -10,7 +10,7 @@ export default defineConfig({
   use: { baseURL },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    // Production build on an in-memory database with one seeded organizer.
+    // Production build on an in-memory replica set with seeded organizers.
     command: `node tests/e2e/support/server.mjs ${host} ${port}`,
     url: baseURL,
   },

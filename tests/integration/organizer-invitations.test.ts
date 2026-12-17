@@ -20,31 +20,15 @@ import {
   signedInManager,
 } from "./helpers/weddings";
 
-const availability = vi.hoisted(() => ({ enabled: true }));
-vi.mock("@/features/wedding/constants", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/features/wedding/constants")>()),
-  get ORGANIZER_INVITATIONS_AVAILABLE() {
-    return availability.enabled;
-  },
-}));
 setupTestDatabase();
 
 afterEach(() => {
-  availability.enabled = true;
   vi.useRealTimers();
 });
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 describe("POST /api/organizer-invitations", () => {
-  it("holds invitations until joining is available", async () => {
-    availability.enabled = false;
-    const admin = await signedInAdmin("rahul@example.com");
-    const before = outbox.length;
-    expect((await invite(admin, "priya@example.com")).status).toBe(503);
-    expect(await OrganizerInvite.countDocuments()).toBe(0);
-    expect(outbox).toHaveLength(before);
-  });
   it("saves the invitation and emails a link that works for seven days", async () => {
     const cookie = await signedInAdmin("rahul@example.com");
     vi.useFakeTimers({ toFake: ["Date"], now: new Date() });
@@ -85,14 +69,6 @@ describe("POST /api/organizer-invitations", () => {
     expect(await OrganizerInvite.countDocuments()).toBe(1);
   });
 
-  it("holds invitations until joining is available", async () => {
-    availability.enabled = false;
-    const admin = await signedInAdmin("rahul@example.com");
-    const before = outbox.length;
-    expect((await invite(admin, "priya@example.com")).status).toBe(503);
-    expect(await OrganizerInvite.countDocuments()).toBe(0);
-    expect(outbox).toHaveLength(before);
-  });
   it("saves the invitation when the email fails, and a retry replaces the link", async () => {
     const cookie = await signedInAdmin("rahul@example.com");
     failNextEmails(true);

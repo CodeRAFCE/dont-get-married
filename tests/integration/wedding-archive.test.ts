@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { ActivityLog } from "@/features/activity/models/activity-log";
 import { OrganizerInvite } from "@/features/wedding/models/organizer-invite";
 import { Wedding } from "@/features/wedding/models/wedding";
@@ -23,10 +23,6 @@ import {
   updateWedding,
 } from "./helpers/weddings";
 
-vi.mock("@/features/wedding/constants", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/features/wedding/constants")>()),
-  ORGANIZER_INVITATIONS_AVAILABLE: true,
-}));
 setupTestDatabase();
 
 /** Rahul's wedding with Priya as a second admin, through a real invitation. */

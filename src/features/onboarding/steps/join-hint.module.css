@@ -49,6 +49,7 @@
   color: var(--foreground);
   font-size: 0.90625rem;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .link {

@@ -34,6 +34,7 @@
   font-size: 1.75rem;
   font-weight: 500;
   line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 
 .date {

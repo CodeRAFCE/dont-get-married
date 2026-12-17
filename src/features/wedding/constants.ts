@@ -30,8 +30,5 @@ export const DEFAULT_TIMEZONE = "Asia/Kolkata";
 export const INVITATION_LIST_DEFAULT_LIMIT = 25;
 export const INVITATION_LIST_MAX_LIMIT = 100;
 
-/** Enable once recipients can preview and accept at /join-wedding. */
-export const ORGANIZER_INVITATIONS_AVAILABLE = false;
-
 /** Enable once `/api/media/uploads` exists and the wedding API accepts a cover. */
 export const COVER_UPLOADS_AVAILABLE = false;

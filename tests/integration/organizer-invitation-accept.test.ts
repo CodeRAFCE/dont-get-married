@@ -17,17 +17,9 @@ import {
   signedInAdmin,
 } from "./helpers/weddings";
 
-const availability = vi.hoisted(() => ({ enabled: true }));
-vi.mock("@/features/wedding/constants", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/features/wedding/constants")>()),
-  get ORGANIZER_INVITATIONS_AVAILABLE() {
-    return availability.enabled;
-  },
-}));
 setupTestDatabase();
 
 afterEach(() => {
-  availability.enabled = true;
   vi.useRealTimers();
   vi.restoreAllMocks();
 });

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { GET as me } from "@/app/api/auth/me/route";
 import { ActivityLog } from "@/features/activity/models/activity-log";
 import { User } from "@/features/auth/models/user";
@@ -18,10 +18,6 @@ import {
   updateWedding,
 } from "./helpers/weddings";
 
-vi.mock("@/features/wedding/constants", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/features/wedding/constants")>()),
-  ORGANIZER_INVITATIONS_AVAILABLE: true,
-}));
 setupTestDatabase();
 
 async function confirmLeave(cookie: string, email: string) {

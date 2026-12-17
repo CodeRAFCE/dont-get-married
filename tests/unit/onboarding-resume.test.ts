@@ -69,4 +69,22 @@ describe("wedding titles", () => {
       coupleLabel({ partnerOneName: "Rahul", partnerTwoName: "Priya" }),
     ).toBe("Rahul & Priya");
   });
+
+  it("keeps a derived title of exactly 120 characters whole", () => {
+    // 53 + " & " + 54 + "’s Wedding" = 120.
+    const title = defaultWeddingTitle("A".repeat(53), "B".repeat(54));
+    expect(title).toBe(`${"A".repeat(53)} & ${"B".repeat(54)}’s Wedding`);
+    expect(title).toHaveLength(120);
+  });
+
+  it("cuts longer derived titles to 120 characters", () => {
+    const name = "A".repeat(80);
+    expect(defaultWeddingTitle(name, name)).toBe(`${name} & ${"A".repeat(37)}`);
+  });
+
+  it("drops the space left at the end of a cut title", () => {
+    // The first 120 characters end with " & ", so the trailing space goes.
+    const first = "A".repeat(117);
+    expect(defaultWeddingTitle(first, "Priya")).toBe(`${first} &`);
+  });
 });

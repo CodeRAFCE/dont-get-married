@@ -13,7 +13,6 @@ export const runtime = "nodejs";
 /**
  * `POST /api/organizer-invitations/accept`
  * Accepts an organizer invitation for the signed-in user.
- * Not gated by ORGANIZER_INVITATIONS_AVAILABLE: no invitations can exist while sending is gated.
  */
 export function POST(request: NextRequest) {
   return handleRoute(async () => {

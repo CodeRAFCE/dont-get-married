@@ -44,6 +44,7 @@
 
 .names {
   font-size: clamp(2rem, 3vw, 2.5rem);
+  overflow-wrap: anywhere;
 }
 
 .line {
