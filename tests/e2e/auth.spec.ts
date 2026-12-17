@@ -148,7 +148,8 @@ test.describe("login", () => {
     const popupOpened = page.waitForEvent("popup");
     await page.getByRole("button", { name: "Continue with Google" }).click();
     const popup = await popupOpened;
-    await popup.waitForEvent("close");
+    // The popup reports and closes at once, sometimes before this line runs.
+    if (!popup.isClosed()) await popup.waitForEvent("close");
     await expect(
       page.getByText("We couldn't connect your Google account"),
     ).toBeVisible();
