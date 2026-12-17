@@ -5,7 +5,7 @@
 | Last updated | 17 December 2026 |
 | Current release | [V0.1 Platform Foundation](PRD-V0.1-Foundation.md) |
 | Latest merged feature | V0.1 AUTH ([PR #2](https://github.com/CodeRAFCE/dont-get-married/pull/2)) |
-| Overall state | Scaffold, landing page and AUTH are merged to `main`. On `feat/wedding-onboarding` (not yet merged), the wedding API, the onboarding wizard and the dashboard work end to end against MongoDB: an organizer can sign up, verify, create a wedding and land on a dashboard showing it. The join page, the invitation preview and accept APIs, and the leave and remove APIs are built and manually tested. Slice 3 turns on sending invitations; it is built and passed a manual run on 17 December 2026, but is not yet committed. Cover photos are hidden until a media API exists. No event API exists yet. |
+| Overall state | Scaffold, landing page and AUTH are merged to `main`. On `feat/wedding-onboarding` (not yet merged), the wedding API, the onboarding wizard and the dashboard work end to end against MongoDB: an organizer can sign up, verify, create a wedding and land on a dashboard showing it. The join page, the invitation preview and accept APIs, and the leave and remove APIs are built and manually tested. Sending invitations is on (commit `4023deb`, manually tested on 17 December 2026). Cover photos are hidden until a media API exists. No event API exists yet. |
 
 This file is the running record of what has shipped. Update it in the same branch as the work it describes (see [How to keep this file current](#how-to-keep-this-file-current)). Product scope lives in the [Master PRD](MASTER-PRD.md); this file tracks delivery against it.
 
@@ -20,7 +20,7 @@ This file is the running record of what has shipped. Update it in the same branc
 | Release | Theme | Status |
 |---|---|---|
 | Groundwork | Scaffold, design system, landing page, engineering guidelines | ✅ Done and merged to `main` (PR #1) |
-| [V0.1](PRD-V0.1-Foundation.md) | Platform Foundation: AUTH, WED, ORG, DASH, EVT | 🟡 In progress: AUTH merged in PR #2. On `feat/wedding-onboarding`, wedding creation and onboarding work end to end and the dashboard reads the real wedding. ORG joining, covers and EVT are next. |
+| [V0.1](PRD-V0.1-Foundation.md) | Platform Foundation: AUTH, WED, ORG, DASH, EVT | 🟡 In progress: AUTH merged in PR #2. On `feat/wedding-onboarding`, wedding creation and onboarding work end to end and the dashboard reads the real wedding, and organizer invitations and joining are built. Covers and EVT are next. |
 | [V0.2](PRD-V0.2-Planning.md) | Planning & Finances | ⬜ |
 | [V0.3](PRD-V0.3-Guests.md) | Guests & Invitations | ⬜ |
 | [V0.4](PRD-V0.4-Experience.md) | Digital Wedding Experience | ⬜ |
@@ -63,12 +63,12 @@ Requirement IDs are defined in the [V0.1 PRD](PRD-V0.1-Foundation.md).
 |---|---|---|---|
 | AUTH | Registration, email and Google sign-in, recovery and post-login routing | ✅ | On 9 December 2026, the project owner confirmed that email/password login and Google sign-up work on `feat/wedding-onboarding` with mailbox verification required. The 8 December manual run also covered email verification, password reset, logout, route protection and Google sign-in linking to an existing account. The initial AUTH implementation merged in [PR #2](https://github.com/CodeRAFCE/dont-get-married/pull/2). |
 | WED | Create or join one wedding, guided onboarding, settings | 🟡 | On `feat/wedding-onboarding`: `POST`/`PATCH /api/wedding`, wedding and membership models with the one-wedding limit, and the onboarding wizard connected to them, including resume after a refresh. Manually tested on 9 December 2026, including negative cases. Joining a wedding (`/join-wedding`) is built, and leaving and removing a wedding are built as APIs (see ORG). Not built: the settings page, leave and remove screens, and cover photos. See [WED onboarding](#wed-onboarding). |
-| ORG | Organizer invitations and the admin and manager roles | 🟡 | On `feat/wedding-onboarding`: sending (`POST /api/organizer-invitations`), the account's list, and preview and accept (`POST /api/organizer-invitations/preview` and `/accept`), with integration tests, plus the `/join-wedding` page. Leave and remove (`POST /api/wedding/leave`, `GET /api/wedding/removal-impact`, `POST /api/wedding/archive`) are built as APIs only, with no screens (commit `e65d0db`); on 11 December 2026 they passed a manual run over HTTP and in Chrome with two real accounts. Slice 3 removes the `ORGANIZER_INVITATIONS_AVAILABLE` switch, so sending is on and the wizard shows its invite forms; an e2e test covers invite, accept and the dashboard with real endpoints. It passed a manual run in Chrome on 17 December 2026 (see [Organizer invitations manual test](#organizer-invitations-manual-test-17-december-2026)) and is not yet committed. Revoke, role changes and the organizer list are not built. See [PLAN.md](PLAN.md). |
+| ORG | Organizer invitations and the admin and manager roles | 🟡 | On `feat/wedding-onboarding`: sending (`POST /api/organizer-invitations`), the account's list, and preview and accept (`POST /api/organizer-invitations/preview` and `/accept`), with integration tests, plus the `/join-wedding` page. Leave and remove (`POST /api/wedding/leave`, `GET /api/wedding/removal-impact`, `POST /api/wedding/archive`) are built as APIs only, with no screens (commit `e65d0db`); on 11 December 2026 they passed a manual run over HTTP and in Chrome with two real accounts. Sending is on: the `ORGANIZER_INVITATIONS_AVAILABLE` switch is gone and the wizard always shows its invite forms (commit `4023deb`). An e2e test covers invite, accept and the dashboard with real endpoints, and a manual run in Chrome passed on 17 December 2026 (see [Organizer invitations manual test](#organizer-invitations-manual-test-17-december-2026)). Revoke, role changes and the organizer list are not built. |
 | DASH | Wedding dashboard (countdown, events, next ceremony) | 🟡 | Workspace shell and new-wedding dashboard built. `loadDashboard()` reads the caller's real wedding and membership, so the header, date, location and countdown are live. Events and the next ceremony wait for EVT. See [DASH workspace shell](#dash-workspace-shell-and-dashboard). |
 | EVT | Create and manage ceremonies; stable event identities | ⬜ | Depends on WED. The dashboard has an empty placeholder panel and the sidebar links to `/events`, which does not exist yet. |
 | LOG | Activity recording (UI ships in V0.2) | ⬜ | Must start with the first mutating feature. |
 
-**Upcoming foundation work:** committing slice 3 (organizer invitations on), then merging `feat/wedding-onboarding`; after that, event models and authorization for the remaining wedding-scoped resources.
+**Upcoming foundation work:** merging `feat/wedding-onboarding`, then media, event models and authorization for the remaining wedding-scoped resources. See [Up next](#up-next).
 
 ### WED onboarding
 
@@ -104,7 +104,7 @@ Manual Chrome run against MongoDB Atlas and live Resend email, from sign-up to t
   - **Onboarding:** empty and whitespace-only names, past and too-distant dates, field limits, skipping ahead blocked, invalid cover file type and size, editing after creation, resume after a refresh, a second wedding refused with 409.
   - **Guards:** signed-out visitors redirected from `/dashboard` and `/onboarding`, `POST /api/wedding` answers 401 when signed out, signed-in visitors redirected from `/login` and `/register`, logout and the Back button.
 - **Open:**
-  - A title the API derives from long names is saved without the 120-character limit (a 133-character title was stored). Decided on 11 December 2026: cut it to 120. Slice 3 cuts derived titles to 120 characters; titles already saved are left as they are (see [PLAN.md](PLAN.md)).
+  - A title the API derives from long names is saved without the 120-character limit (a 133-character title was stored). Decided on 11 December 2026: cut it to 120. Derived titles are now cut to 120 characters (commit `4023deb`); titles already saved are left as they are.
   - Two simultaneous creates from the wizard were not tried by hand; the integration tests cover the one-wedding limit under concurrent requests.
 
 ### Organizer invitations manual test, 17 December 2026
@@ -251,7 +251,31 @@ Current automated coverage includes AUTH unit tests, integration tests for regis
 
 ## Up next
 
-The slice roadmap is in [PLAN.md](PLAN.md).
+Plans are written in Claude's plan mode when work starts, not in this repository. This list is the order of work.
+
+| # | Work | Status | Notes |
+|---|---|---|---|
+| 1 | Merge `feat/wedding-onboarding` into `main` | 🟡 Next | Through a GitHub pull request. `main` has two commits this branch lacks (`d3dab75`, `a8896e0`); `AGENTS.md` may conflict. Run every check on the merged result. Commits `4023deb` and later are not pushed yet. |
+| 2 | Media uploads and cover photos | ⬜ | Storage decision first; approval needed before any cloud resource. |
+| 3 | EVT: event models, API and `/events` screens | ⬜ | Then the dashboard's event count and next ceremony. |
+| 4 | Account Settings, Wedding Settings and Organizers pages | ⬜ | Designs exist for Account Settings only; the others need designs. |
+| 5 | Run the V0.1 acceptance criteria (AC-10-xx) | ⬜ | At the end of V0.1, once Events exist. |
+
+When a second feature reuses an onboarding component, move it to `src/components` in that change. Candidates: `OnboardingHeader`, `FormNote`, `RoleChip` / `RoleBadge`, the heading block, `BusyButton` / `SubmitButton`.
+
+### Open decisions
+
+- **Branches after the merge:** work so far is committed on the current branch without creating new ones. Decide whether items 2 to 4 start on new branches.
+- **UI calls made without a design** on the join page: an "invalid link" screen for a bad token; "Log in with the invited email" signs out first, because `/login` sends signed-in users straight back; no auto-redirect after joining, the success screen links to the dashboard.
+- **Links to pages not built yet:** `/account` (Account Settings), from the profile menu, "Manage current membership" and the join page's `?entry=settings` back link.
+
+### Not yet tested by hand
+
+These need real email or a database edit, so the integration tests cover them for now. Run them on the dev server with a real Resend key, using Resend's test addresses (`delivered@resend.dev`) or plus-aliases of the owner's own inbox, never addresses that might belong to someone else:
+
+- An email-link `token` opened by another account shows only a masked email.
+- Inviting an address again after a successful send answers 409 `INVITATION_PENDING`.
+- Expired and withdrawn invitations are explained and can't be accepted (change the invitation's `expiresAt` or `status` in the database; revoking isn't built).
 
 ## How to keep this file current
 
