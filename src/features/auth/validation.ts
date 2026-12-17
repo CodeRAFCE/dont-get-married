@@ -63,7 +63,7 @@ export function meetsPasswordRequirements(password: string) {
   return PASSWORD_REQUIREMENTS.every(({ isMet }) => isMet(password));
 }
 
-const emailField = z
+export const emailField = z
   .string()
   .trim()
   .min(1, { error: FIELD_MESSAGES.emailEmpty })

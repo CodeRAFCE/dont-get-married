@@ -5,7 +5,6 @@
 
 .page {
   --display: var(--font-display, "Cormorant Garamond Variable", Georgia, serif);
-  --hairline: color-mix(in srgb, var(--neutral), var(--surface) 38%);
   --panel-shadow: 0 16px 34px -26px rgb(48 45 46 / 35%);
 }
 

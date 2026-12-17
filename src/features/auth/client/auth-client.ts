@@ -14,6 +14,7 @@ import type {
 
 export type AuthErrorCode =
   | "INVALID_CREDENTIALS"
+  | "PASSWORD_RESET_REQUIRED"
   | "EMAIL_NOT_VERIFIED"
   | "ACCOUNT_CONFLICT"
   | "VALIDATION_ERROR"
@@ -42,6 +43,7 @@ export type AuthResult<Data> =
 const KNOWN_CODES = new Set<string>([
   "INVALID_CREDENTIALS",
   "EMAIL_NOT_VERIFIED",
+  "PASSWORD_RESET_REQUIRED",
   "ACCOUNT_CONFLICT",
   "VALIDATION_ERROR",
   "RATE_LIMITED",
@@ -190,14 +192,13 @@ export function login(input: LoginInput) {
   }));
 }
 
-/** `skipped` means verification is off and the account can log in now. */
-export type VerificationEmailStatus = "sent" | "failed" | "skipped";
+export type VerificationEmailStatus = "sent" | "failed";
 
 export function register(input: RegisterInput) {
   return post("/api/auth/register", input, (json) => {
     const status = dataField(json, "verificationEmail");
     return {
-      verificationEmail: (status === "skipped" || status === "failed"
+      verificationEmail: (status === "failed"
         ? status
         : "sent") as VerificationEmailStatus,
     };

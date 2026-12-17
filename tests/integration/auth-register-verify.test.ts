@@ -54,6 +54,19 @@ describe("POST /api/auth/register", () => {
     expect(JSON.stringify(stored)).not.toContain(token);
   });
 
+  it("requires fresh mailbox proof for a legacy verification timestamp", async () => {
+    const email = "legacy@example.com";
+    await registerAccount(email);
+    await User.updateOne(
+      { emailNormalized: email },
+      { $set: { emailVerifiedAt: new Date() } },
+    );
+    const response = await login(
+      jsonRequest("/api/auth/login", { email, password: PASSWORD }),
+    );
+    expect((await body(response)).error.code).toBe("PASSWORD_RESET_REQUIRED");
+    expect(sessionCookieFrom(response)).toBeUndefined();
+  });
   it("rejects a duplicate email, ignoring case and spaces", async () => {
     await registerAccount("priya@example.com");
     const response = await registerAccount("  PRIYA@example.com ");

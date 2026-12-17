@@ -1,0 +1,17 @@
+.avatar {
+  display: grid;
+  width: 1.875rem;
+  height: 1.875rem;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--section-warm);
+  color: var(--foreground-soft);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.avatar[data-tone="self"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}

@@ -1,0 +1,41 @@
+.trigger {
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+}
+
+.whoText {
+  min-width: 0;
+}
+
+.name {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.email {
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-size: 0.78125rem;
+  text-overflow: ellipsis;
+}
+
+.role {
+  display: inline-flex;
+  margin-top: 0.1875rem;
+  padding: 0.125rem 0.4375rem;
+  border-radius: 0.375rem;
+  background: var(--section-blush);
+  color: var(--primary);
+  font-size: 0.71875rem;
+  font-weight: 700;
+}

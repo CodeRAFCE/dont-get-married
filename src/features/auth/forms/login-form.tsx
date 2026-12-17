@@ -7,7 +7,7 @@ import shared from "../auth.module.css";
 import { login } from "../client/auth-client";
 import { AlertActions } from "../components/alert-actions";
 import { EmailField } from "../components/email-field";
-import { FormAlert } from "../components/form-alert";
+import { FormAlert } from "@/components/forms/form-alert";
 import { FormHeading } from "../components/form-heading";
 import { GoogleButton } from "../components/google-button";
 import { GuestNote } from "../components/guest-note";
@@ -15,7 +15,7 @@ import { OrDivider } from "../components/or-divider";
 import { PasswordField } from "../components/password-field";
 import { RedirectProgress } from "../components/redirect-progress";
 import { StatusPanel } from "../components/status-panel";
-import { SubmitButton } from "../components/submit-button";
+import { SubmitButton } from "@/components/forms/submit-button";
 import { SwitchPrompt } from "../components/switch-prompt";
 import { FIELD_IDS, PREFILL_EMAIL_KEY, type LoginNotice } from "../constants";
 import {
@@ -84,6 +84,10 @@ export function LoginForm({
     }
     const { error } = result;
     if (error.code === "VALIDATION_ERROR" && reportServerErrors(error.fields)) {
+      return;
+    }
+    if (error.code === "PASSWORD_RESET_REQUIRED") {
+      window.location.assign(ROUTES.forgotPassword);
       return;
     }
     if (error.code === "EMAIL_NOT_VERIFIED") {

@@ -1,3 +1,4 @@
+import type { AlertMessage } from "@/components/forms/alert";
 import {
   RESET_LINK_LIFETIME_MINUTES,
   VERIFY_LINK_LIFETIME_HOURS,
@@ -55,18 +56,10 @@ export const HOME_LINK_LABEL = "Make My Marriage — home";
 export const GUEST_NOTE =
   "Here for a wedding invitation? Just open your personal invitation link. Guests don't need an account.";
 
-export type AlertKind = "error" | "warning" | "info" | "success";
 export type AlertAction =
   "retry" | "resend" | "accountLinks" | "forgotPassword";
 
-export type AlertContent = {
-  kind: AlertKind;
-  title: string;
-  body: string;
-  /** Short reference such as "Error 500", shown under the body. */
-  reference?: string;
-  action?: AlertAction;
-};
+export type AlertContent = AlertMessage & { action?: AlertAction };
 
 /** One numbered instruction; `strong` names the button in the email. */
 export type EmailStep = { before: string; strong?: string; after?: string };

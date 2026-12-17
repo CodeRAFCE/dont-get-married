@@ -3,7 +3,7 @@ import { isValidObjectId } from "mongoose";
 import { connectToDatabase } from "@/lib/database/connect";
 import { ApiError } from "@/lib/http/responses";
 import { maskEmail } from "../format";
-import { User } from "../models/user";
+import { User, hasVerifiedMailbox } from "../models/user";
 
 /** Whether the account `/verify-email` is waiting for has confirmed its email. */
 export async function getVerificationStatus(userId: string | null) {
@@ -12,7 +12,7 @@ export async function getVerificationStatus(userId: string | null) {
     const user = await User.findOne({ _id: userId, status: "active" }).lean();
     if (user) {
       return {
-        verified: Boolean(user.emailVerifiedAt),
+        verified: hasVerifiedMailbox(user),
         maskedEmail: maskEmail(user.email),
       };
     }

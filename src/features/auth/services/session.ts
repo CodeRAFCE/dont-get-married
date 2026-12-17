@@ -16,7 +16,7 @@ import { generateToken, hashToken } from "@/lib/auth/tokens";
 import { connectToDatabase } from "@/lib/database/connect";
 import { ApiError } from "@/lib/http/responses";
 import { AuthLogin } from "../models/auth-login";
-import { User, type UserFields } from "../models/user";
+import { User, hasVerifiedMailbox, type UserFields } from "../models/user";
 
 export type SessionUser = UserFields & { _id: Types.ObjectId };
 
@@ -67,7 +67,12 @@ export async function resolveSessionToken(
   if (!login || login.userId.toString() !== claims.sub) return null;
 
   const user = await User.findById(claims.sub).lean<SessionUser>();
-  if (!user || user.status !== "active" || user.authVersion !== claims.ver) {
+  if (
+    !user ||
+    !hasVerifiedMailbox(user) ||
+    user.status !== "active" ||
+    user.authVersion !== claims.ver
+  ) {
     return null;
   }
   return { user, claims };

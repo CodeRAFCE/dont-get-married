@@ -1,0 +1,12 @@
+{
+  "admin": {
+    "fullName": "Rahul Sharma",
+    "email": "rahul@example.com",
+    "password": "SecurePass123"
+  },
+  "invitee": {
+    "fullName": "Priya Patel",
+    "email": "priya@example.com",
+    "password": "SecurePass456"
+  }
+}

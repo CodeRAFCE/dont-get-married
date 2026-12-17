@@ -1,0 +1,23 @@
+.note {
+  display: flex;
+  gap: 0.75rem;
+  border: 1px solid var(--hairline);
+  border-radius: 0.625rem;
+  padding: 0.875rem 1rem;
+  background: var(--surface);
+  color: var(--foreground-soft);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.note b {
+  color: var(--foreground);
+}
+
+.icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  margin-top: 2px;
+  color: var(--primary);
+}

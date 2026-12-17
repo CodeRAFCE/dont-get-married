@@ -15,6 +15,9 @@ export const buttonVariants = cva(
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-accent active:bg-neutral",
         ghost: "text-foreground hover:bg-muted active:bg-neutral",
+        /** Bordered, low-emphasis: icon buttons in the workspace. */
+        quiet:
+          "border border-neutral bg-surface text-foreground-soft hover:border-[color-mix(in_srgb,var(--neutral),var(--foreground)_12%)] hover:bg-hover-surface active:bg-muted",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive-hover active:bg-destructive-active",
         link: "text-primary underline-offset-4 hover:underline active:text-primary-active",
@@ -23,11 +26,14 @@ export const buttonVariants = cva(
         default: "h-11 px-4",
         xs: "h-6 gap-1 px-2 text-xs",
         sm: "h-8 px-3",
+        md: "h-10 rounded-lg px-3.5",
         lg: "h-12 px-6",
+        cta: "h-12 rounded-[0.75rem] px-[1.375rem] text-[0.9375rem]",
         xl: "h-[3.375rem] rounded-xl px-6 text-base",
         icon: "size-11",
         "icon-xs": "size-6",
-        "icon-sm": "size-8",
+        "icon-sm": "size-8.5 rounded-[0.5625rem]",
+        "icon-md": "size-10 rounded-lg [&_svg:not([class*='size-'])]:size-4.5",
         "icon-lg": "size-12",
       },
     },

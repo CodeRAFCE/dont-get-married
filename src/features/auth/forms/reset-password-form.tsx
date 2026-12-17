@@ -27,6 +27,10 @@ type View =
 function viewForTokenError(error: AuthError): View | null {
   if (error.code === "TOKEN_EXPIRED") return { name: "expired" };
   if (error.code === "TOKEN_INVALID") return { name: "invalid" };
+  // A truncated or malformed link fails request validation on its token.
+  if (error.code === "VALIDATION_ERROR" && error.fields?.token) {
+    return { name: "invalid" };
+  }
   return null;
 }
 

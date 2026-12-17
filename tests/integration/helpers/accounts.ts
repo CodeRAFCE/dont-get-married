@@ -6,10 +6,17 @@ import { jsonRequest, sessionCookieFrom } from "./requests";
 
 export const PASSWORD = "Mehendi2027";
 
+function nameFromEmail(email: string): string {
+  const local = email.split("@")[0];
+  // rahul -> Rahul Sharma, priya -> Priya Sharma, etc.
+  const capitalized = local.charAt(0).toUpperCase() + local.slice(1);
+  return `${capitalized} Sharma`;
+}
+
 export function registerAccount(email: string, password = PASSWORD) {
   return register(
     jsonRequest("/api/auth/register", {
-      fullName: "Priya Sharma",
+      fullName: nameFromEmail(email),
       email,
       password,
     }),

@@ -1,0 +1,78 @@
+.card {
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.image {
+  position: relative;
+  height: 13.75rem;
+  overflow: hidden;
+  background: var(--section-blush);
+}
+
+.image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The actions wrap under the file name once it would drop below 8rem. */
+.body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+}
+
+.text {
+  min-width: 0;
+  flex: 1 1 8rem;
+}
+
+.text b {
+  display: block;
+  overflow: hidden;
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted-foreground);
+  font-size: 0.78125rem;
+}
+
+.progress {
+  height: 6px;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--section-warm);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--primary);
+  transition: width 0.2s linear;
+}
+
+.actions {
+  display: flex;
+  gap: 0.375rem;
+}
+
+/* Phones: shorter preview. Matches 640px across onboarding. */
+@media (max-width: 640px) {
+  .image {
+    height: 11.25rem;
+  }
+}

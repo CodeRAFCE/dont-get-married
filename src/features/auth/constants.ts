@@ -1,6 +1,6 @@
 import { ROUTES } from "@/lib/routes";
 
-/** Element ids for form fields; error and hint ids derive from these. */
+/** Element ids for form fields; error ids derive from these (`errorIdFor`). */
 export const FIELD_IDS = {
   fullName: "full-name",
   email: "email",
@@ -8,10 +8,6 @@ export const FIELD_IDS = {
   newPassword: "new-password",
   confirmPassword: "confirm-password",
 } as const;
-
-export function errorIdFor(fieldId: string) {
-  return `${fieldId}-error`;
-}
 
 /** Wait before another password reset link can be requested. */
 export const RESEND_COOLDOWN_SECONDS = 60;

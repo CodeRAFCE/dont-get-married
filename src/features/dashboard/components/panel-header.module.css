@@ -1,0 +1,36 @@
+.header {
+  display: flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.875rem;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-left: auto;
+}
+
+/* Container width of the workspace content area. */
+@container (max-width: 560px) {
+  .header {
+    flex-wrap: wrap;
+    row-gap: 0.375rem;
+  }
+
+  .title {
+    flex: 1 1 100%;
+  }
+
+  .actions {
+    margin-left: 0;
+  }
+}

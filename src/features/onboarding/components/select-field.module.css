@@ -1,0 +1,26 @@
+/* Same label spacing as a roomy TextField (src/components/forms/text-field.module.css). */
+.labelRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.control {
+  position: relative;
+}
+
+.select {
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: 0.875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  transform: translateY(-50%);
+}

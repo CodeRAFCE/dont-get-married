@@ -4,7 +4,7 @@ import { useState } from "react";
 import shared from "../auth.module.css";
 import { requestPasswordReset } from "../client/auth-client";
 import { EmailSteps } from "../components/email-steps";
-import { FormAlert } from "../components/form-alert";
+import { FormAlert } from "@/components/forms/form-alert";
 import { GuestNote } from "../components/guest-note";
 import { ResendActions } from "../components/resend-actions";
 import { StatusPanel } from "../components/status-panel";

@@ -106,7 +106,21 @@ Use fluid containers and typography, mobile-appropriate spacing and intentional 
 
 ## 9. Future product screens
 
-Carry the shared brand tokens, Manrope functional typography, Lucide icons, clear states and accessibility conventions into authentication, onboarding and organizer dashboard. Use the same design principles in guest experiences, with guest theme flexibility. The organizer interface should prioritize efficient tasks, readable data, clarity and predictable actions over decorative editorial layouts. Avoid forcing landing-page typography and whitespace into dense forms or tables. Detailed dashboard layouts, component inventory, guest theme templates and screen flows are not approved yet and will be designed separately against the PRDs and API contracts.
+Carry the shared brand tokens, Manrope functional typography, Lucide icons, clear states and accessibility conventions into authentication, onboarding and organizer dashboard. Use the same design principles in guest experiences, with guest theme flexibility. The organizer interface should prioritize efficient tasks, readable data, clarity and predictable actions over decorative editorial layouts. Avoid forcing landing-page typography and whitespace into dense forms or tables. The following V0.1 flows are approved. Remaining dashboard layouts and guest themes follow their release PRDs.
+
+### Onboarding and invitations
+
+Keep the four creation steps. On step one, place **Join a wedding** above the creation fields and highlight invitations matching the verified email. Offer a way to wait if none are pending. Existing members land on the dashboard. Both roles reach **Account Settings → Join another wedding** from the profile menu, independently of Wedding Settings.
+
+Reuse invitation review from email, onboarding or Account Settings. Show the invited wedding and assigned role. Validate the invite before guiding an existing member to **Leave wedding** or to **Remove wedding** for an Admin who cannot leave. For the only Admin with Managers, explain both choices: establish another Admin to preserve the wedding, or separately confirm removal for everyone. Show the current member count and affected record counts before removal. Show existing membership when the invite is for the current wedding.
+
+Confirm departure on its own screen or dialog. Leaving ends only the caller’s access. Removal ends access for everyone and the data cannot be restored. With planning data, list affected records and require a separate destructive acknowledgement. After departure, return to the invitation when applicable and ask the user to confirm **Accept invitation** separately. If the invitation is unavailable or acceptance fails, show the account’s no-wedding state with options to wait or start eligible creation.
+
+### Event schedule and details
+
+Group illustrated cards by date in chronological order. Show the event name, time, venue when available, lifecycle label and an optional cover or bundled ceremony-specific illustration. Open a dedicated details page from each card. Create and edit share one form in a desktop drawer or mobile full-screen view. Provide labeled, keyboard-operable cover selection, preview, replacement and removal controls, with size/type guidance and announced validation errors.
+
+For an event Ongoing for more than 24 hours, show a compact sticky completion reminder with **End event** and inline actions on desktop/tablet. Reflow actions on mobile without obscuring content or keyboard focus. Keep completion, reopening and archival distinct: End event confirms completion, Reopen returns a completed event to the schedule state determined by its start, and Archive explains read-only access and linked-record consequences before confirmation.
 
 ## 10. Design review and governance
 

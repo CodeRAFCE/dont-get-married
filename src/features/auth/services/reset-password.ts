@@ -60,7 +60,8 @@ export async function resetPassword(token: string, password: string) {
     if (!user) throw TOKEN_INVALID_ERROR();
     user.passwordHash = passwordHash;
     user.authVersion += 1;
-    user.emailVerifiedAt ??= now;
+    user.emailVerifiedAt = now;
+    user.mailboxConfirmed = true;
     await user.save({ session });
 
     await AuthLogin.updateMany(

@@ -7,17 +7,17 @@ import shared from "../auth.module.css";
 import { register } from "../client/auth-client";
 import { AlertActions } from "../components/alert-actions";
 import { EmailField } from "../components/email-field";
-import { FormAlert } from "../components/form-alert";
+import { FormAlert } from "@/components/forms/form-alert";
 import { FormHeading } from "../components/form-heading";
 import { GoogleButton } from "../components/google-button";
 import { GuestNote } from "../components/guest-note";
 import { OrDivider } from "../components/or-divider";
 import { PasswordField } from "../components/password-field";
 import { PasswordRequirements } from "../components/password-requirements";
-import { SubmitButton } from "../components/submit-button";
+import { SubmitButton } from "@/components/forms/submit-button";
 import { SwitchPrompt } from "../components/switch-prompt";
 import { TermsNote } from "../components/terms-note";
-import { TextField } from "../components/text-field";
+import { TextField } from "@/components/forms/text-field";
 import { FIELD_IDS } from "../constants";
 import {
   GUEST_NOTE,
@@ -27,7 +27,6 @@ import {
 } from "../copy";
 import { useFormFields } from "../hooks/use-form-fields";
 import { registerSchema, validateForm } from "../validation";
-import { AccountCreated } from "./account-created";
 
 const FIELDS = {
   fullName: FIELD_IDS.fullName,
@@ -46,7 +45,6 @@ export function RegisterForm({
   const [pending, setPending] = useState(false);
   const [showUnmet, setShowUnmet] = useState(false);
   const [alert, setAlert] = useState<AlertContent | null>(null);
-  const [createdEmail, setCreatedEmail] = useState<string | null>(null);
 
   async function submit() {
     if (pending) return;
@@ -62,12 +60,7 @@ export function RegisterForm({
     const result = await register(parsed.data);
     setPending(false);
     if (result.ok) {
-      if (result.data.verificationEmail === "skipped") {
-        setCreatedEmail(parsed.data.email);
-      } else {
-        // The server remembered the new account; the verify screen waits for it.
-        window.location.assign(ROUTES.verifyEmail);
-      }
+      window.location.assign(ROUTES.verifyEmail);
       return;
     }
     const { error } = result;
@@ -81,8 +74,6 @@ export function RegisterForm({
     event.preventDefault();
     void submit();
   }
-
-  if (createdEmail) return <AccountCreated email={createdEmail} />;
 
   return (
     <div className={shared.rise}>

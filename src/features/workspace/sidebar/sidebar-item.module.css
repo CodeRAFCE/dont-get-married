@@ -1,0 +1,58 @@
+.item {
+  display: flex;
+  width: 100%;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.5625rem;
+  background: transparent;
+  color: var(--foreground-soft);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.item:hover {
+  background: var(--hover-surface);
+  color: var(--foreground);
+}
+
+.item[aria-current="page"] {
+  background: var(--section-blush);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item[data-collapsed="true"] {
+  justify-content: center;
+  padding: 0;
+}
+
+.item[data-collapsed="true"] .label {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

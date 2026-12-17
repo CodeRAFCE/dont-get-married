@@ -224,6 +224,19 @@ button,input,select,textarea{font-family:inherit}
 .si-ok{background:#EEF6F1;color:#2F6B4F}
 .si-info{background:#F5EAED;color:#794457}
 .signed{font-size:13px;color:#6B6265;margin-top:16px;text-align:center}
+/* joining an existing wedding (step 1) */
+.jh{display:flex;align-items:center;gap:14px;margin:22px 0 0;padding:14px 16px;border-radius:12px;border:1px solid #EAE3DC;background:#fff}
+.jh-ic{width:36px;height:36px;border-radius:10px;background:#F5EAED;color:#794457;display:grid;place-items:center;flex:none}
+.jh-ic .ic{width:18px;height:18px}
+.jh-t{flex:1;min-width:0;font-size:14px;line-height:1.5;color:#6B6265}
+.jh-t b{display:block;color:#302D2E;font-size:14.5px;font-weight:700}
+.jh-a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 6px;border-radius:8px;font-size:14px;font-weight:700;color:#794457;text-decoration:none;white-space:nowrap;flex:none}
+.jh-a:hover{text-decoration:underline;text-underline-offset:3px}
+.jh-a .ic{width:16px;height:16px}
+.jh-inv{background:#FBF5F6;border-color:#E3C9CF;box-shadow:0 12px 28px -24px rgba(121,68,87,.6)}
+.jh-inv .jh-ic{background:#794457;color:#fff}
+.jh-inv .btn{flex:none}
+@media (max-width:640px){.jh{flex-wrap:wrap;align-items:flex-start}.jh-t{flex:1 1 calc(100% - 50px)}.jh-a{margin-left:50px;padding-left:0}.jh-inv .btn{width:100%}}
 /* dev panel (design review only) */
 .dev{position:fixed;left:16px;bottom:16px;z-index:100;width:360px;max-width:calc(100vw - 32px);background:#1F1D1E;color:#EFE8E2;border:1px dashed rgba(235,216,219,.45);border-radius:12px;box-shadow:0 24px 48px -20px rgba(0,0,0,.5);font:500 13px/1.4 Manrope,system-ui,sans-serif}
 .dev-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 14px}
@@ -322,6 +335,16 @@ button,input,select,textarea{font-family:inherit}
 <div class="k">Step 1 of 4 · Required</div>
 <h1 class="h1" id="h-s1">Your beautiful <em>beginning.</em></h1>
 <p class="lead">Start with the essentials. Event dates and everything else come later.</p>
+<sc-if value="{{joinGeneric}}" hint-placeholder-val="{{ true }}">
+<aside class="jh" aria-label="Joining an existing wedding"><span class="jh-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+<div class="jh-t"><b>Joining an existing wedding?</b>If your partner or family member has already created a wedding, you don't need to create another.</div>
+<a class="jh-a" href="{{joinHref}}">Join a wedding<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></aside>
+</sc-if>
+<sc-if value="{{joinInvite}}" hint-placeholder-val="{{ false }}">
+<aside class="jh jh-inv" aria-label="Pending wedding invitation"><span class="jh-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></span>
+<div class="jh-t"><b>You're invited to Ananya &amp; Kabir's wedding</b>Ananya Sharma invited you as a manager. Join it instead of creating a separate wedding.</div>
+<a class="btn btn-primary btn-sm" href="{{inviteHref}}">View invitation</a></aside>
+</sc-if>
 <div aria-live="polite">
 <sc-if value="{{a1Show}}" hint-placeholder-val="{{ false }}">
 <div class="alert {{a1Cls}}" role="{{a1Role}}"><svg class="a-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><div><div class="a-title">{{a1Title}}</div><div class="a-body">{{a1Body}}</div>
@@ -529,48 +552,6 @@ button,input,select,textarea{font-family:inherit}
 </main>
 </sc-if>
 
-<sc-if value="{{isJoin}}" hint-placeholder-val="{{ false }}">
-<main class="center">
-<div class="card">
-<div class="card-b">
-<sc-if value="{{jValid}}" hint-placeholder-val="{{ true }}">
-<div class="k">Organiser invitation</div>
-<h1 class="h1">You're invited to <em>help plan.</em></h1>
-<div class="j-id"><span class="j-arch"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="#794457" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36V22a9 9 0 0 1 18 0v14"></path><path d="M15 36V22a9 9 0 0 1 18 0v14"></path><path d="M24 36V22a9 9 0 0 1 18 0v14"></path></g></svg></span><div><div class="j-n">Ananya &amp; Kabir</div><div class="j-s">Sunday, 14 February 2027 · Udaipur</div></div></div>
-<div class="j-kv">
-<div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>Role <span class="chip c-role">{{jRole}}</span></div>
-<div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Invited by <b>Ananya Sharma</b></div>
-<div style="color: #6B6265; font-size: 13.5px; line-height: 1.5">{{jRoleText}}</div>
-</div>
-<div aria-live="polite"><sc-if value="{{jErr}}" hint-placeholder-val="{{ false }}"><div class="alert alert-error" role="alert" style="margin: 0 0 16px"><svg class="a-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><div><div class="a-title">We couldn't accept the invitation</div><div class="a-body">Something went wrong on our side. Please try again.</div></div></div></sc-if></div>
-<div class="j-acts">
-<button class="btn btn-primary full" type="button" onClick="{{accept}}" disabled="{{jBusy}}"><sc-if value="{{jBusy}}" hint-placeholder-val="{{ false }}"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.3" stroke-width="2.5" fill="none"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"></path></svg></sc-if><span>{{acceptLabel}}</span></button>
-<a class="btn btn-ghost full" href="{{homeHref}}">Not now</a>
-</div>
-<p class="signed">Signed in as rohan@example.com</p>
-</sc-if>
-<sc-if value="{{jSuccess}}" hint-placeholder-val="{{ false }}">
-<div role="status"><span class="state-ic si-ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
-<h1 class="h1">Welcome to the <em>family.</em></h1>
-<p class="lead">You've joined Ananya &amp; Kabir's wedding as {{jRoleA}}.</p></div>
-<div class="j-acts" style="margin-top: 24px"><a class="btn btn-primary full" href="{{dashHref}}">Go to the dashboard</a></div>
-</sc-if>
-<sc-if value="{{jOther}}" hint-placeholder-val="{{ false }}">
-<span class="{{jIcCls}}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg></span>
-<h1 class="h1" style="font-size: 34px">{{jTitle}}</h1>
-<p class="lead">{{jBody}}</p>
-<div class="j-acts" style="margin-top: 24px">
-<sc-if value="{{jDashBtn}}" hint-placeholder-val="{{ false }}"><a class="btn btn-primary full" href="{{dashHref}}">Go to your dashboard</a></sc-if>
-<sc-if value="{{jSwitchBtn}}" hint-placeholder-val="{{ false }}"><a class="btn btn-primary full" href="{{loginHref}}">Log in with the invited email</a></sc-if>
-<sc-if value="{{jHomeBtn}}" hint-placeholder-val="{{ false }}"><a class="btn btn-outline full" href="{{homeHref}}">Back to home</a></sc-if>
-<button class="btn btn-ghost full" type="button" onClick="{{signOut}}">Sign out</button>
-</div>
-<p class="signed">Signed in as rohan@example.com</p>
-</sc-if>
-</div>
-</div>
-</main>
-</sc-if>
 </div>
 
 <sc-if value="{{devPanel}}" hint-placeholder-val="{{ false }}">
@@ -579,10 +560,11 @@ button,input,select,textarea{font-family:inherit}
 <div class="dev-body">
 <div class="dev-h">Create a wedding</div>
 <div class="dev-grid"><sc-for list="{{presetsA}}" as="p" hint-placeholder-count="18"><button class="{{p.cls}}" type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div>
-<div class="dev-h">Join with an invitation</div>
-<div class="dev-grid"><sc-for list="{{presetsB}}" as="p" hint-placeholder-count="9"><button class="{{p.cls}}" type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div>
+<div class="dev-h">Joining an existing wedding</div>
+<div class="dev-row"><label for="d-invite">Pending invitation for this account</label><select id="d-invite" value="{{pendingStr}}" onChange="{{onPending}}"><option value="none">None · generic “Join a wedding”</option><option value="ak">Ananya &amp; Kabir · Manager</option></select></div>
+<p style="margin: 8px 0 0; font-size: 12px; color: #C9BEB6">Accepting invitations now happens in the reusable Join a wedding flow (its own canvas page).</p>
 <div class="dev-h">Simulated API</div>
-<div class="dev-row"><label for="d-create">Create wedding · accept invitation</label><select id="d-create" value="{{rCreate}}" onChange="{{onRCreate}}"><option value="success">201 · Created</option><option value="server">500 · Server error</option><option value="network">Network failure</option><option value="conflict">409 · Already in a wedding</option></select></div>
+<div class="dev-row"><label for="d-create">Create wedding</label><select id="d-create" value="{{rCreate}}" onChange="{{onRCreate}}"><option value="success">201 · Created</option><option value="server">500 · Server error</option><option value="network">Network failure</option><option value="conflict">409 · Already in a wedding</option></select></div>
 <div class="dev-row"><label for="d-upload">Cover upload</label><select id="d-upload" value="{{rUpload}}" onChange="{{onRUpload}}"><option value="success">Succeeds</option><option value="fail">Fails at 60%</option></select></div>
 <div class="dev-row"><label for="d-partner">Partner invitation</label><select id="d-partner" value="{{rPartner}}" onChange="{{onRPartner}}"><option value="auto">Auto (mock emails)</option><option value="sent">Sent</option><option value="duplicate">Already invited</option><option value="bounce">Email delivery fails</option></select></div>
 <div class="dev-row"><label for="d-delay">Response delay</label><select id="d-delay" value="{{delay}}" onChange="{{onDelay}}"><option value="600">0.6 s</option><option value="1400">1.4 s</option><option value="3000">3 s</option></select></div>
@@ -598,7 +580,7 @@ button,input,select,textarea{font-family:inherit}
 var ME = 'priya@example.com';
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 var STEP_NAMES = ['Wedding details', 'Personalise', 'Invite your partner', 'Invite family'];
-var LINKS = { home: 'Mobile.dc.html', dash: 'DashboardMobile.dc.html', dashNew: 'DashboardNewMobile.dc.html', login: 'LoginMobile.dc.html' };
+var LINKS = { home: 'Mobile.dc.html', dash: 'DashboardMobile.dc.html', dashNew: 'DashboardNewMobile.dc.html', login: 'LoginMobile.dc.html' , join: 'JoinWeddingMobile.dc.html', joinInvite: 'JoinWeddingInviteMobile.dc.html' };
 var PRESETS_A = [
   ['default', 'Default'], ['partial', 'Partly filled'], ['missing', 'Missing required'], ['badDate', 'Invalid date'],
   ['creating', 'Creating wedding'], ['createErr', 'Creation API error'], ['network', 'Network failure'], ['conflict', 'Already in a wedding'],
@@ -625,7 +607,7 @@ function daysTo(s) { var d = new Date(s + 'T00:00:00'), t = new Date(todayStr() 
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = Object.assign(this.base(), { devOpen: (props && props.devPanelOpen) ?? false, rCreate: 'success', rUpload: 'success', rPartner: 'auto', delay: '1400' });
+    this.state = Object.assign(this.base(), { devOpen: (props && props.devPanelOpen) ?? false, rCreate: 'success', rUpload: 'success', rPartner: 'auto', delay: '1400', pending: 'none' });
   }
   base() {
     return { mode: 'create', step: 1, maxStep: 1, created: false, busy: false, preset: 'default',
@@ -907,6 +889,8 @@ class Component extends DCLogic {
       rCreate: st.rCreate, rUpload: st.rUpload, rPartner: st.rPartner, delay: st.delay,
       onRCreate: (ev) => this.setState({ rCreate: ev.target.value }), onRUpload: (ev) => this.setState({ rUpload: ev.target.value }),
       onRPartner: (ev) => this.setState({ rPartner: ev.target.value }), onDelay: (ev) => this.setState({ delay: ev.target.value }),
+      joinGeneric: wizard && step === 1 && !st.created && st.pending !== 'ak', joinInvite: wizard && step === 1 && !st.created && st.pending === 'ak',
+      joinHref: LINKS.join, inviteHref: LINKS.joinInvite, pendingStr: st.pending, onPending: (ev) => this.setState({ pending: ev.target.value }),
       reset: () => this.preset('default')
     };
     return Object.assign(o, this.alert('a1', st.a1), this.alert('p', st.pAlert), this.alert('f', st.fAlert));

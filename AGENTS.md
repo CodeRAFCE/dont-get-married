@@ -21,10 +21,10 @@ Keep it simple. Build only what is requested and in the approved design: no spec
 
 1. **Size the task by its actual complexity and risk.** S: small and low risk. M: moderate, such as an endpoint or a screen. L: high risk or architectural, such as permission rules, invariants, concurrency, money or data migrations.
 2. **Read only what the task needs:** the PRD requirement, the API and database sections, the design file and the nearby code. V0.2+ material isn't required reading until its release starts.
-3. **Plan in proportion.** S: state the change. M: list the expected files and why each new one is needed. L: write a plan in `docs/PLAN.md` with the contract, error cases and security rules. If a task needs more than 15 new files, explain why, propose a simpler option where feasible and wait for approval. This is a review checkpoint, not a file limit.
+3. **Plan in proportion.** S: state the change. M: list the expected files and why each new one is needed. L: plan the contract, error cases and security rules in plan mode before building; don't write plans into the repository. If a task needs more than 15 new files, explain why, propose a simpler option where feasible and wait for approval. This is a review checkpoint, not a file limit.
 4. **Build the backend first, or with the UI in the same slice.** Build screens only from approved designs in `design/`; without one, build the backend and ask.
 5. **Test in proportion.** While working, run targeted checks (typecheck, lint, affected tests) instead of repeating unrelated slow suites. M adds an integration test per new endpoint (success, validation, auth, permission) and Playwright coverage for new user-visible states. L adds negative, race and security cases, and the owner tests negative cases by hand. For screens, check loading, empty, error and permission states at mobile and desktop widths.
-6. **Hand off one reviewable slice** with the files changed, check results, and assumptions and open questions, naming the file each one lives in. Track work in `docs/PLAN.md`; update `docs/PROJECT-STATUS.md` when a feature is finished.
+6. **Hand off one reviewable slice** with the files changed, check results, and assumptions and open questions, naming the file each one lives in. Keep `docs/PROJECT-STATUS.md` current: what was built and tested, what is next, and open decisions.
 
 ### Code organization
 

@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Check, Mail, TriangleAlert, type LucideIcon } from "lucide-react";
 import shared from "../auth.module.css";
-import { Spinner } from "./spinner";
+import { Spinner } from "@/components/forms/spinner";
 import styles from "./status-panel.module.css";
 
 export type StatusTone = "success" | "mail" | "warning" | "busy";

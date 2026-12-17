@@ -1,0 +1,33 @@
+.tile {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 0.875rem;
+  border-radius: 0.875rem;
+  place-items: center;
+}
+
+.tile[data-tone="info"] {
+  background: var(--section-blush);
+  color: var(--primary);
+}
+
+.tile[data-tone="success"] {
+  background: var(--success-background);
+  color: var(--success);
+}
+
+.tile[data-tone="warning"] {
+  background: var(--warning-background);
+  color: var(--warning);
+}
+
+.tile[data-tone="error"] {
+  background: var(--error-background);
+  color: var(--error);
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}

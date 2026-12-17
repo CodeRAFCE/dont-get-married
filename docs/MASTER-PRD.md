@@ -49,7 +49,7 @@ For initial pilot testing, use the following qualitative checks rather than impo
 | Planning usefulness | Organizers can reconcile recorded expenses, find outstanding event tasks and locate saved vendor details. |
 | Memories | Authorized guests can contribute photos; organizers can manage and retrieve them. |
 
-No analytics platform or numeric adoption target is required for V0.x. Pilot outcomes can be recorded manually. For each release, record pass/fail for every mandatory acceptance scenario and all applicable previous-release regression checks. For the complete MVP, run the organizer and guest journeys with two independent weddings, using separate organizer accounts; include two equal admins and one manager in the primary wedding and guests with different event assignments. Verify that a registered organizer cannot create or join a second wedding while already a member of one. Require zero unauthorized disclosures in tested access paths and exact expense/RSVP totals for the sample data. These are proposed manual release checks, not commercial KPIs.
+No analytics platform or numeric adoption target is required for V0.x. Pilot outcomes can be recorded manually. For each release, record pass/fail for every mandatory acceptance scenario and all applicable previous-release regression checks. For the complete MVP, run the organizer and guest journeys with two independent weddings, using separate organizer accounts; include two equal admins and one manager in the primary wedding and guests with different event assignments. Verify that a registered organizer cannot hold two active memberships and loses former access as soon as departure succeeds, even if a later invitation fails. Require zero unauthorized disclosures in tested access paths and exact expense/RSVP totals for the sample data. These are proposed manual release checks, not commercial KPIs.
 
 ## 3. Users and ownership
 
@@ -59,7 +59,7 @@ No analytics platform or numeric adoption target is required for V0.x. Pilot out
 | Manager | Parents and authorized family members or trusted organizers | Required | Everyday planning and guest coordination within the wedding. |
 | Guest | Invited individual or household | Not required | View personalized invitation, authorized events and media; optional RSVP and photo contribution. |
 
-Each registered user can belong to at most one wedding in V0.x and has one organizer role in that wedding. The application can host multiple independent weddings for different couples and families; their data must remain isolated. The creator becomes the first admin; the other partner is invited as an equal admin. A guest does not become an organizer merely by having a guest invitation.
+Each registered user can belong to at most one wedding in V0.x and has one organizer role in that wedding. The application can host multiple independent weddings for different couples and families; their data must remain isolated. Organizer means Admin or Manager, the only two organizer roles. The creator becomes the first Admin and has the same privileges and departure rules as every other Admin. A verified account may have no membership. A guest does not become an organizer merely by having a guest invitation.
 
 ### 3.1 Permission baseline (cumulative across V0.x)
 
@@ -70,8 +70,9 @@ Each registered user can belong to at most one wedding in V0.x and has one organ
 | View wedding dashboard | ✓ | ✓ | — |
 | Edit wedding settings | ✓ | — | — |
 | Invite, remove or manage organizers | ✓* | — | — |
+| Leave own wedding | If another eligible Admin remains | ✓ | — |
 | Delete wedding (logical removal) | ✓ | — | — |
-| Create, edit and archive events | ✓ | ✓ | — |
+| Create, edit, end, reopen completed and archive events | ✓ | ✓ | — |
 | Manage tasks, expenses and vendors | ✓ | ✓ | — |
 | Manage guests and event assignments | ✓ | ✓ | — |
 | Send invitations and reminders | ✓ | ✓ | — |
@@ -88,11 +89,11 @@ Each registered user can belong to at most one wedding in V0.x and has one organ
 | View wedding activity history | ✓ | ✓ | — |
 | Modify/delete activity records | — | — | — |
 
-*Membership safeguards: no removal of the last admin or unilateral partner membership removal. Any current admin may logically delete the wedding with explicit confirmation; no second-admin approval. Managers cannot delete weddings.*
+*For voluntary departure, an eligible Admin is any other current Admin in the same wedding. Admins cannot unilaterally remove an equal partner’s membership. Any current Admin, including the only Admin working with Managers, may separately confirm removal of the entire wedding. Everyone loses access. Partner co-approval and prior promotion are unnecessary.*
 
 ## 4. Product principles and shared rules
 
-1. **Simple first:** Prefer short workflows and understandable language; avoid enterprise planning complexity. Each registered user manages only one wedding; there is no wedding selector or switcher. Creating or joining a second wedding while already a member is blocked.
+1. **Simple first:** Prefer short workflows and understandable language; avoid enterprise planning complexity. Each registered user manages only one wedding; there is no wedding selector or switcher. A member cannot create another wedding. Create wedding, accept invitation, leave wedding and remove wedding are independent actions. To join another wedding, first leave or explicitly remove the current wedding, then separately accept a valid admin-issued invitation.
 2. **Private by design:** All planning data belongs to one wedding. Every protected action and response must enforce wedding membership, published guest invitation scope, or separately granted album QR capability on the server.
 3. **Guest dignity:** Never disclose excluded events in the invitation/site, schedules, livestreams or responses. A separately and deliberately shared album QR grants only that album’s view/upload scope; see D-08.
 4. **No guest registration:** A valid personalized link provides guest access. A wedding slug or identifier alone does not grant access. Revoked or invalid links cannot expose private data. Forwarding a valid link is a known limitation of account-free access; stronger verification is deferred.
@@ -112,7 +113,7 @@ The 16 functional areas each have one primary delivery release; the formerly sep
 - **WED** — Wedding management: create or join one wedding, with simple guided onboarding and wedding settings.
 - **ORG** — Organizer management and permissions.
 - **DASH** — Wedding dashboard.
-- **EVT** — Multiple events; prepare event identities for guest permissions in V0.3.
+- **EVT** — Date-grouped events are Upcoming until start, then Ongoing until an organizer ends them. Today labels upcoming events starting today in their event timezone. Completed events can be reopened. Archival is a separate read-only state. Prepare event identities for guest permissions in V0.3.
 
 Outcome: couples and families can create a wedding, collaborate securely and plan ceremonies. [Read V0.1](PRD-V0.1-Foundation.md).
 
@@ -166,7 +167,7 @@ V0.5 completes the feature scope. V1.0 is the stable, tested MVP release after i
 
 **Guest:** Receive personalized email/WhatsApp link → open private invitation → view only authorized events → optionally respond if RSVP is enabled → receive enabled, relevant reminders → access themed website and authorized livestreams → view or contribute to authorized albums. No account, password or app installation.
 
-**Returning organizer:** Sign in → open their wedding dashboard directly → review notifications and activity history as available → continue planning. Users without a wedding follow creation or valid organizer invitation onboarding; users with revoked access cannot open the former wedding.
+**Returning organizer:** Sign in → open their wedding dashboard directly → review notifications and activity history as available → continue planning. Users without a wedding can create, accept a matching invitation or wait. Members can review incoming invitations in Account Settings; users with revoked access cannot open the former wedding.
 
 ## 7. How the product fits together
 
@@ -225,6 +226,7 @@ The following are outside the entire V0.x MVP:
 - **Contact integrations:** specialized Google Contacts CSV support, direct Google People API import, phone address-book/contact-picker access and contact synchronization are excluded from MVP. Reconsider only if justified by future user feedback. Google Sign-In is unaffected.
 - **Communication:** automated WhatsApp, SMS, push notifications and real-time collaboration. Dedicated email message queues, background workers and automatic retry scheduling are deferred; invitation sending remains an explicit organizer action.
 - **Website and media:** drag-and-drop builder, custom domains, native mobile apps, video uploads and custom livestream infrastructure.
+- **Wedding data protection:** Prevent duplicate weddings through invitation-aware onboarding. Multiple active memberships, switching, wedding merging, automatic duplicate detection, cross-wedding migration, automatic wedding deletion and wedding restoration are non-goals. Never merge, transfer or overwrite planning records between weddings.
 - **Advanced functionality:** AI assistant, face recognition, AI tagging, configurable roles, activity undo/version restoration and advanced wedding archive workflows.
 
 These are future backlog candidates, not automatic V2.0 requirements. Decide their priority after the V1.0 MVP using feedback.
@@ -233,7 +235,7 @@ These are future backlog candidates, not automatic V2.0 requirements. Decide the
 
 The scope above reflects the product discussion. The register records remaining decisions and explicitly confirmed items. Recommendations are working defaults for review, not silently approved decisions. Release-specific documents reference these IDs; settle relevant open items before implementation.
 
-- **D-01 — Who can create a wedding?** (V0.1): Proposed: any registered user who does not already belong to a wedding; creator becomes first admin. The one-wedding-per-user limit is agreed, regardless of the final creator eligibility policy.
+- **D-01 — Wedding creation (settled, V0.1).** Any registered, verified user with no active wedding membership may create a wedding and becomes its first Admin.
 - **D-02 — Guest/expense bulk data operations** (V0.2 expense export / V0.3 guest operations): **Confirmed for V0.3:** standard wedding guest CSV import; preview and validate records, flag possible duplicates, and save only confirmed selections. Phone and email are optional. No automatic invitations, address-book access or specialized contact-export import. CSV guest/expense export remains a proposed operation pending approval.
 - **D-03 — RSVP count/default (confirmed):** enabled by default; admin toggle; simple response and allowed headcount per invited active event.
 - **D-04 — Reminder trigger** (V0.3): Manual email reminders for V0.x; separate event and pending RSVP messages.
@@ -244,14 +246,14 @@ The scope above reflects the product discussion. The register records remaining 
 - **D-09 — Media constraints** (V0.5): Set allowed formats, size/count quotas, compression and original/download policy.
 - **D-10 — Unified site (confirmed):** publish before guest access; no unpublished fallback. V0.3 default theme, V0.4 theme extensions; final designs and accent controls remain UI details.
 - **D-11 — Invitation cards (closed):** separate cards removed. The personalized website itself is the invitation; no image/PDF card uploads or card assignment.
-- **D-12 — Invitation/session lifecycle** (V0.1 organizer / V0.3 guest): Agree organizer invite expiry, guest link rotation/revocation and account recovery rules; preserve valid guest access after the wedding. Proposed: verify invitee account identity, deny expired/revoked links, support authorized reissue, and avoid unsafe password/Google account merging. Deny acceptance of an organizer invitation to a different wedding if the account is already a member; do not move it automatically. Confirm email verification and session policy during foundation review. **Settled for organizer accounts (7 December 2026):** sessions last 30 days and slide while in use; verification links last 24 hours and reset links 1 hour; both are single-use, and reset links are consumed on submit, not on open; unverified accounts cannot sign in; a password reset signs out every device. Organizer invite expiry, guest link lifecycle and Google account linking remain open.
+- **D-12 — Invitation and session lifecycle.** Organizer invitations expire seven days after issuance. Check the verified email, revocation and expiry before guiding departure and again on acceptance. Departure takes effect independently. Organizer sessions slide for 30 days. Verification links last 24 hours and reset links one hour. Both are single-use. Reset consumes the token on submit and signs out every device. Unverified accounts must verify before sign-in when verification is required. On 8 December 2026, AUTH settled linking in both directions: verified Google sign-in links an existing matching password account, and a Google-only user can add a password through email recovery. See [implemented AUTH safeguards](API-DESIGN.md#21-implemented-behavior-v01-december-2026). Guest invitation and session lifecycle details remain open for V0.3.
 - **D-13 — RSVP disabling (confirmed):** retain existing responses privately; block new submissions and RSVP reminders until re-enabled.
 - **D-14 — Email failure/notification backlog** (V0.3): Track send outcomes honestly; define whether earlier activity generates notifications when V0.3 launches (recommend no retroactive alerts).
 - **D-15 — Dates (confirmed):** optional end date/time, including multi-day events; no automatic rescheduling of events on wedding date change. Local display and exact time entry UI remain design details.
 
 ### Deletion and retention — confirmed rules and design boundaries
 
-The following business decisions supersede earlier proposed hard-delete guards. Logical wedding removal is an implementation choice; membership restoration/purge policy remains open.
+The following business decisions supersede earlier proposed hard-delete guards. Logical wedding removal is an implementation choice; permanent purge policy remains open.
 
 - **D-07a — Wedding:** any admin can delete after confirmation, never managers; no dual approval. Logically remove wedding and block access/sends, retain records. Last-admin and equal-partner membership removal safeguards stay unchanged.
 - **D-07b — Events:** archive/soft-delete even when tasks exist, no hard deletion or cascade. Preserve event and linked records; stop guest access, RSVP and reminders; reject new task writes.
@@ -267,7 +269,7 @@ These rules supersede earlier recommendations. They apply across the product; te
 
 - **Event removal:** archive/soft-delete the event, never hard-delete it. Any number of linked tasks (including completed tasks) may remain attached. Keep all task, expense, vendor, RSVP, photo and activity records; exclude archived events and their tasks from active planning, guest schedules and reminders. Keep recorded expenses in wedding totals. Organizers can inspect retained history. No new tasks or other active event mutations on an archived event. Recheck the event state at write time to avoid concurrent archive/write races. No automatic restoration or new archive-management feature is required.
 - **Task transfer and assignment:** every task has exactly one event; no move/copy feature in the MVP. Recreate manually in another active event if needed. When an assignee leaves, retain the historical assignee reference/name, revoke their access and allow remaining organizers to update task status or explicitly reassign to a current member. Do not automatically clear the assignee or change status/deadline. New assignments require current membership.
-- **Wedding removal:** any current admin may delete the wedding after explicit confirmation; managers cannot. No partner co-approval or waiting period. Use a non-destructive logical removal as the MVP implementation choice (blocks all organizer/guest/QR access and future sends; retain underlying records); permanent purge, restoration and whether a removed-wedding membership is released for a new wedding remain separate lifecycle decisions. No change to the existing equal-partner membership-removal safeguard or last-admin rule.
+- **Wedding removal:** any current admin may delete the wedding after explicit confirmation; managers cannot. No partner co-approval or waiting period. Use a non-destructive logical removal as the MVP implementation choice (blocks all organizer/guest/QR access and future sends; retain underlying records); release all current memberships and retain historical references. Removed data is inaccessible and cannot be restored through the application. Permanent purge policy remains open. No change to the existing equal-partner membership-removal safeguard or last-admin rule.
 - **Dates:** event end date/time is optional; if specified, validate it is after start, with no same-day or maximum-duration restriction. Existing event dates and task deadlines do not automatically change when the wedding or event date changes.
 - **RSVP:** enabled by default, admin may disable; one simple response and allowed headcount per invited active event. Disabling blocks submissions and RSVP reminders but preserves prior responses privately; event reminders are independent. Archive removes the event from active RSVP totals, not history. Decline/nonresponse does not revoke invitations.
 - **Unified wedding website & digital invitations:** V0.3 ships one publishable personalized site with a default theme; V0.4 extends the same feature with theme choices/customization and livestreams. No separate invitation card feature, image/PDF card uploads, card designer, or generated card downloads. Admin publishes before sending/sharing; unpublished/draft site denies all guest access including RSVP and media via website; organizer preview remains private. Existing valid links resume on republication; event data is live, published presentation is separate. Sharing still uses individual guest links, email, WhatsApp and copy. A guessed slug does not authorize access.

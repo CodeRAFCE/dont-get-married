@@ -1,0 +1,62 @@
+.app {
+  --display: var(--font-display, "Cormorant Garamond Variable", Georgia, serif);
+
+  display: grid;
+  min-height: 100dvh;
+  grid-template-columns: auto minmax(0, 1fr);
+  background: var(--background);
+}
+
+.main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+/* Page sections size themselves to this box, which the sidebar can resize. */
+.content {
+  min-width: 0;
+  padding: 1.5rem 1.75rem 3rem;
+  container-type: inline-size;
+}
+
+.backdrop {
+  display: none;
+}
+
+@media (min-width: 1700px) {
+  .content {
+    padding: 1.75rem 2.25rem 3.5rem;
+  }
+}
+
+@media (max-width: 1365px) {
+  .content {
+    padding: 1.25rem 1.5rem 2.5rem;
+  }
+}
+
+/* Drawer navigation. Matches DRAWER_MEDIA in constants.ts. */
+@media (max-width: 1023px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .backdrop {
+    position: fixed;
+    z-index: 28;
+    display: block;
+    background: rgb(48 45 46 / 35%);
+    inset: 0;
+  }
+
+  .content {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: 1rem 0.75rem 5.5rem;
+  }
+}

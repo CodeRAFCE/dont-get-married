@@ -1,0 +1,89 @@
+/* Feature tokens and primitives shared by the onboarding components. */
+.onboarding {
+  --display: var(--font-display, "Cormorant Garamond Variable", Georgia, serif);
+  --card-shadow: 0 30px 60px -40px rgb(73 44 55 / 35%);
+
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  background: var(--background);
+}
+
+.kicker {
+  color: var(--primary);
+  font-size: 0.78125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin-top: 0.625rem;
+  font-family: var(--display);
+  font-size: clamp(2.125rem, 3.2vw, 2.875rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.04;
+}
+
+.heading em {
+  color: var(--primary);
+  font-style: italic;
+}
+
+.lead {
+  margin-top: 0.625rem;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.optional {
+  color: var(--muted-foreground);
+  font-size: 0.78125rem;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pane {
+    animation: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Phones: two-column rows stack. Matches 640px across onboarding. */
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .heading {
+    font-size: 2rem;
+  }
+}

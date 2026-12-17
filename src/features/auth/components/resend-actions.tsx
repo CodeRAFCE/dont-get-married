@@ -1,7 +1,7 @@
 import { PenLine, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import shared from "../auth.module.css";
-import { Spinner } from "./spinner";
+import { Spinner } from "@/components/forms/spinner";
 
 type ResendActionsProps = {
   label: string;

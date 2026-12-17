@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Eye, EyeOff, LockKeyhole } from "lucide-react";
-import { TextField, type TextFieldProps } from "./text-field";
+import { TextField, type TextFieldProps } from "@/components/forms/text-field";
 import styles from "./password-field.module.css";
 
 type PasswordFieldProps = Omit<TextFieldProps, "icon" | "type" | "trailing">;

@@ -1,0 +1,98 @@
+.mailbox {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: 1.375rem;
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: var(--background);
+}
+
+.email {
+  min-width: 0;
+  flex: 1;
+}
+
+.emailLabel {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.78125rem;
+  font-weight: 600;
+}
+
+.emailValue {
+  display: block;
+  margin-top: 2px;
+  font-size: 1rem;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.copy {
+  flex: none;
+}
+
+.steps {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--foreground-soft);
+  font-size: 0.90625rem;
+  line-height: 1.5;
+}
+
+.number {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--section-blush);
+  color: var(--primary);
+  font-size: 0.78125rem;
+  font-weight: 700;
+  place-items: center;
+}
+
+.checked {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.84375rem;
+}
+
+.checkedIcon {
+  width: 0.9375rem;
+  height: 0.9375rem;
+}
+
+/* The live region stays mounted; space it only while it holds an alert. */
+.alert:not(:empty) {
+  margin-top: 1rem;
+}
+
+.create {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Phones: the copy button goes full width under the email. Matches 640px. */
+@media (max-width: 640px) {
+  .mailbox {
+    flex-wrap: wrap;
+  }
+
+  .copy {
+    width: 100%;
+  }
+}

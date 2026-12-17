@@ -14,6 +14,10 @@ const eslintConfig = defineConfig([
     "playwright-report/**",
     "test-results/**",
     "design/**",
+    // Local agent skills, installed by tooling and not part of the app.
+    ".agents/**",
+    // Links to .agents/skills on Windows, but git stores them as real files.
+    ".claude/skills/**",
   ]),
 ]);
 

@@ -152,6 +152,8 @@ Use a shared database per environment. Each wedding-owned record must be associa
 
 Prefer references for records that grow independently, such as guests, events, tasks, expenses, photos and activity history. Tasks remain a separate MongoDB collection with required `weddingId` and `eventId`; server services validate the active event and same-wedding ownership. Starter suggestions are idempotent per event. Small wedding-level settings may be embedded in the wedding document. Final schemas, collection boundaries and indexes belong to the later database design.
 
+The event service derives Upcoming/Ongoing from the scheduled start instant in the event timezone. Completion is an explicit organizer write. Archival overrides completion and freezes the event. Schedule, dashboard and reminder queries share these rules without a timer job. Completed events remain eligible under existing task, guest and media authorization rules.
+
 ### Data integrity
 
 - Enforce normalized email and wedding slug uniqueness at the database level; protect single-wedding membership and acceptance against concurrent requests. Use indexes and atomic updates or transactions where needed, not a check-then-write race.
@@ -175,9 +177,9 @@ Authentication is implemented by MMM through custom APIs, not Better Auth, Auth.
 | Google login | Direct OAuth authorization-code flow, server-side exchange and identity verification |
 | Password recovery | Generic acknowledgement; expiring, single-use reset token via Resend |
 | Logout | Clear cookies and invalidate the corresponding server-recognized login |
-| Accept organizer invite | Match the intended verified account; reject expired invitations or membership in another wedding |
+| Accept organizer invite | Resolve the invitation by verified email within seven days of issuance and revalidate at acceptance and reject a different active membership |
 
-Use a vetted password hashing library (Argon2id preferred; final algorithm in V0.1), cryptographically random verification/reset tokens stored as hashes, and explicit token expiration. Verify Google issuer, audience, state and applicable nonce/PKCE; use Google's verified identity, not an untrusted client email. Do not automatically merge existing password and Google identities based on an email string alone. OAuth account linking policy remains open.
+Use Argon2id for password hashing and store hashes of expiring verification/reset tokens. Verify Google issuer, audience, nonce, PKCE and verified email before linking an existing password account. Google-only users may set a password through email recovery. Apply the account takeover safeguards in [API Design §2.1](API-DESIGN.md#21-implemented-behavior-v01-december-2026).
 
 JWT is the chosen authentication mechanism. Recommended baseline: secure, HTTP-only, SameSite cookies over HTTPS; short-lived signed tokens with minimal identity claims, validated for signature, issuer, audience and expiry. Maintain a minimal server-side revocation mechanism (e.g., a login identifier/version checked in MongoDB) so logout, password reset or account revocation can invalidate existing tokens. This does not require a separate session service. Decide token lifetime and renewal during V0.1; avoid unnecessary access/refresh complexity. Cookie-authenticated mutations require CSRF protection, including origin checks and appropriate CSRF tokens. Do not store authentication secrets in local storage.
 
@@ -193,6 +195,8 @@ JWT is the chosen authentication mechanism. Recommended baseline: secure, HTTP-o
 | Download album as guest | Organizer access | Organizer access | Explicit organizer-approved guest permission |
 
 The Master PRD permission matrix remains authoritative. For every protected organizer request, check current account status, wedding membership, role and target record ownership. Do not trust a client-supplied wedding ID or stale JWT role. Enforce equal-admin ownership safeguards; removal of an organizer must prevent subsequent access even with an unexpired JWT. Any admin may logically remove wedding after confirmation; manager cannot. Keep equal-partner membership-removal safeguards separate.
+
+The account service lists invitations by verified email, including for current members. Create, accept, leave and logical removal each commit independently within one wedding. Leave rechecks the caller’s membership and remaining admins under the wedding’s membership guard. Removal releases all memberships in that wedding. Each operation records its own activity. No transaction spans weddings. Returning to an invitation after departure is navigation only. Acceptance revalidates the invitation and current membership without restoring a previous wedding on failure.
 
 ### Account-free guest access
 
@@ -222,7 +226,8 @@ Use one domain with path-based routing. `makemymarriage.com` is an illustration,
 |---|---|
 | `/`, `/login`, `/register` | Landing and authentication |
 | `/verify-email`, `/forgot-password`, `/reset-password` | Account lifecycle |
-| `/onboarding` | Protected create/join flow |
+| `/onboarding` | Verified account without membership can create, accept a matching invitation or wait on step one |
+| `/account/settings` | Account-scoped incoming organizer invitations for admins and managers, separate from Wedding Settings |
 | `/dashboard` | Organizer's own wedding overview |
 | `/dashboard/events`, `/dashboard/events/:eventId` | Event management and event-specific tasks once V0.2 ships |
 | `/dashboard/tasks`, `/dashboard/expenses` | Consolidated event-task view (no independent tasks) and expenses |
@@ -302,7 +307,7 @@ sequenceDiagram
     A-->>B: Success or safe failure
 ```
 
-Use unique server-assigned object keys, short-lived presigned URLs and private-by-default S3 settings with Block Public Access enabled. Restrict uploads to the intended object, permitted size and media type where possible; verify actual content and size before publication rather than trusting the browser's MIME type. Unverified uploads remain inaccessible; reject invalid files and handle cleanup of abandoned uploads with a simple storage lifecycle/maintenance policy. Limit upload size, batch count, storage and concurrent activity; final limits and compression/original policy are D-09.
+Use unique server-assigned object keys, short-lived presigned URLs and private-by-default S3 settings with Block Public Access enabled. Restrict uploads to the intended object, permitted size and media type where possible; verify actual content and size before publication rather than trusting the browser's MIME type. Unverified uploads remain inaccessible; reject invalid files and handle cleanup of abandoned uploads with a simple storage lifecycle/maintenance policy. Limit upload size, batch count, storage and concurrent activity; gallery limits and original retention follow D-09. For event covers, validate JPEG/PNG input up to 5 MB and produce private WebP within 1600 × 900 px and 1 MB, preserving aspect ratio. Attach only verified output. After a successful swap or removal, reclaim unreferenced objects and retry failed cleanup. Keep the old cover on failure. Choose the compression library and algorithm during implementation.
 
 Every gallery, thumbnail, original and archive request requires current authorization before issuing temporary read access. **A presigned URL already issued is a temporary bearer grant and may remain usable until expiry.** Use very short lifetimes; where the PRD requires immediate revocation even for previously saved direct URLs, serve those resources through an authorization-checked endpoint instead of exposing a reusable signed read URL. Previously downloaded files cannot be recalled. No publicly cacheable private assets.
 
@@ -457,7 +462,7 @@ These rules supersede earlier recommendations. They apply across the product; te
 
 - **Event removal:** archive/soft-delete the event, never hard-delete it. Any number of linked tasks (including completed tasks) may remain attached. Keep all task, expense, vendor, RSVP, photo and activity records; exclude archived events and their tasks from active planning, guest schedules and reminders. Keep recorded expenses in wedding totals. Organizers can inspect retained history. No new tasks or other active event mutations on an archived event. Recheck the event state at write time to avoid concurrent archive/write races. No automatic restoration or new archive-management feature is required.
 - **Task transfer and assignment:** every task has exactly one event; no move/copy feature in the MVP. Recreate manually in another active event if needed. When an assignee leaves, retain the historical assignee reference/name, revoke their access and allow remaining organizers to update task status or explicitly reassign to a current member. Do not automatically clear the assignee or change status/deadline. New assignments require current membership.
-- **Wedding removal:** any current admin may delete the wedding after explicit confirmation; managers cannot. No partner co-approval or waiting period. Use a non-destructive logical removal as the MVP implementation choice (blocks all organizer/guest/QR access and future sends; retain underlying records); permanent purge, restoration and whether a removed-wedding membership is released for a new wedding remain separate lifecycle decisions. No change to the existing equal-partner membership-removal safeguard or last-admin rule.
+- **Wedding removal:** any current admin may delete the wedding after explicit confirmation; managers cannot. No partner co-approval or waiting period. Use a non-destructive logical removal as the MVP implementation choice (blocks all organizer/guest/QR access and future sends; retain underlying records); release all current memberships and retain historical references. Removed data is inaccessible and cannot be restored through the application. Permanent purge policy remains open. No change to the existing equal-partner membership-removal safeguard or last-admin rule.
 - **Dates:** event end date/time is optional; if specified, validate it is after start, with no same-day or maximum-duration restriction. Existing event dates and task deadlines do not automatically change when the wedding or event date changes.
 - **RSVP:** enabled by default, admin may disable; one simple response and allowed headcount per invited active event. Disabling blocks submissions and RSVP reminders but preserves prior responses privately; event reminders are independent. Archive removes the event from active RSVP totals, not history. Decline/nonresponse does not revoke invitations.
 - **Unified wedding website & digital invitations:** V0.3 ships one publishable personalized site with a default theme; V0.4 extends the same feature with theme choices/customization and livestreams. No separate invitation card feature, image/PDF card uploads, card designer, or generated card downloads. Admin publishes before sending/sharing; unpublished/draft site denies all guest access including RSVP and media via website; organizer preview remains private. Existing valid links resume on republication; event data is live, published presentation is separate. Sharing still uses individual guest links, email, WhatsApp and copy. A guessed slug does not authorize access.
@@ -470,8 +475,8 @@ The architecture direction is approved; the following implementation choices and
 
 | Decision | Resolve before |
 |---|---|
-| Eligible wedding creators (D-01); remaining wedding retention/membership release and timezone UI details | V0.1 |
-| Exact framework versions, JWT expiration/renewal/revocation details, hashing algorithm, OAuth account linking, organizer invite expiration (D-12) | V0.1 setup and authentication |
+| Remaining wedding retention and timezone UI details | V0.1 |
+| Exact framework versions | V0.1 setup |
 | Expense/guest CSV export (D-02), Places quotas/terms (D-06) | V0.2/V0.3 |
 | Standard CSV format, reminder eligibility (D-04), guest token lifecycle (D-12), email/notification details (D-14) | V0.3 |
 | Final themes and customization details (D-10); published-only access confirmed | V0.4 |

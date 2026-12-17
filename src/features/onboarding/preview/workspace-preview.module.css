@@ -1,0 +1,42 @@
+.aside {
+  border-left: 1px solid var(--hairline);
+  padding: 2.5rem clamp(1.25rem, 3.5vw, 3.5rem);
+  background: var(--section-warm);
+}
+
+.inner {
+  position: sticky;
+  top: 2rem;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
+  color: var(--muted-foreground);
+  font-size: 0.78125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.label svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  color: var(--primary);
+}
+
+.note {
+  margin-top: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.78125rem;
+  line-height: 1.5;
+}
+
+/* Tablet and phone: no preview. Matches 960px in setup-wizard.module.css. */
+@media (max-width: 960px) {
+  .aside {
+    display: none;
+  }
+}
